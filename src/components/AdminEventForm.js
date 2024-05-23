@@ -24,11 +24,10 @@ const AdminEventForm = ({
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
+  const [imageToggle, setImageToggle] = useState(false);
 
   useEffect(() => {
     if (editMode) {
-      // setEventFormData(itemToEdit);
-
       setEventFormData((prevFormData) => ({
         ...prevFormData,
         id: itemToEdit.id,
@@ -42,6 +41,7 @@ const AdminEventForm = ({
         currency: itemToEdit.currency,
         amountOfEvent: itemToEdit.amountOfEvent,
       }));
+      setImageToggle(true);
     }
   }, [editMode, itemToEdit]);
 
@@ -334,7 +334,7 @@ const AdminEventForm = ({
               />
             </label>
             <br />
-            {editMode ? (
+            {editMode && imageToggle && (
               <div>
                 <img
                   className="form-flyer"
@@ -343,12 +343,13 @@ const AdminEventForm = ({
                 />
                 <p
                   className="remove-form-flyer"
-                  onClick={() => setEditMode(false)}
+                  onClick={() => setImageToggle(false)}
                 >
                   Remove Image
                 </p>
               </div>
-            ) : (
+            )}
+            {!imageToggle && (
               <label>
                 Upload picture:
                 <input
