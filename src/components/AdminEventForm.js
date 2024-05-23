@@ -27,7 +27,21 @@ const AdminEventForm = ({
 
   useEffect(() => {
     if (editMode) {
-      setEventFormData(itemToEdit);
+      // setEventFormData(itemToEdit);
+
+      setEventFormData((prevFormData) => ({
+        ...prevFormData,
+        id: itemToEdit.id,
+        eventPicture: itemToEdit.eventPicture,
+        eventName: itemToEdit.eventName,
+        eventDescription: itemToEdit.eventDescription,
+        date: itemToEdit.date,
+        time: itemToEdit.time,
+        duration: itemToEdit.duration,
+        location: itemToEdit.location,
+        currency: itemToEdit.currency,
+        amountOfEvent: itemToEdit.amountOfEvent,
+      }));
     }
   }, [editMode, itemToEdit]);
 
@@ -93,6 +107,7 @@ const AdminEventForm = ({
     }
 
     addEvent(eventFormData);
+    console.log(eventFormData);
 
     setInputError(false);
   };

@@ -4,7 +4,7 @@ import AdminStructure1, { Loader, ErrorMessage } from "../AdminStructure1";
 import AdminNavbar from "../AdminNavbar";
 import AdminMenu2 from "../AdminMenu2";
 import "../../styles/admin.css";
-import GeneralProgrammeForm from "../GeneralProgrammeForm";
+import AdminProgrammeForm from "../AdminProgrammeForm.js";
 import AdminEventForm from "../AdminEventForm";
 // import AdminStructureLocalData from "../AdminStructureLocalData";
 import AdminChatSupport from "../AdminChatSupport.js";
@@ -630,7 +630,7 @@ const MainContent = ({ isActive }) => {
             </AdminStructureLocalData>
           )} */}
           {menu2Active === 2 && (
-            <GeneralProgrammeForm
+            <AdminProgrammeForm
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
               editMode={editMode}

@@ -6,7 +6,7 @@ const generateRandomId = () => {
   return Math.floor(Math.random() * 100) + 1;
 };
 
-const GeneralProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
+const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
   const [programmeFormData, setProgrammeFormData] = useState({
     title: "",
     description: "",
@@ -175,6 +175,7 @@ const GeneralProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
     }
 
     addProgram(programmeFormData);
+    console.log(programmeFormData);
 
     setInputError(false);
   };
@@ -395,4 +396,4 @@ const GeneralProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
   );
 };
 
-export default GeneralProgrammeForm;
+export default AdminProgrammeForm;
