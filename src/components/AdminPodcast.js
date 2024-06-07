@@ -165,7 +165,7 @@ const Podcast = ({
             {podcast.title}
           </h3>
           <svg
-            width="4"
+            width="24"
             height="16"
             viewBox="0 0 4 16"
             fill="none"
@@ -214,8 +214,8 @@ const Podcast = ({
             </div>
           )}
         </div>
-        <div style={{ display: "none"}}>
-          <audio  ref={audioRef} onEnded={handleAudioEnded}>
+        <div style={{ display: "none" }}>
+          <audio ref={audioRef} onEnded={handleAudioEnded}>
             <source src={podcast.audio} type="audio/mp3" />
             Your browser does not support the audio element. Upload mp3
           </audio>

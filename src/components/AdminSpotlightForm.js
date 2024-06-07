@@ -40,13 +40,6 @@ const AdminSpotlightForm = ({
   const handleSpolightUpload = (e) => {
     const fileData = e.target.files[0];
 
-    // const fileSizeInMB = fileData.size / (1024 * 1024);
-
-    // if (fileSizeInMB > 5) {
-    //   alert("File size exceeds the limit of 5MB.");
-    //   return;
-    // }
-
     setSpotlightFormData({
       ...spotlightFormData,
       content: fileData,
