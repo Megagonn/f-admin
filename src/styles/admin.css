@@ -719,8 +719,60 @@ ul.resource-page {
   cursor: pointer;
 }
 
-
 .podcast-page li audio {
-    width: 19rem;
-    margin-top: -3rem;
-  }
+  width: 19rem;
+  margin-top: -3rem;
+}
+
+.admin-login-page img {
+  width: 100%;
+}
+
+.admin-login-page form {
+  width: 50%;
+}
+
+.admin-login-page label {
+  font-weight: 600;
+}
+
+.admin-login-page .email {
+  margin-bottom: 3rem;
+}
+
+.admin-login-page input {
+  display: block;
+  margin-top: 0.6rem;
+  background-color: #f0d1d8;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  padding: 1rem;
+  width: 100%;
+}
+
+.admin-login-page > div:nth-of-type(1) {
+  position: absolute;
+  width: 10%;
+  margin-top: 3rem;
+  margin-left: 3rem;
+}
+
+.admin-login-page > div:nth-of-type(2) {
+  width: 36.5%;
+}
+
+.admin-login-page > div:nth-of-type(3) {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-login-page button {
+  font-size: 1.5rem;
+  font-weight: 500;
+  width: 100%;
+  margin: 4rem 0 0 0;
+}

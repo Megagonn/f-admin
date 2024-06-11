@@ -1,11 +1,11 @@
 import { useState } from "react";
-import Sidebar from "../Sidebar";
-import AdminStructure1, { Loader, ErrorMessage } from "../AdminStructure1";
-import AdminNavbar from "../AdminNavbar";
-import AdminMenu2 from "../AdminMenu2";
+import Sidebar from "../Sidebar.js";
+import AdminStructure1, { Loader, ErrorMessage } from "../AdminStructure1.js";
+import AdminNavbar from "../AdminNavbar.js";
+import AdminMenu2 from "../AdminMenu2.js";
 import "../../styles/admin.css";
 import AdminProgrammeForm from "../AdminProgrammeForm.js";
-import AdminEventForm from "../AdminEventForm";
+import AdminEventForm from "../AdminEventForm.js";
 // import AdminStructureLocalData from "../AdminStructureLocalData";
 import AdminChatSupport from "../AdminChatSupport.js";
 import axios from "axios";
@@ -18,7 +18,7 @@ import AdminSpotlight from "../AdminSpotlight.js";
 import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 
-const Admin = () => {
+const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
 
   return (
@@ -1096,4 +1096,4 @@ const MainContent = ({ isActive }) => {
   );
 };
 
-export default Admin;
+export default AdminDashboard;
