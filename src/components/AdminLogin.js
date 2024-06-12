@@ -23,7 +23,10 @@ const AdminLogin = () => {
         }
       );
 
-      if (response.status === 200 && response.data.name) {
+      const { id } = response.data;
+
+      if (response.status === 200 && response.data.id) {
+        localStorage.setItem("id", JSON.stringify(id));
         navigate("/dashboard");
       } else {
         setError(response.data.message);

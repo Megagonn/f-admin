@@ -17,6 +17,7 @@ import AdminPodcastForm from "../AdminPodcastForm.js";
 import AdminSpotlight from "../AdminSpotlight.js";
 import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
+import withAuth from "../withAuth.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -1096,4 +1097,4 @@ const MainContent = ({ isActive }) => {
   );
 };
 
-export default AdminDashboard;
+export default withAuth(AdminDashboard);
