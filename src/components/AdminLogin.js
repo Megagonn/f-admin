@@ -1,18 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Logo } from "./Navbar";
 import axios from "axios";
 import LoginImg from "../assets/images/login-img.png";
 import Button from "./Button";
+import Spinner from "./Spinner";
 import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
     try {
       const response = await axios.post(
@@ -29,12 +32,23 @@ const AdminLogin = () => {
         localStorage.setItem("id", JSON.stringify(id));
         navigate("/dashboard");
       } else {
-        setError(response.data.message);
+        setError(response.data.message || "Login failed. Please try again.");
+        setLoading(false);
       }
     } catch (err) {
       setError("Server Request Error");
+      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => {
+        setError("");
+      }, 3000);
+      return () => clearTimeout(timer); // Cleanup the timer on component unmount
+    }
+  }, [error]);
 
   return (
     <div
@@ -87,9 +101,10 @@ const AdminLogin = () => {
           </div>
           {error && <p style={{ marginTop: "1rem" }}>{error}</p>}
           <Button
-            text="Sign in"
+            text={loading ? <Spinner /> : "Sign in"}
             className="btn2Style"
             style={{ textTransform: "none" }}
+            disabled={loading}
           />
         </form>
       </div>
