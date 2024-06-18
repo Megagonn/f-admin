@@ -1,10 +1,12 @@
 import { Logo } from "./Navbar";
+import { Link } from "react-router-dom";
 
 const Sidebar = ({ isActive, setIsActive }) => {
   return (
     <aside className="side-bar">
       <Logo />
       <SidebarList isActive={isActive} setIsActive={setIsActive} />
+      <LogoutBtn />
     </aside>
   );
 };
@@ -335,6 +337,38 @@ const SidebarItem = ({ icon, title, id, isActive, onHandleClick }) => {
         {title}
       </h4>
     </li>
+  );
+};
+
+const LogoutBtn = () => {
+  return (
+    <button>
+      <Link to="/logout">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M8.68645 4.19083C6.68755 5.03899 5.0123 6.64983 4.13462 8.82218C2.37955 13.1661 4.47825 18.1103 8.82218 19.8654C13.1661 21.6204 18.1103 19.5218 19.8654 15.1778C21.6204 10.8339 19.5218 5.88968 15.1778 4.13461"
+            stroke="#E60F0F"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 0.794922V8.62537"
+            stroke="#E60F0F"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Logout</span>
+      </Link>
+    </button>
   );
 };
 

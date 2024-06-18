@@ -19,7 +19,7 @@
 }
 
 .side-bar ul {
-  margin-top: 5rem;
+  margin: 5rem 0 8rem 0;
   flex-direction: column;
   gap: 3.5rem;
 }
@@ -30,6 +30,24 @@
   gap: 1rem;
   cursor: pointer;
   padding-left: 1rem;
+}
+
+.side-bar button {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.side-bar button a {
+  display: flex;
+  align-items: center;
+}
+
+.side-bar button span {
+  margin-left: 1rem;
+  color: #c30532;
+  font-weight: 600;
+  font-size: 1.2rem;
 }
 
 .side-bar li img {

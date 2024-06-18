@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdminDashboard from "./components/pages/AdminDashboard";
 import AdminLogin from "./components/AdminLogin";
+import Logout from "./components/Logout";
 import "./styles/app.css";
 
 const App = () => (
@@ -8,6 +9,7 @@ const App = () => (
     <Routes>
       <Route path="/" element={<AdminLogin />} />
       <Route path="/dashboard" element={<AdminDashboard />} />
+      <Route path="/logout" element={<Logout />} />
     </Routes>
   </BrowserRouter>
 );
