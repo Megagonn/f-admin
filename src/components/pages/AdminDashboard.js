@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "../Sidebar.js";
 import AdminStructure1, { Loader, ErrorMessage } from "../AdminStructure1.js";
 import AdminNavbar from "../AdminNavbar.js";
@@ -6,7 +6,6 @@ import AdminMenu2 from "../AdminMenu2.js";
 import "../../styles/admin.css";
 import AdminProgrammeForm from "../AdminProgrammeForm.js";
 import AdminEventForm from "../AdminEventForm.js";
-// import AdminStructureLocalData from "../AdminStructureLocalData";
 import AdminChatSupport from "../AdminChatSupport.js";
 import axios from "axios";
 import AdminResources from "../AdminResources.js";
@@ -23,16 +22,30 @@ import AllMentors from "../AllMentors.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
+  const [allMentorInfo, setAllMentorInfo] = useState(false);
+
+  useEffect(() => {
+    if (allMentorInfo) {
+      document.body.classList.add("disabled-body");
+    } else {
+      document.body.classList.remove("disabled-body");
+    }
+  }, [allMentorInfo]);
 
   return (
     <div className="admin">
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
-      <MainContent isActive={isActive} key={isActive} />
+      <MainContent
+        isActive={isActive}
+        key={isActive}
+        allMentorInfo={allMentorInfo}
+        setAllMentorInfo={setAllMentorInfo}
+      />
     </div>
   );
 };
 
-const MainContent = ({ isActive }) => {
+const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
   const [menu2Active, setMenu2Active] = useState(1);
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -1144,14 +1157,8 @@ const MainContent = ({ isActive }) => {
         >
           {menu2Active === 1 && (
             <MentorshipRequest
-              onDelete={handleDelete}
-              setItemToEdit={setItemToEdit}
-              setEditMode={setEditMode}
-              setMenu2Active={setMenu2Active}
-              menuLength={menuLength}
-              setArticleLink={setArticleLink}
-              setFilePreview={setFilePreview}
-              setcoverImagePreview={setcoverImagePreview}
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
             />
           )}
           {menu2Active === 2 && (
