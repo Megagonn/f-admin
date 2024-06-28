@@ -3,7 +3,7 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const AdminMentorship = ({
+export const MentorshipRequest = ({
   onDelete,
   setItemToEdit,
   setEditMode,
@@ -24,7 +24,6 @@ export const AdminMentorship = ({
           "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
         );
         setAllMentorRequests(response.data);
-        console.log(response.data);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -149,4 +148,8 @@ const MentorRequest = ({ mentorRequest, onDelete, handlePodcastEdit }) => {
   );
 };
 
-export default AdminMentorship;
+const MentorInformation = () => {
+  return <div></div>;
+};
+
+export default MentorshipRequest;

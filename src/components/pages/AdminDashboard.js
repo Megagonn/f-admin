@@ -18,7 +18,8 @@ import AdminSpotlight from "../AdminSpotlight.js";
 import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 import withAuth from "../withAuth.js";
-import AdminMentorship from "../AdminMentorship.js";
+import MentorshipRequest from "../MentorshipRequest.js";
+import AllMentors from "../AllMentors.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -1142,7 +1143,7 @@ const MainContent = ({ isActive }) => {
           setFilePreview={setFilePreview}
         >
           {menu2Active === 1 && (
-            <AdminMentorship
+            <MentorshipRequest
               onDelete={handleDelete}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
@@ -1154,7 +1155,7 @@ const MainContent = ({ isActive }) => {
             />
           )}
           {menu2Active === 2 && (
-            <AdminPodcastForm
+            <AllMentors
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
               editMode={editMode}
