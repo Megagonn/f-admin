@@ -28,6 +28,50 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
     fetchMentorRequests();
   }, [setIsLoading, setErrorMessage]);
 
+  const handleAcceptMentor = (userId) => {
+    const acceptMentor = async () => {
+      try {
+        console.log(`userId:${userId}`);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/admitMentor",
+          { userId }
+        );
+        console.log(response.data);
+        if (response.data && response.data.success) {
+          setAllMentorInfo(false);
+        } else {
+          console.log("Failed to admit mentor: ", response.data);
+        }
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    acceptMentor();
+  };
+
+  const handleRejectMentor = (userId) => {
+    const acceptMentor = async () => {
+      try {
+        console.log(`userId:${userId}`);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
+          { userId }
+        );
+        console.log(response.data);
+        if (response.data && response.data.success) {
+          setAllMentorInfo(false);
+        } else {
+          console.log("Failed to admit mentor: ", response.data);
+        }
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    acceptMentor();
+  };
+
   return (
     <>
       {errorMessage && (
@@ -49,6 +93,8 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
                 setAllMentorInfo={setAllMentorInfo}
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
+                onAcceptMentor={handleAcceptMentor}
+                onRejectMentor={handleRejectMentor}
               />
             ))}
         </ul>
@@ -63,6 +109,8 @@ const SingleMentorshipRequest = ({
   setAllMentorInfo,
   selectedMentorId,
   setSelectedMentorId,
+  onAcceptMentor,
+  onRejectMentor,
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedMentorId(mentorRequest.id);
@@ -99,9 +147,15 @@ const SingleMentorshipRequest = ({
           >
             {mentorRequest.fullName}
           </h3>
-          <p>{`Profession: ${mentorRequest.jobRole}`}</p>
-          <p>{`Experience: ${mentorRequest.levelOfExperience}`}</p>
-          <p>{`Current role: ${mentorRequest.jobRole}`}</p>
+          <p>{`Profession: `}<span style={{
+            fontWeight: "700", color: "#000000",
+          }}>{mentorRequest.jobRole}</span></p>
+          <p>{`Experience: `}<span style={{
+            fontWeight: "700", color: "#000000",
+          }}>{mentorRequest.levelOfExperience}</span></p>
+          <p>{`Current role: `}<span style={{
+            fontWeight: "700", color: "#000000",
+          }}>{mentorRequest.jobRole}</span></p>
 
           <button
             style={{
@@ -133,30 +187,20 @@ const SingleMentorshipRequest = ({
         <MentorInformation
           mentorRequest={mentorRequest}
           setAllMentorInfo={setAllMentorInfo}
+          onAcceptMentor={onAcceptMentor}
+          onRejectMentor={onRejectMentor}
         />
       )}
     </>
   );
 };
 
-const MentorInformation = ({ mentorRequest, setAllMentorInfo }) => {
-  const handleAcceptMentor = (userId) => {
-    const acceptMentor = async () => {
-      try {
-        console.log(`userId:${userId}`);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/admitMentor",
-          { userId }
-        );
-        console.log(response.data);
-      } catch (error) {
-        console.log(error.message);
-      }
-    };
-
-    acceptMentor();
-  };
-
+const MentorInformation = ({
+  mentorRequest,
+  setAllMentorInfo,
+  onAcceptMentor,
+  onRejectMentor,
+}) => {
   return (
     <div
       style={{
@@ -182,6 +226,7 @@ const MentorInformation = ({ mentorRequest, setAllMentorInfo }) => {
           style={{
             padding: "0.7rem 1rem",
             fontSize: "1.4rem",
+            background: "none",
           }}
           onClick={() => setAllMentorInfo(false)}
         >
@@ -227,17 +272,24 @@ const MentorInformation = ({ mentorRequest, setAllMentorInfo }) => {
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Profession: ${mentorRequest.jobRole}`}</p>
+          >{`Profession: `}<span style={{
+            fontWeight: "700",
+          }}>{mentorRequest.jobRole}</span></p>
           <p
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Experience: ${mentorRequest.levelOfExperience}`}</p>
+          >{`Experience: `}<span style={{
+            fontWeight: "700",
+          }}>{mentorRequest.levelOfExperience}</span></p>
+          
           <p
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Current role: ${mentorRequest.jobRole}`}</p>
+          >{`Current role: `}<span style={{
+            fontWeight: "700",
+          }}>{mentorRequest.jobRole}</span></p>
         </div>
       </div>
       <div>
@@ -276,19 +328,22 @@ const MentorInformation = ({ mentorRequest, setAllMentorInfo }) => {
             marginLeft: "0",
             marginRight: "2rem",
             width: "46%",
+            fontWeight: "700",
           }}
           className="btn2Style"
-          onClick={() => handleAcceptMentor(mentorRequest.userId)}
+          onClick={() => onAcceptMentor(mentorRequest.userId)}
         >
           Accept
         </button>
         <button
           style={{
             width: "46%",
+            fontWeight: "700",
           }}
           className="btn1Style"
+          onClick={() => onRejectMentor(mentorRequest.userId)}
         >
-          Decline
+          Reject
         </button>
       </div>
     </div>

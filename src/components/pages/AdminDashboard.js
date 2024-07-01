@@ -1163,15 +1163,8 @@ const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
           )}
           {menu2Active === 2 && (
             <AllMentors
-              setMenu2Active={setMenu2Active}
-              itemToEdit={itemToEdit}
-              editMode={editMode}
-              setEditMode={setEditMode}
-              articleLink={articleLink}
-              filePreview={filePreview}
-              setFilePreview={setFilePreview}
-              coverImagePreview={coverImagePreview}
-              setcoverImagePreview={setcoverImagePreview}
+            allMentorInfo={allMentorInfo}
+            setAllMentorInfo={setAllMentorInfo}
             />
           )}
         </AdminMenu2>
