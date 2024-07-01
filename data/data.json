@@ -1,0 +1,47 @@
+{
+  "techbootcamp": [
+    {
+      "id": "1",
+      "title": "Data Analysis",
+      "picture": "https://i.imgur.com/qZpHZU7.png"
+    },
+    {
+      "id": "2",
+      "title": "Product Design",
+      "picture": "https://i.imgur.com/GcsydDl.png"
+    },
+    {
+      "id": "3",
+      "title": "Web Development",
+      "picture": "https://i.imgur.com/GaBItjq.png"
+    }
+  ],
+  "ftinnovation": [
+    {
+      "id": "1",
+      "title": "BIG IDEA TO LAUNCH ",
+      "description": "Greet them with a “hello” or “hi”, as well as a handshake or a wave, if they initiate it. Smile and speak calmly to them, maintaining eye contact. Try to speak slowly and clearly, just like you would speak to a friend or someone you admire",
+      "picture": "https://i.imgur.com/KsFyxtf.png",
+      "features": [
+        {
+          "id": "1",
+          "ftinnovationId": "1",
+          "icon": "https://i.imgur.com/GSCbtlZ.png",
+          "feature": "Benefit of masterclasses 1"
+        },
+        {
+          "id": "2",
+          "ftinnovationId": "1",
+          "icon": "https://i.imgur.com/GSCbtlZ.png",
+          "feature": "Benefit of masterclasses 2"
+        },
+        {
+          "id": "3",
+          "ftinnovationId": "1",
+          "icon": "https://i.imgur.com/GSCbtlZ.png",
+          "feature": "Benefit of masterclasses 3"
+        }
+      ]
+    }
+  ]
+}
