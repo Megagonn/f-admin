@@ -51,7 +51,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
   };
 
   const handleRejectMentor = (userId) => {
-    const acceptMentor = async () => {
+    const rejectMentor = async () => {
       try {
         console.log(`userId:${userId}`);
         const response = await axios.post(
@@ -69,7 +69,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
       }
     };
 
-    acceptMentor();
+    rejectMentor();
   };
 
   return (
@@ -119,70 +119,73 @@ const SingleMentorshipRequest = ({
 
   return (
     <>
+    {!mentorRequest.permission?   
       <li>
-        <div style={{ width: "30%", position: "static", padding: "0" }}>
-          <img
-            src={
-              mentorRequest.picture.includes("images")
-                ? mentorRequest.picture
-                : MentorPlaceholder
-            }
-            style={{ width: "100%" }}
-            alt="Podcast Cover"
-            className="mindfulness-cover"
-          />
-        </div>
-        <div
-          style={{
-            width: "80%",
-          }}
-        >
-          <h3
+          <div style={{ width: "30%", position: "static", padding: "0" }}>
+            <img
+              src={
+                mentorRequest.picture.includes("images")
+                  ? mentorRequest.picture
+                  : MentorPlaceholder
+              }
+              style={{ width: "100%" }}
+              alt="Podcast Cover"
+              className="mindfulness-cover"
+            />
+          </div>
+          <div
             style={{
-              fontSize: "1.4rem",
-              lineHeight: "1.3em",
-              fontWeight: "600",
-              marginBottom: "0.5rem",
+              width: "80%",
             }}
           >
-            {mentorRequest.fullName}
-          </h3>
-          <p>{`Profession: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.jobRole}</span></p>
-          <p>{`Experience: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.levelOfExperience}</span></p>
-          <p>{`Current role: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.jobRole}</span></p>
-
-          <button
-            style={{
-              background: "none",
-              color: "#c30532",
-              fontWeight: "700",
-              textTransform: "capitalize",
-              fontSize: "1.1rem",
-              letterSpacing: "0",
-              marginTop: "0.3rem",
-              display: "flex",
-              alignItems: "center",
-            }}
-            onClick={handleLearnMoreClick}
-          >
-            <span>Learn More</span>
-            <span
+            <h3
               style={{
-                marginLeft: "0.3rem",
-                marginTop: "0.3rem",
+                fontSize: "1.4rem",
+                lineHeight: "1.3em",
+                fontWeight: "600",
+                marginBottom: "0.5rem",
               }}
             >
-              &gt;
-            </span>
-          </button>
-        </div>
+              {mentorRequest.fullName}
+            </h3>
+            <p>{`Profession: `}<span style={{
+              fontWeight: "700", color: "#000000",
+            }}>{mentorRequest.jobRole}</span></p>
+            <p>{`Experience: `}<span style={{
+              fontWeight: "700", color: "#000000",
+            }}>{mentorRequest.levelOfExperience}</span></p>
+            <p>{`Current role: `}<span style={{
+              fontWeight: "700", color: "#000000",
+            }}>{mentorRequest.jobRole}</span></p>
+
+            <button
+              style={{
+                background: "none",
+                color: "#c30532",
+                fontWeight: "700",
+                textTransform: "capitalize",
+                fontSize: "1.1rem",
+                letterSpacing: "0",
+                marginTop: "0.3rem",
+                display: "flex",
+                alignItems: "center",
+              }}
+              onClick={handleLearnMoreClick}
+            >
+              <span>Learn More</span>
+              <span
+                style={{
+                  marginLeft: "0.3rem",
+                  marginTop: "0.3rem",
+                }}
+              >
+                &gt;
+              </span>
+            </button>
+          </div>
       </li>
+        :""}
+   
       {allMentorInfo && selectedMentorId === mentorRequest.id && (
         <MentorInformation
           mentorRequest={mentorRequest}

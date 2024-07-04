@@ -4,20 +4,20 @@ import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
 export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
-  const [allMentorRequests, setAllMentorRequests] = useState([]);
+  const [allMentors, setAllMentors] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedMentorId, setSelectedMentorId] = useState(null);
 
   useEffect(() => {
-    const fetchMentorRequests = async () => {
+    const fetchMentors = async () => {
       try {
         setIsLoading(true);
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
         );
         console.log(response.data);
-        setAllMentorRequests(response.data);
+        setAllMentors(response.data);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -25,18 +25,17 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
       }
     };
 
-    fetchMentorRequests();
+    fetchMentors();
   }, [setIsLoading, setErrorMessage]);
 
-  const handleAcceptMentor = (userId) => {
-    const acceptMentor = async () => {
+  const handleRemoveMentor = (userId) => {
+    const removeMentor = async () => {
       try {
         console.log(`userId:${userId}`);
         const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/admitMentor",
+          "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
           { userId }
         );
-        console.log(response.data);
         if (response.data && response.data.success) {
           setAllMentorInfo(false);
         } else {
@@ -47,7 +46,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
       }
     };
 
-    acceptMentor();
+    removeMentor();
   };
 
   return (
@@ -61,17 +60,17 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          {allMentorRequests &&
-            allMentorRequests.length > 0 &&
-            allMentorRequests.map((item, index) => (
-              <SingleMentorshipRequest
-                mentorRequest={item}
+          {allMentors &&
+            allMentors.length > 0 &&
+            allMentors.map((item, index) => (
+              <Mentor
+                 mentor={item}
                 key={index}
                 allMentorInfo={allMentorInfo}
                 setAllMentorInfo={setAllMentorInfo}
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
-                onAcceptMentor={handleAcceptMentor}
+                onRemoveMentor={handleRemoveMentor}
               />
             ))}
         </ul>
@@ -80,90 +79,118 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
   );
 };
 
-const SingleMentorshipRequest = ({
-  mentorRequest,
+const Mentor = ({
+   mentor,
   allMentorInfo,
   setAllMentorInfo,
   selectedMentorId,
   setSelectedMentorId,
-  onAcceptMentor,
+  onRemoveMentor,
 }) => {
   const handleLearnMoreClick = () => {
-    setSelectedMentorId(mentorRequest.id);
+    setSelectedMentorId( mentor.id);
     setAllMentorInfo(true);
   };
 
   return (
     <>
-      <li>
-        <div style={{ width: "30%", position: "static", padding: "0" }}>
-          <img
-            src={
-              mentorRequest.picture.includes("images")
-                ? mentorRequest.picture
-                : MentorPlaceholder
-            }
-            style={{ width: "100%" }}
-            alt="Podcast Cover"
-            className="mindfulness-cover"
-          />
-        </div>
-        <div
-          style={{
-            width: "80%",
-          }}
-        >
-          <h3
+      { mentor.permission ? (
+        <li>
+          <div style={{ width: "30%", position: "static", padding: "0" }}>
+            <img
+              src={
+                 mentor.picture.includes("images")
+                  ?  mentor.picture
+                  : MentorPlaceholder
+              }
+              style={{ width: "100%" }}
+              alt="Podcast Cover"
+              className="mindfulness-cover"
+            />
+          </div>
+          <div
             style={{
-              fontSize: "1.4rem",
-              lineHeight: "1.3em",
-              fontWeight: "700",
-              marginBottom: "0.5rem",
+              width: "80%",
             }}
           >
-            {mentorRequest.fullName}
-          </h3>
-          <p>{`Profession: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.jobRole}</span></p>
-          <p>{`Experience: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.levelOfExperience}</span></p>
-          <p>{`Current role: `}<span style={{
-            fontWeight: "700", color: "#000000",
-          }}>{mentorRequest.jobRole}</span></p>
-
-          <button
-            style={{
-              background: "none",
-              color: "#c30532",
-              fontWeight: "700",
-              textTransform: "capitalize",
-              fontSize: "1.1rem",
-              letterSpacing: "0",
-              marginTop: "0.3rem",
-              display: "flex",
-              alignItems: "center",
-            }}
-            onClick={handleLearnMoreClick}
-          >
-            <span>Learn More</span>
-            <span
+            <h3
               style={{
-                marginLeft: "0.3rem",
-                marginTop: "0.3rem",
+                fontSize: "1.4rem",
+                lineHeight: "1.3em",
+                fontWeight: "700",
+                marginBottom: "0.5rem",
               }}
             >
-              &gt;
-            </span>
-          </button>
-        </div>
-      </li>
-      {allMentorInfo && selectedMentorId === mentorRequest.id && (
+              { mentor.fullName}
+            </h3>
+            <p>
+              {`Profession: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                { mentor.jobRole}
+              </span>
+            </p>
+            <p>
+              {`Experience: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                { mentor.levelOfExperience}
+              </span>
+            </p>
+            <p>
+              {`Current role: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                { mentor.jobRole}
+              </span>
+            </p>
+
+            <button
+              style={{
+                background: "none",
+                color: "#c30532",
+                fontWeight: "700",
+                textTransform: "capitalize",
+                fontSize: "1.1rem",
+                letterSpacing: "0",
+                marginTop: "0.3rem",
+                display: "flex",
+                alignItems: "center",
+              }}
+              onClick={handleLearnMoreClick}
+            >
+              <span>Learn More</span>
+              <span
+                style={{
+                  marginLeft: "0.3rem",
+                  marginTop: "0.3rem",
+                }}
+              >
+                &gt;
+              </span>
+            </button>
+          </div>
+        </li>
+      ) : (
+        ""
+      )}
+      {allMentorInfo && selectedMentorId ===  mentor.id && (
         <MentorInformation
-          mentorRequest={mentorRequest}
+           mentor={ mentor}
           setAllMentorInfo={setAllMentorInfo}
-          onAcceptMentor={onAcceptMentor}
+          onRemoveMentor={onRemoveMentor}
         />
       )}
     </>
@@ -171,9 +198,9 @@ const SingleMentorshipRequest = ({
 };
 
 const MentorInformation = ({
-  mentorRequest,
+   mentor,
   setAllMentorInfo,
-  onAcceptMentor,
+  onRemoveMentor,
 }) => {
   return (
     <div
@@ -183,7 +210,6 @@ const MentorInformation = ({
         height: "45rem",
         borderRadius: "12px",
         background: "#ffffff",
-        padding: "1.3rem 2rem 1.8rem 2rem",
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
@@ -193,165 +219,212 @@ const MentorInformation = ({
       <div
         style={{
           display: "flex",
-          justifyContent: "flex-end",
+          justifyContent: "space-between",
+          padding: "1.6rem 2rem 1.4rem 2rem",
+          borderBottom: "1px solid #D7D7D7",
         }}
       >
-        <button
+        <p
           style={{
-            padding: "0.7rem 1rem",
-            fontSize: "1.4rem",
-            background: "none",
+            fontSize: "1.7rem",
+            fontWeight: "600",
+            color: "#212529",
           }}
-          onClick={() => setAllMentorInfo(false)}
         >
-          X
-        </button>
+          Suspend Mentor
+        </p>
+        <Toggle />
       </div>
       <div
         style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "1rem",
-          marginBottom: "1.4rem",
+          padding: "1.3rem 2rem 2.8rem 2rem",
         }}
       >
-        <div style={{ width: "30%", position: "static", padding: "0" }}>
-          <img
-            src={
-              mentorRequest.picture.includes("images")
-                ? mentorRequest.picture
-                : MentorPlaceholder
-            }
-            style={{ width: "100%" }}
-            alt="Podcast Cover"
-            className="mindfulness-cover"
-          />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "1rem",
+            marginBottom: "1.4rem",
+          }}
+        >
+          <div style={{ width: "30%", position: "static", padding: "0" }}>
+            <img
+              src={
+                 mentor.picture.includes("images")
+                  ?  mentor.picture
+                  : MentorPlaceholder
+              }
+              style={{ width: "100%" }}
+              alt="Podcast Cover"
+              className="mindfulness-cover"
+            />
+          </div>
+          <div
+            style={{
+              width: "80%",
+            }}
+          >
+            <h3
+              style={{
+                fontSize: "1.4rem",
+                lineHeight: "1.3em",
+                fontWeight: "700",
+                marginBottom: "0.8rem",
+              }}
+            >
+              { mentor.fullName}
+            </h3>
+            <p
+              style={{
+                marginBottom: "0.3rem",
+              }}
+            >
+              {`Profession: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                }}
+              >
+                { mentor.jobRole}
+              </span>
+            </p>
+            <p
+              style={{
+                marginBottom: "0.3rem",
+              }}
+            >
+              {`Experience: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                }}
+              >
+                { mentor.levelOfExperience}
+              </span>
+            </p>
+
+            <p
+              style={{
+                marginBottom: "0.3rem",
+              }}
+            >
+              {`Current role: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                }}
+              >
+                { mentor.jobRole}
+              </span>
+            </p>
+          </div>
         </div>
         <div
           style={{
-            width: "80%",
+            display: "flex",
+            justifyContent: "space-between",
+            backgroundColor: "#c30532",
+            borderRadius: "6px",
+            color: "#ffffff",
+            padding: "1.5rem 1rem",
+            marginBottom: "2rem",
           }}
         >
-          <h3
-            style={{
-              fontSize: "1.4rem",
-              lineHeight: "1.3em",
-              fontWeight: "700",
-              marginBottom: "0.8rem",
-            }}
-          >
-            {mentorRequest.fullName}
-          </h3>
-          <p
-            style={{
-              marginBottom: "0.3rem",
-            }}
-          >{`Profession: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.jobRole}</span></p>
-          <p
-            style={{
-              marginBottom: "0.3rem",
-            }}
-          >{`Experience: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.levelOfExperience}</span></p>
-          
-          <p
-            style={{
-              marginBottom: "0.3rem",
-            }}
-          >{`Current role: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.jobRole}</span></p>
+          <p>
+            Total Session Completed:{" "}
+            <span
+              style={{
+                fontWeight: "800",
+              }}
+            >
+              { mentor.total_no_session}
+            </span>
+          </p>
+          <p>
+            Total Mentoring Time:{" "}
+            <span
+              style={{
+                fontWeight: "800",
+              }}
+            >
+              { mentor.total_incoming_time}
+            </span>
+          </p>
         </div>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          backgroundColor: "#c30532",
-          borderRadius: "6px",
-          color: "#ffffff",
-          padding: "1.5rem 1rem",
-          marginBottom: "2rem",
-        }}
-      >
-        <p>
-          Total Session Completed:{" "}
-          <span
+        <div>
+          <p style={{ fontWeight: "700" }}>Bio:</p>
+          <p
             style={{
-              fontWeight: "800",
+              lineHeight: "1.6em",
+              padding: "0.5rem 4rem 0 0",
+              color: "#828282",
             }}
           >
-            {mentorRequest.total_no_session}
-          </span>
-        </p>
-        <p>
-          Total Mentoring Time:{" "}
-          <span
-            style={{
-              fontWeight: "800",
-            }}
-          >
-            {mentorRequest.total_no_session}
-          </span>
-        </p>
-      </div>
-      <div>
-        <p style={{ fontWeight: "700" }}>Bio:</p>
+            { mentor.aboutMe}
+          </p>
+        </div>
         <p
           style={{
-            lineHeight: "1.6em",
-            padding: "0.5rem 4rem 0 0",
-            color: "#828282",
-          }}
-        >
-          {mentorRequest.aboutMe}
-        </p>
-      </div>
-      <p
-        style={{
-          margin: "1.2rem 0 1.5rem 0",
-          fontWeight: "700",
-        }}
-      >{`LinkedIn: ${mentorRequest.linkedInProfile}`}</p>
-      <div>
-        Availability Date:
-        <p style={{ marginTop: "0.5rem" }}>
-          {mentorRequest.available_session
-            ? mentorRequest.available_session
-            : "No available date"}
-        </p>
-      </div>
-      <div
-        style={{
-          marginTop: "2.3rem",
-          display:"none",
-        }}
-      >
-        <button
-          style={{
-            marginLeft: "0",
-            marginRight: "2rem",
-            width: "46%",
+            margin: "1.2rem 0 1.5rem 0",
             fontWeight: "700",
           }}
-          className="btn2Style"
-          onClick={() => onAcceptMentor(mentorRequest.userId)}
-        >
-          Accept
-        </button>
-        <button
+        >{`LinkedIn: ${ mentor.linkedInProfile}`}</p>
+        <div>
+          Availability Date:
+          <p style={{ marginTop: "0.5rem" }}>
+            { mentor.available_session
+              ?  mentor.available_session
+              : "No available date"}
+          </p>
+        </div>
+        <div
           style={{
-            width: "46%",
-            fontWeight: "700",
+            marginTop: "2.6rem",
+            display: "flex",
+            justifyContent: "space-between",
           }}
-          className="btn1Style"
         >
-          Reject
-        </button>
+          <button
+            style={{
+              marginLeft: "0",
+              marginRight: "2rem",
+              width: "46%",
+              fontWeight: "700",
+            }}
+            className="btn2Style"
+            onClick={() => onRemoveMentor( mentor.userId)}
+          >
+            Remove Mentor
+          </button>
+
+          <button
+            style={{
+              width: "46%",
+              fontWeight: "700",
+              background: "none",
+              color: "#c3053c",
+            }}
+            onClick={() => setAllMentorInfo(false)}
+          >
+            Cancel
+          </button>
+        </div>
       </div>
+    </div>
+  );
+};
+
+const Toggle = () => {
+  const [isOn, setIsOn] = useState(false);
+
+  const handleToggle = () => {
+    setIsOn((prevState) => !prevState);
+  };
+
+  return (
+    <div className="toggle-switch" onClick={handleToggle}>
+      <div className={`slider ${isOn ? "on" : ""}`}></div>
     </div>
   );
 };

@@ -19,18 +19,11 @@ import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 import withAuth from "../withAuth.js";
 import MentorshipRequest from "../MentorshipRequest.js";
 import AllMentors from "../AllMentors.js";
+import UpcomingMentorSession from "../UpcomingMentorSession.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
-  const [allMentorInfo, setAllMentorInfo] = useState(false);
-
-  useEffect(() => {
-    if (allMentorInfo) {
-      document.body.classList.add("disabled-body");
-    } else {
-      document.body.classList.remove("disabled-body");
-    }
-  }, [allMentorInfo]);
+  
 
   return (
     <div className="admin">
@@ -38,14 +31,13 @@ const AdminDashboard = () => {
       <MainContent
         isActive={isActive}
         key={isActive}
-        allMentorInfo={allMentorInfo}
-        setAllMentorInfo={setAllMentorInfo}
+        
       />
     </div>
   );
 };
 
-const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
+const MainContent = ({ isActive }) => {
   const [menu2Active, setMenu2Active] = useState(1);
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -56,6 +48,15 @@ const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
   const [articleLink, setArticleLink] = useState("");
   const [filePreview, setFilePreview] = useState(false);
   const [coverImagePreview, setcoverImagePreview] = useState(false);
+  const [allMentorInfo, setAllMentorInfo] = useState(false);
+
+  useEffect(() => {
+    if (allMentorInfo) {
+      document.body.classList.add("disabled-body");
+    } else {
+      document.body.classList.remove("disabled-body");
+    }
+  }, [allMentorInfo]);
 
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -1136,19 +1137,38 @@ const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
               id: 2,
               icon: (
                 <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 18 18"
+                  width="18"
+                  height="14"
+                  viewBox="0 0 20 16"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M8.7498 0C9.1295 0 9.4434 0.28201 9.4931 0.64808L9.5 0.74985L9.5012 8H16.7543C17.1685 8 17.5043 8.3358 17.5043 8.75C17.5043 9.1297 17.2221 9.4435 16.8561 9.4932L16.7543 9.5H9.5012L9.5032 16.7491C9.5033 17.1633 9.1676 17.4993 8.7534 17.4993C8.3737 17.4993 8.0598 17.2173 8.0101 16.8512L8.0032 16.7494L8.0012 9.5H0.752197C0.337977 9.5 0.00219727 9.1642 0.00219727 8.75C0.00219727 8.3703 0.284347 8.0565 0.650427 8.0068L0.752197 8H8.0012L8 0.75015C7.9999 0.33594 8.3356 0 8.7498 0Z"
+                    d="M2.25 0C1.00736 0 0 1.00736 0 2.25V4.75C0 5.99264 1.00736 7 2.25 7H4.75C5.99264 7 7 5.99264 7 4.75V2.25C7 1.00736 5.99264 0 4.75 0H2.25ZM1.5 2.25C1.5 1.83579 1.83579 1.5 2.25 1.5H4.75C5.16421 1.5 5.5 1.83579 5.5 2.25V4.75C5.5 5.16421 5.16421 5.5 4.75 5.5H2.25C1.83579 5.5 1.5 5.16421 1.5 4.75V2.25ZM9.25 1C8.8358 1 8.5 1.33579 8.5 1.75C8.5 2.16421 8.8358 2.5 9.25 2.5H19.25C19.6642 2.5 20 2.16421 20 1.75C20 1.33579 19.6642 1 19.25 1H9.25ZM9.25 4C8.8358 4 8.5 4.33579 8.5 4.75C8.5 5.16421 8.8358 5.5 9.25 5.5H16.25C16.6642 5.5 17 5.16421 17 4.75C17 4.33579 16.6642 4 16.25 4H9.25ZM2.25 9C1.00736 9 0 10.0074 0 11.25V13.75C0 14.9926 1.00736 16 2.25 16H4.75C5.99264 16 7 14.9926 7 13.75V11.25C7 10.0074 5.99264 9 4.75 9H2.25ZM1.5 11.25C1.5 10.8358 1.83579 10.5 2.25 10.5H4.75C5.16421 10.5 5.5 10.8358 5.5 11.25V13.75C5.5 14.1642 5.16421 14.5 4.75 14.5H2.25C1.83579 14.5 1.5 14.1642 1.5 13.75V11.25ZM9.25 10C8.8358 10 8.5 10.3358 8.5 10.75C8.5 11.1642 8.8358 11.5 9.25 11.5H19.25C19.6642 11.5 20 11.1642 20 10.75C20 10.3358 19.6642 10 19.25 10H9.25ZM9.25 13C8.8358 13 8.5 13.3358 8.5 13.75C8.5 14.1642 8.8358 14.5 9.25 14.5H16.25C16.6642 14.5 17 14.1642 17 13.75C17 13.3358 16.6642 13 16.25 13H9.25Z"
                     fill={menu2Active === 2 ? "#C30532" : "#474747"}
                   />
                 </svg>
               ),
               title: "Mentors",
+            },
+
+            {
+              id: 3,
+              icon: (
+<svg
+                  width="18"
+                  height="14"
+                  viewBox="0 0 20 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.25 0C1.00736 0 0 1.00736 0 2.25V4.75C0 5.99264 1.00736 7 2.25 7H4.75C5.99264 7 7 5.99264 7 4.75V2.25C7 1.00736 5.99264 0 4.75 0H2.25ZM1.5 2.25C1.5 1.83579 1.83579 1.5 2.25 1.5H4.75C5.16421 1.5 5.5 1.83579 5.5 2.25V4.75C5.5 5.16421 5.16421 5.5 4.75 5.5H2.25C1.83579 5.5 1.5 5.16421 1.5 4.75V2.25ZM9.25 1C8.8358 1 8.5 1.33579 8.5 1.75C8.5 2.16421 8.8358 2.5 9.25 2.5H19.25C19.6642 2.5 20 2.16421 20 1.75C20 1.33579 19.6642 1 19.25 1H9.25ZM9.25 4C8.8358 4 8.5 4.33579 8.5 4.75C8.5 5.16421 8.8358 5.5 9.25 5.5H16.25C16.6642 5.5 17 5.16421 17 4.75C17 4.33579 16.6642 4 16.25 4H9.25ZM2.25 9C1.00736 9 0 10.0074 0 11.25V13.75C0 14.9926 1.00736 16 2.25 16H4.75C5.99264 16 7 14.9926 7 13.75V11.25C7 10.0074 5.99264 9 4.75 9H2.25ZM1.5 11.25C1.5 10.8358 1.83579 10.5 2.25 10.5H4.75C5.16421 10.5 5.5 10.8358 5.5 11.25V13.75C5.5 14.1642 5.16421 14.5 4.75 14.5H2.25C1.83579 14.5 1.5 14.1642 1.5 13.75V11.25ZM9.25 10C8.8358 10 8.5 10.3358 8.5 10.75C8.5 11.1642 8.8358 11.5 9.25 11.5H19.25C19.6642 11.5 20 11.1642 20 10.75C20 10.3358 19.6642 10 19.25 10H9.25ZM9.25 13C8.8358 13 8.5 13.3358 8.5 13.75C8.5 14.1642 8.8358 14.5 9.25 14.5H16.25C16.6642 14.5 17 14.1642 17 13.75C17 13.3358 16.6642 13 16.25 13H9.25Z"
+                    fill={menu2Active === 3 ? "#C30532" : "#474747"}
+                  />
+                </svg>
+              ),
+              title: "Upcoming mentor session",
             },
           ]}
           setMenuLength={setMenuLength}
@@ -1163,6 +1183,12 @@ const MainContent = ({ isActive, allMentorInfo, setAllMentorInfo }) => {
           )}
           {menu2Active === 2 && (
             <AllMentors
+            allMentorInfo={allMentorInfo}
+            setAllMentorInfo={setAllMentorInfo}
+            />
+          )}
+          {menu2Active === 3 && (
+            <UpcomingMentorSession
             allMentorInfo={allMentorInfo}
             setAllMentorInfo={setAllMentorInfo}
             />
