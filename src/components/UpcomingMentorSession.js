@@ -1,45 +1,24 @@
 import React, { useState, useEffect } from "react";
-// import axios from "axios";
+import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
 export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
-  const [allMentors, setAllMentors] = useState([]);
+  const [allUpcomingSessions, setAllUpcomingSessions] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedMentorId, setSelectedMentorId] = useState(null);
+  const [meetingLink, setMeetingLink] = useState("");
 
   useEffect(() => {
-    // const fetchMentors = async () => {
-    //   try {
-    //     setIsLoading(true);
-    //     const response = await axios.post(
-    //       "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
-    //     );
-    //     console.log(response.data);
-    //     setAllMentors(response.data);
-    //     setIsLoading(false);
-    //   } catch (error) {
-    //     setErrorMessage(error.message);
-    //     setIsLoading(false);
-    //   }
-    // };
-
-    const fetchUpcomingSession = () => {
+    const fetchUpcomingSessions = async () => {
       try {
         setIsLoading(true);
-
-        setAllMentors([
-          {
-            id: "1",
-            fullName: "Comfort Gift",
-            jobRole: "Business analyst",
-            date: "Wed, November 5",
-            time: "2pm - 3pm",
-            picture:
-              "https://9jadelivery.com/femaletechMobile/storage/app/images/4344.jpg",
-          },
-        ]);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/allBookedSessions"
+        );
+        console.log(response.data);
+        setAllUpcomingSessions(response.data);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -47,8 +26,16 @@ export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
       }
     };
 
-    fetchUpcomingSession();
+    fetchUpcomingSessions();
   }, [setIsLoading, setErrorMessage]);
+
+  const handleInputChange = ({ target }) => {
+    setMeetingLink(target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+  };
 
   return (
     <>
@@ -61,16 +48,17 @@ export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          {allMentors &&
-            allMentors.length > 0 &&
-            allMentors.map((item, index) => (
+          {allUpcomingSessions &&
+            allUpcomingSessions.length > 0 &&
+            allUpcomingSessions.map((item, index) => (
               <UpcomingSession
                 upcomingSession={item}
                 key={index}
-                allMentorInfo={allMentorInfo}
-                setAllMentorInfo={setAllMentorInfo}
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
+                onSubmit={handleSubmit}
+                onInputChange={handleInputChange}
+                meetingLink={meetingLink}
               />
             ))}
         </ul>
@@ -81,16 +69,12 @@ export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
 
 const UpcomingSession = ({
   upcomingSession,
-  allMentorInfo,
-  setAllMentorInfo,
   selectedMentorId,
   setSelectedMentorId,
+  onSubmit,
+  onInputChange,
+  meetingLink,
 }) => {
-  const handleLearnMoreClick = () => {
-    setSelectedMentorId(upcomingSession.id);
-    setAllMentorInfo(true);
-  };
-
   return (
     <>
       <li
@@ -106,12 +90,12 @@ const UpcomingSession = ({
           <div style={{ width: "20%" }}>
             <img
               src={
-                upcomingSession.picture.includes("images")
-                  ? upcomingSession.picture
+                upcomingSession.mentorImage.includes("images")
+                  ? upcomingSession.mentorImage
                   : MentorPlaceholder
               }
               style={{ width: "100%" }}
-              alt="Podcast Cover"
+              alt="Mentor"
               className="mindfulness-cover"
             />
           </div>
@@ -129,7 +113,7 @@ const UpcomingSession = ({
                 marginBottom: "0.5rem",
               }}
             >
-              {upcomingSession.fullName}
+              {upcomingSession.mentorName}
             </h3>
             <p>
               {`Profession: `}
@@ -139,7 +123,7 @@ const UpcomingSession = ({
                   color: "#000000",
                 }}
               >
-                {upcomingSession.jobRole}
+                {upcomingSession.mentorProfession}
               </span>
             </p>
           </div>
@@ -155,12 +139,12 @@ const UpcomingSession = ({
           <div style={{ width: "20%", padding: "0" }}>
             <img
               src={
-                upcomingSession.picture.includes("images")
-                  ? upcomingSession.picture
+                upcomingSession.menteeImage.includes("images")
+                  ? upcomingSession.menteeImage
                   : MentorPlaceholder
               }
               style={{ width: "100%" }}
-              alt="Podcast Cover"
+              alt="Mentee"
               className="mindfulness-cover"
             />
           </div>
@@ -178,7 +162,7 @@ const UpcomingSession = ({
                 marginBottom: "0.5rem",
               }}
             >
-              {upcomingSession.fullName}
+              {upcomingSession.menteeName}
             </h3>
             <p>
               {`Profession: `}
@@ -188,54 +172,73 @@ const UpcomingSession = ({
                   color: "#000000",
                 }}
               >
-                {upcomingSession.jobRole}
+                {upcomingSession.menteeProfession}
               </span>
             </p>
           </div>
         </div>
-        <div>
-          <p>Session Date & Time:</p>
-          <p>{`${upcomingSession.date} . ${upcomingSession.time}`}</p>
+        <div
+          style={{
+            margin: "0.5rem 0",
+          }}
+        >
+          <p
+            style={{
+              fontSize: "1.3rem",
+            }}
+          >
+            Session Date & Time:
+          </p>
+          <p
+            style={{
+              fontSize: "1.3rem",
+              marginTop: "0.5rem",
+            }}
+          >{`${upcomingSession.startSession} - ${upcomingSession.session_date}`}</p>
         </div>
-        <div>
-          <input
-            type="text"
-            name="meetingLink"
-            value={meetingLink}
-            onChange={handleInputChange}
-            placeholder="Meeting Schedule Link"
-          />
-          <button type="submit" className="continue btn2Style">
-            {editMode ? "Update event" : "List event"}
-          </button>
+        <div
+          style={{
+            border: "1px solid #c30532",
+            borderRadius: "6px",
+            padding: "0.7rem 1rem 0.7rem 1.2rem",
+          }}
+        >
+          <form onSubmit={onSubmit}>
+            <input
+              type="text"
+              name="meetingLink"
+              value={meetingLink}
+              onChange={onInputChange}
+              placeholder="Meeting Schedule Link"
+              style={{
+                border: "none",
+                outline: "none",
+              }}
+            />
+            <button
+              type="submit"
+              className="btn2Style"
+              style={{
+                background: "#c30532",
+                textTransform: "capitalize",
+                fontSize: "1.2rem",
+                padding: "1.2rem 3rem",
+                margin: "0",
+              }}
+            >
+              Send
+            </button>
+          </form>
         </div>
       </li>
 
-      {allMentorInfo && selectedMentorId === upcomingSession.id && (
+      {/* {allMentorInfo && selectedMentorId === upcomingSession.id && (
         <MentorInformation
           upcomingSession={upcomingSession}
           setAllMentorInfo={setAllMentorInfo}
         />
-      )}
+      )} */}
     </>
-  );
-};
-
-
-sfc
-
-
-const Toggle = () => {
-  const [isOn, setIsOn] = useState(false);
-
-  const handleToggle = () => {
-    setIsOn((prevState) => !prevState);
-  };
-
-  return (
-    <div className="toggle-switch" onClick={handleToggle}>
-      <div className={`slider ${isOn ? "on" : ""}`}></div>
-    </div>
   );
 };
 

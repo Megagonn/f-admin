@@ -17,7 +17,7 @@ import AdminSpotlight from "../AdminSpotlight.js";
 import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 import withAuth from "../withAuth.js";
-import MentorshipRequest from "../MentorshipRequest.js";
+import MentorshipRequests from "../MentorshipRequests.js";
 import AllMentors from "../AllMentors.js";
 import UpcomingMentorSession from "../UpcomingMentorSession.js";
 
@@ -1176,7 +1176,7 @@ const MainContent = ({ isActive }) => {
           setFilePreview={setFilePreview}
         >
           {menu2Active === 1 && (
-            <MentorshipRequest
+            <MentorshipRequests
               allMentorInfo={allMentorInfo}
               setAllMentorInfo={setAllMentorInfo}
             />

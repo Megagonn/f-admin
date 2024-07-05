@@ -9,6 +9,8 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedMentorId, setSelectedMentorId] = useState(null);
 
+  const [suspendMentor, setSuspendMentor] = useState(false);
+
   useEffect(() => {
     const fetchMentors = async () => {
       try {
@@ -16,7 +18,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
         );
-        console.log(response.data);
+        console.log(response.data)
         setAllMentors(response.data);
         setIsLoading(false);
       } catch (error) {
@@ -28,25 +30,36 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
     fetchMentors();
   }, [setIsLoading, setErrorMessage]);
 
-  const handleRemoveMentor = (userId) => {
-    const removeMentor = async () => {
-      try {
-        console.log(`userId:${userId}`);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
-          { userId }
-        );
-        if (response.data && response.data.success) {
-          setAllMentorInfo(false);
-        } else {
-          console.log("Failed to admit mentor: ", response.data);
-        }
-      } catch (error) {
-        console.log(error.message);
+  const handleRemoveMentor = async (userId) => {
+    try {
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
+        { userId }
+      );
+      if (response.data && response.data.success) {
+        setAllMentorInfo(false);
+      } else {
+        console.log("Failed to admit mentor: ", response.data);
       }
-    };
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
-    removeMentor();
+  const handleToggle = async (userId) => {
+    try {
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/suspendMentor",
+        { userId }
+      );
+      if (response.data && response.data.success) {
+        setSuspendMentor(true);
+      } else {
+        console.log("Failed to suspend mentor: ", response.data);
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 
   return (
@@ -64,13 +77,15 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
             allMentors.length > 0 &&
             allMentors.map((item, index) => (
               <Mentor
-                 mentor={item}
+                mentor={item}
                 key={index}
                 allMentorInfo={allMentorInfo}
                 setAllMentorInfo={setAllMentorInfo}
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
                 onRemoveMentor={handleRemoveMentor}
+                onToggle={handleToggle}
+                suspendMentor={suspendMentor}
               />
             ))}
         </ul>
@@ -80,27 +95,29 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
 };
 
 const Mentor = ({
-   mentor,
+  mentor,
   allMentorInfo,
   setAllMentorInfo,
   selectedMentorId,
   setSelectedMentorId,
   onRemoveMentor,
+  onToggle,
+  suspendMentor,
 }) => {
   const handleLearnMoreClick = () => {
-    setSelectedMentorId( mentor.id);
+    setSelectedMentorId(mentor.id);
     setAllMentorInfo(true);
   };
 
   return (
     <>
-      { mentor.permission ? (
+      {mentor.permission ? (
         <li>
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
-                 mentor.picture.includes("images")
-                  ?  mentor.picture
+                mentor.picture.includes("images")
+                  ? mentor.picture
                   : MentorPlaceholder
               }
               style={{ width: "100%" }}
@@ -121,7 +138,7 @@ const Mentor = ({
                 marginBottom: "0.5rem",
               }}
             >
-              { mentor.fullName}
+              {mentor.fullName}
             </h3>
             <p>
               {`Profession: `}
@@ -131,7 +148,7 @@ const Mentor = ({
                   color: "#000000",
                 }}
               >
-                { mentor.jobRole}
+                {mentor.jobRole}
               </span>
             </p>
             <p>
@@ -142,7 +159,7 @@ const Mentor = ({
                   color: "#000000",
                 }}
               >
-                { mentor.levelOfExperience}
+                {mentor.levelOfExperience}
               </span>
             </p>
             <p>
@@ -153,7 +170,7 @@ const Mentor = ({
                   color: "#000000",
                 }}
               >
-                { mentor.jobRole}
+                {mentor.jobRole}
               </span>
             </p>
 
@@ -186,11 +203,13 @@ const Mentor = ({
       ) : (
         ""
       )}
-      {allMentorInfo && selectedMentorId ===  mentor.id && (
+      {allMentorInfo && selectedMentorId === mentor.id && (
         <MentorInformation
-           mentor={ mentor}
+          mentor={mentor}
           setAllMentorInfo={setAllMentorInfo}
           onRemoveMentor={onRemoveMentor}
+          onToggle={onToggle}
+          suspendMentor={suspendMentor}
         />
       )}
     </>
@@ -198,9 +217,11 @@ const Mentor = ({
 };
 
 const MentorInformation = ({
-   mentor,
+  mentor,
   setAllMentorInfo,
   onRemoveMentor,
+  onToggle,
+  suspendMentor,
 }) => {
   return (
     <div
@@ -233,7 +254,11 @@ const MentorInformation = ({
         >
           Suspend Mentor
         </p>
-        <Toggle />
+        <Toggle
+          onToggle={onToggle}
+          mentor={mentor}
+          suspendMentor={suspendMentor}
+        />
       </div>
       <div
         style={{
@@ -251,8 +276,8 @@ const MentorInformation = ({
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
-                 mentor.picture.includes("images")
-                  ?  mentor.picture
+                mentor.picture.includes("images")
+                  ? mentor.picture
                   : MentorPlaceholder
               }
               style={{ width: "100%" }}
@@ -273,7 +298,7 @@ const MentorInformation = ({
                 marginBottom: "0.8rem",
               }}
             >
-              { mentor.fullName}
+              {mentor.fullName}
             </h3>
             <p
               style={{
@@ -286,7 +311,7 @@ const MentorInformation = ({
                   fontWeight: "700",
                 }}
               >
-                { mentor.jobRole}
+                {mentor.jobRole}
               </span>
             </p>
             <p
@@ -300,7 +325,7 @@ const MentorInformation = ({
                   fontWeight: "700",
                 }}
               >
-                { mentor.levelOfExperience}
+                {mentor.levelOfExperience}
               </span>
             </p>
 
@@ -315,7 +340,7 @@ const MentorInformation = ({
                   fontWeight: "700",
                 }}
               >
-                { mentor.jobRole}
+                {mentor.jobRole}
               </span>
             </p>
           </div>
@@ -338,7 +363,7 @@ const MentorInformation = ({
                 fontWeight: "800",
               }}
             >
-              { mentor.total_no_session}
+              {mentor.total_no_session}
             </span>
           </p>
           <p>
@@ -348,7 +373,7 @@ const MentorInformation = ({
                 fontWeight: "800",
               }}
             >
-              { mentor.total_incoming_time}
+              {mentor.total_incoming_time}
             </span>
           </p>
         </div>
@@ -361,7 +386,7 @@ const MentorInformation = ({
               color: "#828282",
             }}
           >
-            { mentor.aboutMe}
+            {mentor.aboutMe}
           </p>
         </div>
         <p
@@ -369,12 +394,12 @@ const MentorInformation = ({
             margin: "1.2rem 0 1.5rem 0",
             fontWeight: "700",
           }}
-        >{`LinkedIn: ${ mentor.linkedInProfile}`}</p>
+        >{`LinkedIn: ${mentor.linkedInProfile}`}</p>
         <div>
           Availability Date:
           <p style={{ marginTop: "0.5rem" }}>
-            { mentor.available_session
-              ?  mentor.available_session
+            {mentor.available_session
+              ? mentor.available_session
               : "No available date"}
           </p>
         </div>
@@ -393,7 +418,7 @@ const MentorInformation = ({
               fontWeight: "700",
             }}
             className="btn2Style"
-            onClick={() => onRemoveMentor( mentor.userId)}
+            onClick={() => onRemoveMentor(mentor.userId)}
           >
             Remove Mentor
           </button>
@@ -415,16 +440,10 @@ const MentorInformation = ({
   );
 };
 
-const Toggle = () => {
-  const [isOn, setIsOn] = useState(false);
-
-  const handleToggle = () => {
-    setIsOn((prevState) => !prevState);
-  };
-
+const Toggle = ({ onToggle, mentor, suspendMentor }) => {
   return (
-    <div className="toggle-switch" onClick={handleToggle}>
-      <div className={`slider ${isOn ? "on" : ""}`}></div>
+    <div className="toggle-switch" onClick={onToggle(mentor.userId)}>
+      <div className={`slider ${suspendMentor ? "suspend-mentor" : ""}`}></div>
     </div>
   );
 };

@@ -777,7 +777,7 @@ ul.resource-page {
 }
 
 .admin-login-page > div:nth-of-type(2) {
-  width: 36.5%;
+  width: 38.5%;
 }
 
 .admin-login-page > div:nth-of-type(3) {
@@ -848,7 +848,7 @@ ul.resource-page {
   transition: all 0.2s;
 }
 
-.toggle-switch .slider.on {
+.toggle-switch .slider.suspend-mentor {
   left: 18px;
   background-color: #c30532;
 }

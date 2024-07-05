@@ -3,7 +3,7 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
+export const MentorshipRequests = ({ allMentorInfo, setAllMentorInfo }) => {
   const [allMentorRequests, setAllMentorRequests] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -16,7 +16,6 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
         );
-        console.log(response.data);
         setAllMentorRequests(response.data);
         setIsLoading(false);
       } catch (error) {
@@ -50,26 +49,22 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
     acceptMentor();
   };
 
-  const handleRejectMentor = (userId) => {
-    const rejectMentor = async () => {
-      try {
-        console.log(`userId:${userId}`);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
-          { userId }
-        );
-        console.log(response.data);
-        if (response.data && response.data.success) {
-          setAllMentorInfo(false);
-        } else {
-          console.log("Failed to admit mentor: ", response.data);
-        }
-      } catch (error) {
-        console.log(error.message);
+  const handleRejectMentor = async (userId) => {
+    try {
+      console.log(`userId:${userId}`);
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
+        { userId }
+      );
+      console.log(response.data);
+      if (response.data && response.data.success) {
+        setAllMentorInfo(false);
+      } else {
+        console.log("Failed to admit mentor: ", response.data);
       }
-    };
-
-    rejectMentor();
+    } catch (error) {
+      console.log(error.message);
+    }
   };
 
   return (
@@ -86,7 +81,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
           {allMentorRequests &&
             allMentorRequests.length > 0 &&
             allMentorRequests.map((item, index) => (
-              <SingleMentorshipRequest
+              <MentorshipRequest
                 mentorRequest={item}
                 key={index}
                 allMentorInfo={allMentorInfo}
@@ -103,7 +98,7 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
   );
 };
 
-const SingleMentorshipRequest = ({
+const MentorshipRequest = ({
   mentorRequest,
   allMentorInfo,
   setAllMentorInfo,
@@ -119,8 +114,8 @@ const SingleMentorshipRequest = ({
 
   return (
     <>
-    {!mentorRequest.permission?   
-      <li>
+      {mentorRequest.permission === "false" ? (
+        <li>
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
@@ -148,15 +143,39 @@ const SingleMentorshipRequest = ({
             >
               {mentorRequest.fullName}
             </h3>
-            <p>{`Profession: `}<span style={{
-              fontWeight: "700", color: "#000000",
-            }}>{mentorRequest.jobRole}</span></p>
-            <p>{`Experience: `}<span style={{
-              fontWeight: "700", color: "#000000",
-            }}>{mentorRequest.levelOfExperience}</span></p>
-            <p>{`Current role: `}<span style={{
-              fontWeight: "700", color: "#000000",
-            }}>{mentorRequest.jobRole}</span></p>
+            <p>
+              {`Profession: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                {mentorRequest.jobRole}
+              </span>
+            </p>
+            <p>
+              {`Experience: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                {mentorRequest.levelOfExperience}
+              </span>
+            </p>
+            <p>
+              {`Current role: `}
+              <span
+                style={{
+                  fontWeight: "700",
+                  color: "#000000",
+                }}
+              >
+                {mentorRequest.jobRole}
+              </span>
+            </p>
 
             <button
               style={{
@@ -183,9 +202,11 @@ const SingleMentorshipRequest = ({
               </span>
             </button>
           </div>
-      </li>
-        :""}
-   
+        </li>
+      ) : (
+        ""
+      )}
+
       {allMentorInfo && selectedMentorId === mentorRequest.id && (
         <MentorInformation
           mentorRequest={mentorRequest}
@@ -275,24 +296,45 @@ const MentorInformation = ({
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Profession: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.jobRole}</span></p>
+          >
+            {`Profession: `}
+            <span
+              style={{
+                fontWeight: "700",
+              }}
+            >
+              {mentorRequest.jobRole}
+            </span>
+          </p>
           <p
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Experience: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.levelOfExperience}</span></p>
-          
+          >
+            {`Experience: `}
+            <span
+              style={{
+                fontWeight: "700",
+              }}
+            >
+              {mentorRequest.levelOfExperience}
+            </span>
+          </p>
+
           <p
             style={{
               marginBottom: "0.3rem",
             }}
-          >{`Current role: `}<span style={{
-            fontWeight: "700",
-          }}>{mentorRequest.jobRole}</span></p>
+          >
+            {`Current role: `}
+            <span
+              style={{
+                fontWeight: "700",
+              }}
+            >
+              {mentorRequest.jobRole}
+            </span>
+          </p>
         </div>
       </div>
       <div>
@@ -353,4 +395,4 @@ const MentorInformation = ({
   );
 };
 
-export default MentorshipRequest;
+export default MentorshipRequests;
