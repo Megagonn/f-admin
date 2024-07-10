@@ -3,32 +3,15 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
-  const [allMentors, setAllMentors] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+export const AllMentors = ({
+  allMentorInfo,
+  setAllMentorInfo,
+  apiData,
+  isLoading,
+  errorMessage,
+}) => {
+
   const [selectedMentorId, setSelectedMentorId] = useState(null);
-
-  const [suspendMentor, setSuspendMentor] = useState(false);
-
-  useEffect(() => {
-    const fetchMentors = async () => {
-      try {
-        setIsLoading(true);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
-        );
-        console.log(response.data)
-        setAllMentors(response.data);
-        setIsLoading(false);
-      } catch (error) {
-        setErrorMessage(error.message);
-        setIsLoading(false);
-      }
-    };
-
-    fetchMentors();
-  }, [setIsLoading, setErrorMessage]);
 
   const handleRemoveMentor = async (userId) => {
     try {
@@ -46,22 +29,6 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
     }
   };
 
-  const handleToggle = async (userId) => {
-    try {
-      const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/suspendMentor",
-        { userId }
-      );
-      if (response.data && response.data.success) {
-        setSuspendMentor(true);
-      } else {
-        console.log("Failed to suspend mentor: ", response.data);
-      }
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
-
   return (
     <>
       {errorMessage && (
@@ -73,9 +40,9 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          {allMentors &&
-            allMentors.length > 0 &&
-            allMentors.map((item, index) => (
+          {apiData &&
+            apiData.length > 0 &&
+            apiData.map((item, index) => (
               <Mentor
                 mentor={item}
                 key={index}
@@ -84,8 +51,6 @@ export const MentorshipRequest = ({ allMentorInfo, setAllMentorInfo }) => {
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
                 onRemoveMentor={handleRemoveMentor}
-                onToggle={handleToggle}
-                suspendMentor={suspendMentor}
               />
             ))}
         </ul>
@@ -101,8 +66,6 @@ const Mentor = ({
   selectedMentorId,
   setSelectedMentorId,
   onRemoveMentor,
-  onToggle,
-  suspendMentor,
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedMentorId(mentor.id);
@@ -208,21 +171,13 @@ const Mentor = ({
           mentor={mentor}
           setAllMentorInfo={setAllMentorInfo}
           onRemoveMentor={onRemoveMentor}
-          onToggle={onToggle}
-          suspendMentor={suspendMentor}
         />
       )}
     </>
   );
 };
 
-const MentorInformation = ({
-  mentor,
-  setAllMentorInfo,
-  onRemoveMentor,
-  onToggle,
-  suspendMentor,
-}) => {
+const MentorInformation = ({ mentor, setAllMentorInfo, onRemoveMentor }) => {
   return (
     <div
       style={{
@@ -254,11 +209,7 @@ const MentorInformation = ({
         >
           Suspend Mentor
         </p>
-        <Toggle
-          onToggle={onToggle}
-          mentor={mentor}
-          suspendMentor={suspendMentor}
-        />
+        <ToggleSwitch mentor={mentor} />
       </div>
       <div
         style={{
@@ -440,12 +391,67 @@ const MentorInformation = ({
   );
 };
 
-const Toggle = ({ onToggle, mentor, suspendMentor }) => {
+const ToggleSwitch = ({ mentor }) => {
+  const [isOn, setIsOn] = useState(false);
+  const [toggleIsLoading, setToggleIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (mentor.suspended === "0") {
+      console.log(0);
+      setIsOn(false);
+    } else {
+      console.log(1);
+      setIsOn(true);
+    }
+  }, [mentor.suspended]);
+
+  const handleToggle = async (userId) => {
+    if (!isOn) {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/suspendMentor",
+          { userId }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(true);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to suspend mentor: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    } else {
+      try {
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/liftSuspensionOnMentor",
+          { userId }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(false);
+        } else {
+          console.log("Failed to suspend mentor: ", response.data);
+        }
+      } catch (error) {
+        console.log(error.message);
+      }
+    }
+  };
+
   return (
-    <div className="toggle-switch" onClick={onToggle(mentor.userId)}>
-      <div className={`slider ${suspendMentor ? "suspend-mentor" : ""}`}></div>
+    <div
+      className="toggle-switch"
+      onClick={() => !toggleIsLoading && handleToggle(mentor.userId)}
+      style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
+    >
+      <div className={`slider ${isOn ? "suspend-mentor" : ""}`}></div>
     </div>
   );
 };
 
-export default MentorshipRequest;
+export default AllMentors;

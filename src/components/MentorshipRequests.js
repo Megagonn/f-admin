@@ -1,31 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const MentorshipRequests = ({ allMentorInfo, setAllMentorInfo }) => {
-  const [allMentorRequests, setAllMentorRequests] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+export const MentorshipRequests = ({
+  allMentorInfo,
+  setAllMentorInfo,
+  apiData,
+  isLoading,
+  errorMessage,
+}) => {
+
   const [selectedMentorId, setSelectedMentorId] = useState(null);
-
-  useEffect(() => {
-    const fetchMentorRequests = async () => {
-      try {
-        setIsLoading(true);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
-        );
-        setAllMentorRequests(response.data);
-        setIsLoading(false);
-      } catch (error) {
-        setErrorMessage(error.message);
-        setIsLoading(false);
-      }
-    };
-
-    fetchMentorRequests();
-  }, [setIsLoading, setErrorMessage]);
 
   const handleAcceptMentor = (userId) => {
     const acceptMentor = async () => {
@@ -78,9 +64,9 @@ export const MentorshipRequests = ({ allMentorInfo, setAllMentorInfo }) => {
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          {allMentorRequests &&
-            allMentorRequests.length > 0 &&
-            allMentorRequests.map((item, index) => (
+          {apiData &&
+            apiData.length > 0 &&
+            apiData.map((item, index) => (
               <MentorshipRequest
                 mentorRequest={item}
                 key={index}

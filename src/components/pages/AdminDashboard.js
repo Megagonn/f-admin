@@ -23,16 +23,11 @@ import UpcomingMentorSession from "../UpcomingMentorSession.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
-  
 
   return (
     <div className="admin">
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
-      <MainContent
-        isActive={isActive}
-        key={isActive}
-        
-      />
+      <MainContent isActive={isActive} key={isActive} />
     </div>
   );
 };
@@ -51,12 +46,53 @@ const MainContent = ({ isActive }) => {
   const [allMentorInfo, setAllMentorInfo] = useState(false);
 
   useEffect(() => {
+    if (isActive === 9) {
+      if (menu2Active === 1) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
+        );
+      } else if (menu2Active === 2) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
+        );
+      } else if (menu2Active === 3) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/allBookedSessions"
+        );
+      }
+    }
+  }, [isActive, menu2Active]);
+
+  const fetchMentors = async (url) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(url);
+      setApiData(response.data);
+      setIsLoading(false);
+    } catch (error) {
+      setErrorMessage(error.message);
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
     if (allMentorInfo) {
       document.body.classList.add("disabled-body");
     } else {
       document.body.classList.remove("disabled-body");
+      if (isActive === 9) {
+      if (menu2Active === 1) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
+        );
+      } else if (menu2Active === 2) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
+        );
+      }
     }
-  }, [allMentorInfo]);
+    }
+  }, [allMentorInfo, menu2Active, isActive]);
 
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -1155,7 +1191,7 @@ const MainContent = ({ isActive }) => {
             {
               id: 3,
               icon: (
-<svg
+                <svg
                   width="18"
                   height="14"
                   viewBox="0 0 20 16"
@@ -1179,18 +1215,27 @@ const MainContent = ({ isActive }) => {
             <MentorshipRequests
               allMentorInfo={allMentorInfo}
               setAllMentorInfo={setAllMentorInfo}
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
             />
           )}
           {menu2Active === 2 && (
             <AllMentors
-            allMentorInfo={allMentorInfo}
-            setAllMentorInfo={setAllMentorInfo}
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
             />
           )}
           {menu2Active === 3 && (
             <UpcomingMentorSession
-            allMentorInfo={allMentorInfo}
-            setAllMentorInfo={setAllMentorInfo}
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
             />
           )}
         </AdminMenu2>

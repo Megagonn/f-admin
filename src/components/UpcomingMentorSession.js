@@ -1,33 +1,16 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState } from "react";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
-  const [allUpcomingSessions, setAllUpcomingSessions] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+export const UpcomingMentorSession = ({
+  allMentorInfo,
+  setAllMentorInfo,
+  apiData,
+  isLoading,
+  errorMessage,
+}) => {
   const [selectedMentorId, setSelectedMentorId] = useState(null);
   const [meetingLink, setMeetingLink] = useState("");
-
-  useEffect(() => {
-    const fetchUpcomingSessions = async () => {
-      try {
-        setIsLoading(true);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/allBookedSessions"
-        );
-        console.log(response.data);
-        setAllUpcomingSessions(response.data);
-        setIsLoading(false);
-      } catch (error) {
-        setErrorMessage(error.message);
-        setIsLoading(false);
-      }
-    };
-
-    fetchUpcomingSessions();
-  }, [setIsLoading, setErrorMessage]);
 
   const handleInputChange = ({ target }) => {
     setMeetingLink(target.value);
@@ -48,9 +31,9 @@ export const UpcomingMentorSession = ({ allMentorInfo, setAllMentorInfo }) => {
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          {allUpcomingSessions &&
-            allUpcomingSessions.length > 0 &&
-            allUpcomingSessions.map((item, index) => (
+          {apiData &&
+            apiData.length > 0 &&
+            apiData.map((item, index) => (
               <UpcomingSession
                 upcomingSession={item}
                 key={index}
@@ -88,16 +71,18 @@ const UpcomingSession = ({
       >
         <div style={{ position: "static", padding: "0" }}>
           <div style={{ width: "20%" }}>
-            <img
-              src={
-                upcomingSession.mentorImage.includes("images")
-                  ? upcomingSession.mentorImage
-                  : MentorPlaceholder
-              }
-              style={{ width: "100%" }}
-              alt="Mentor"
-              className="mindfulness-cover"
-            />
+            {upcomingSession && upcomingSession.mentorImage && (
+              <img
+                src={
+                  upcomingSession.mentorImage.includes("images")
+                    ? upcomingSession.mentorImage
+                    : MentorPlaceholder
+                }
+                style={{ width: "100%" }}
+                alt="Mentor"
+                className="mindfulness-cover"
+              />
+            )}
           </div>
           <div
             style={{
@@ -137,16 +122,18 @@ const UpcomingSession = ({
           }}
         >
           <div style={{ width: "20%", padding: "0" }}>
-            <img
-              src={
-                upcomingSession.menteeImage.includes("images")
-                  ? upcomingSession.menteeImage
-                  : MentorPlaceholder
-              }
-              style={{ width: "100%" }}
-              alt="Mentee"
-              className="mindfulness-cover"
-            />
+            {upcomingSession && upcomingSession.menteeImage && (
+              <img
+                src={
+                  upcomingSession.menteeImage.includes("images")
+                    ? upcomingSession.menteeImage
+                    : MentorPlaceholder
+                }
+                style={{ width: "100%" }}
+                alt="Mentor"
+                className="mindfulness-cover"
+              />
+            )}
           </div>
           <div
             style={{
