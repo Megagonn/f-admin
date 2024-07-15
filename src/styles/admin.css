@@ -295,33 +295,33 @@ thead th:nth-of-type(5) {
   margin-top: 2.5rem;
 }
 
-table.local-data td {
+table.fundHer td {
   border-bottom: 1px solid #ececec;
 }
 
-table.local-data td.content > div:nth-of-type(1) {
+table.fundHer td.content > div:nth-of-type(1) {
   width: 28%;
 }
 
-table.local-data td.content h3 {
+table.fundHer td.content h3 {
   font-size: 1.5rem;
 }
 
-table.local-data .feature {
+table.fundHer .feature {
   display: flex;
 }
 
-table.local-data .feature span {
+table.fundHer .feature span {
   margin-left: 1rem;
   color: #c30532;
   font-size: 1.3rem;
 }
 
-table.local-data > thead th:nth-of-type(5) {
+table.fundHer > thead th:nth-of-type(5) {
   text-align: center;
 }
 
-table.local-data td.content2 > div:nth-of-type(1) {
+table.fundHer td.content2 > div:nth-of-type(1) {
   width: 60%;
 }
 
