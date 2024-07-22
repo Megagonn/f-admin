@@ -621,7 +621,9 @@ const MainContent = ({ isActive }) => {
                             <td></td>
                           </tr>
                         ))}
-                        <tr>
+                        <tr style={{
+                                      display: "none",
+                                    }}>
                           <td></td>
                           <td></td>
                           <td>
