@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
 
-const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
+const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
   const [fundHerFormData, setFundHerFormData] = useState({
     fundHer: [
       {
@@ -206,4 +206,4 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
   );
 };
 
-export default AdminProgrammeForm;
+export default FundHerForm;
