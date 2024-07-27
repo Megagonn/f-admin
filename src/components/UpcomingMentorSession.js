@@ -3,8 +3,6 @@ import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
 export const UpcomingMentorSession = ({
-  allMentorInfo,
-  setAllMentorInfo,
   apiData,
   isLoading,
   errorMessage,
@@ -181,50 +179,12 @@ const UpcomingSession = ({
               fontSize: "1.3rem",
               marginTop: "0.5rem",
             }}
-          >{`${upcomingSession.startSession} - ${upcomingSession.session_date}`}</p>
-        </div>
-        <div
-          style={{
-            border: "1px solid #c30532",
-            borderRadius: "6px",
-            padding: "0.7rem 1rem 0.7rem 1.2rem",
-          }}
-        >
-          <form onSubmit={onSubmit}>
-            <input
-              type="text"
-              name="meetingLink"
-              value={meetingLink}
-              onChange={onInputChange}
-              placeholder="Meeting Schedule Link"
-              style={{
-                border: "none",
-                outline: "none",
-              }}
-            />
-            <button
-              type="submit"
-              className="btn2Style"
-              style={{
-                background: "#c30532",
-                textTransform: "capitalize",
-                fontSize: "1.2rem",
-                padding: "1.2rem 3rem",
-                margin: "0",
-              }}
-            >
-              Send
-            </button>
-          </form>
+          >{upcomingSession.startSession}<span style={{
+              fontSize: "0.3rem", position:"relative", bottom:"4px", margin:"0 1rem"
+            }}>⚫</span>{upcomingSession.session_date}</p>
         </div>
       </li>
 
-      {/* {allMentorInfo && selectedMentorId === upcomingSession.id && (
-        <MentorInformation
-          upcomingSession={upcomingSession}
-          setAllMentorInfo={setAllMentorInfo}
-        />
-      )} */}
     </>
   );
 };

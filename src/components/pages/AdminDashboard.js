@@ -44,6 +44,8 @@ const MainContent = ({ isActive }) => {
   const [filePreview, setFilePreview] = useState(false);
   const [coverImagePreview, setcoverImagePreview] = useState(false);
   const [allMentorInfo, setAllMentorInfo] = useState(false);
+  const [mentorReviews, setMentorReviews] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     if (isActive === 9) {
@@ -76,23 +78,23 @@ const MainContent = ({ isActive }) => {
   };
 
   useEffect(() => {
-    if (allMentorInfo) {
+    if (allMentorInfo || mentorReviews || confirmDelete) {
       document.body.classList.add("disabled-body");
     } else {
       document.body.classList.remove("disabled-body");
       if (isActive === 9) {
-      if (menu2Active === 1) {
-        fetchMentors(
-          "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
-        );
-      } else if (menu2Active === 2) {
-        fetchMentors(
-          "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
-        );
+        if (menu2Active === 1) {
+          fetchMentors(
+            "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
+          );
+        } else if (menu2Active === 2) {
+          fetchMentors(
+            "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
+          );
+        }
       }
     }
-    }
-  }, [allMentorInfo, menu2Active, isActive]);
+  }, [allMentorInfo, mentorReviews, menu2Active, isActive, confirmDelete]);
 
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -1224,6 +1226,10 @@ const MainContent = ({ isActive }) => {
             <AllMentors
               allMentorInfo={allMentorInfo}
               setAllMentorInfo={setAllMentorInfo}
+              mentorReviews={mentorReviews}
+              setMentorReviews={setMentorReviews}
+              confirmDelete = {confirmDelete}
+              setConfirmDelete = {setConfirmDelete}
               apiData={apiData}
               isLoading={isLoading}
               errorMessage={errorMessage}
@@ -1231,8 +1237,6 @@ const MainContent = ({ isActive }) => {
           )}
           {menu2Active === 3 && (
             <UpcomingMentorSession
-              allMentorInfo={allMentorInfo}
-              setAllMentorInfo={setAllMentorInfo}
               apiData={apiData}
               isLoading={isLoading}
               errorMessage={errorMessage}

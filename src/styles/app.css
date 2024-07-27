@@ -46,6 +46,7 @@ button {
   letter-spacing: 0.1rem;
   cursor: pointer;
   text-transform: uppercase;
+  /* font-family: "Lato", sans-serif; */
 }
 
 .btn1Style {
