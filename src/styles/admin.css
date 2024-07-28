@@ -181,6 +181,9 @@ td.content img {
 }
 
 td.content > div:nth-of-type(1) {
+  width: 80%;
+}
+td.content.programs-content > div:nth-of-type(1) {
   width: 15%;
 }
 

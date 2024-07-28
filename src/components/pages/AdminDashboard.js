@@ -205,19 +205,17 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
                   )}
                   {isLoading ? (
                     <Loader />
                   ) : (
-                    apiData.map((item, index) => (
+                    apiData.present?.map((item, index) => (
                       <tr key={index}>
-                        <td>{item.id}</td>
+                        <td>{index+1}</td>
                         <td className="content">
                           <div>
                             <img src={item.eventPicture} alt="" />
@@ -308,6 +306,8 @@ const MainContent = ({ isActive }) => {
               itemToEdit={itemToEdit}
               editMode={editMode}
               setEditMode={setEditMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -416,20 +416,18 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
                   )}
                   {isLoading ? (
                     <Loader />
                   ) : (
                     apiData.map((item, index) => (
                       <tr key={index}>
-                        <td>{item.id}</td>
-                        <td className="content">
+                        <td>{index+1}</td>
+                        <td className="content programs-content">
                           <div>
                             <img src={item.picture} alt="" />
                           </div>
@@ -1079,20 +1077,18 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
-                  )}
+                  ) }
                   {isLoading ? (
                     <Loader />
                   ) : (
                     apiData.map((item, index) => (
                       <tr key={index}>
                         <td>{item.id}</td>
-                        <td className="content">
+                        <td className="content programs-content">
                           <div></div>
                           <div>
                             <h3>{item.planType}</h3>
