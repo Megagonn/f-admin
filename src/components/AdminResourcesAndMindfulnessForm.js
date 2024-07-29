@@ -13,6 +13,8 @@ const AdminResourcesAndMindfulnessForm = ({
   setcoverImagePreview,
   createAPI,
   editAPI,
+  isLoading,
+  setIsLoading,
 }) => {
   const [resourceFormData, setResourceFormData] = useState({
     file: null,
@@ -28,6 +30,7 @@ const AdminResourcesAndMindfulnessForm = ({
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
   const [addWriteUp, setAddWriteUp] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (editMode) {
@@ -126,8 +129,11 @@ const AdminResourcesAndMindfulnessForm = ({
 
   const postResource = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(createAPI, resourceData);
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -136,8 +142,11 @@ const AdminResourcesAndMindfulnessForm = ({
 
   const editResource = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(editAPI, resourceData);
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -174,11 +183,9 @@ const AdminResourcesAndMindfulnessForm = ({
       delete formDataWithoutCoverImage.cover_image;
       validateForm(formDataWithoutCoverImage);
       addResource(formDataWithoutCoverImage);
-      // console.log(formDataWithoutCoverImage);
     } else {
       validateForm(resourceFormData);
       addResource(resourceFormData);
-      console.log(resourceFormData);
     }
 
     setInputError(false);
@@ -194,7 +201,8 @@ const AdminResourcesAndMindfulnessForm = ({
       editMode ? await editResource(formData) : await postResource(formData);
       setFormSubmitted(true);
     } catch (err) {
-      console.log(err.message);
+      setErrorMessage(err.message);
+      setIsLoading(false);
     }
   };
 
@@ -204,7 +212,12 @@ const AdminResourcesAndMindfulnessForm = ({
 
   return (
     <div className="resource-form event-form programme-form">
-      <form onSubmit={handleSubmit}>
+      {errorMessage ? (
+        <ErrorMessage
+          message={`Error submitting form : ${errorMessage}`}
+        />
+      ) :
+      (<form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
         {!formSubmitted ? (
           <div>
             <label>
@@ -469,7 +482,7 @@ const AdminResourcesAndMindfulnessForm = ({
               )
             )}
             <br />
-            <button type="submit" className="continue btn2Style">
+            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
               {editMode ? "Update content" : "Upload content"}
             </button>
             {inputError && (
@@ -486,9 +499,17 @@ const AdminResourcesAndMindfulnessForm = ({
             onclick={handleFormHomeBtn}
           />
         )}
-      </form>
+      </form>)}
     </div>
   );
 };
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+}
 
 export default AdminResourcesAndMindfulnessForm;

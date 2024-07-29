@@ -726,6 +726,8 @@ const MainContent = ({ isActive }) => {
               itemToEdit={itemToEdit}
               editMode={editMode}
               setEditMode={setEditMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
           {/* {menu2Active === 2 && (
@@ -896,6 +898,8 @@ const MainContent = ({ isActive }) => {
               editAPI={
                 "https://9jadelivery.com/femaletechMobile/public/api/editMindfulness"
               }
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -976,6 +980,8 @@ const MainContent = ({ isActive }) => {
               editAPI={
                 "https://9jadelivery.com/femaletechMobile/public/api/editResources"
               }
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -1050,6 +1056,8 @@ const MainContent = ({ isActive }) => {
               setFilePreview={setFilePreview}
               coverImagePreview={coverImagePreview}
               setcoverImagePreview={setcoverImagePreview}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -1125,6 +1133,8 @@ const MainContent = ({ isActive }) => {
               setFilePreview={setFilePreview}
               coverImagePreview={coverImagePreview}
               setcoverImagePreview={setcoverImagePreview}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -1259,6 +1269,8 @@ const MainContent = ({ isActive }) => {
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
               editMode={editMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
