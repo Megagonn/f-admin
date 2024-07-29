@@ -10,6 +10,8 @@ const AdminPodcastForm = ({
   setFilePreview,
   coverImagePreview,
   setcoverImagePreview,
+  isLoading,
+  setIsLoading,
 }) => {
   const [podcastFormData, setPodcastFormData] = useState({
     audio: null,
@@ -23,6 +25,7 @@ const AdminPodcastForm = ({
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (editMode) {
@@ -69,12 +72,15 @@ const AdminPodcastForm = ({
 
   const postPodcast = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/createPodcast",
         resourceData
       );
 
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -83,11 +89,14 @@ const AdminPodcastForm = ({
 
   const editPodcast = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/createPodcast",
         resourceData
       );
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -134,7 +143,8 @@ const AdminPodcastForm = ({
       editMode ? await editPodcast(formData) : await postPodcast(formData);
       setFormSubmitted(true);
     } catch (err) {
-      console.log(err.message);
+      setErrorMessage(err.message);
+      setIsLoading(false);
     }
   };
 
@@ -144,7 +154,11 @@ const AdminPodcastForm = ({
 
   return (
     <div className="resource-form event-form programme-form">
-      <form onSubmit={handleSubmit}>
+   {errorMessage ? (
+        <ErrorMessage
+          message={`Error submitting form : ${errorMessage}`}
+        />
+      ) : (<form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
         {!formSubmitted ? (
           <div>
             <label>
@@ -258,7 +272,7 @@ const AdminPodcastForm = ({
               </label>
             )}
             <br />
-            <button type="submit" className="continue btn2Style">
+            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
               {editMode ? "Update content" : "Upload content"}
             </button>
             {inputError && (
@@ -275,9 +289,17 @@ const AdminPodcastForm = ({
             onclick={handleFormHomeBtn}
           />
         )}
-      </form>
+      </form>)}
     </div>
   );
 };
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+}
 
 export default AdminPodcastForm;

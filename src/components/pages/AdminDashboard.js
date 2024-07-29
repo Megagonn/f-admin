@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "../Sidebar.js";
 import AdminStructure1, { Loader, ErrorMessage } from "../AdminStructure1.js";
 import AdminNavbar from "../AdminNavbar.js";
@@ -6,7 +6,6 @@ import AdminMenu2 from "../AdminMenu2.js";
 import "../../styles/admin.css";
 import AdminProgrammeForm from "../AdminProgrammeForm.js";
 import AdminEventForm from "../AdminEventForm.js";
-// import AdminStructureLocalData from "../AdminStructureLocalData";
 import AdminChatSupport from "../AdminChatSupport.js";
 import axios from "axios";
 import AdminResources from "../AdminResources.js";
@@ -19,6 +18,9 @@ import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 import withAuth from "../withAuth.js";
 import FundHerForm from "../FundHerForm.js";
+import MentorshipRequests from "../MentorshipRequests.js";
+import AllMentors from "../AllMentors.js";
+import UpcomingMentorSession from "../UpcomingMentorSession.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -42,6 +44,58 @@ const MainContent = ({ isActive }) => {
   const [articleLink, setArticleLink] = useState("");
   const [filePreview, setFilePreview] = useState(false);
   const [coverImagePreview, setcoverImagePreview] = useState(false);
+  const [allMentorInfo, setAllMentorInfo] = useState(false);
+  const [mentorReviews, setMentorReviews] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    if (isActive === 9) {
+      if (menu2Active === 1) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
+        );
+      } else if (menu2Active === 2) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
+        );
+      } else if (menu2Active === 3) {
+        fetchMentors(
+          "https://9jadelivery.com/femaletechMobile/public/api/allBookedSessions"
+        );
+      }
+    }
+  }, [isActive, menu2Active]);
+
+  const fetchMentors = async (url) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(url);
+      setApiData(response.data);
+      setIsLoading(false);
+    } catch (error) {
+      setErrorMessage(error.message);
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (allMentorInfo || mentorReviews || confirmDelete) {
+      document.body.classList.add("disabled-body");
+    } else {
+      document.body.classList.remove("disabled-body");
+      if (isActive === 9) {
+        if (menu2Active === 1) {
+          fetchMentors(
+            "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
+          );
+        } else if (menu2Active === 2) {
+          fetchMentors(
+            "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
+          );
+        }
+      }
+    }
+  }, [allMentorInfo, mentorReviews, menu2Active, isActive, confirmDelete]);
 
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -160,19 +214,17 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
                   )}
                   {isLoading ? (
                     <Loader />
                   ) : (
-                    apiData.map((item, index) => (
+                    apiData.present?.map((item, index) => (
                       <tr key={index}>
-                        <td>{item.id}</td>
+                        <td>{index+1}</td>
                         <td className="content">
                           <div>
                             <img src={item.eventPicture} alt="" />
@@ -263,6 +315,8 @@ const MainContent = ({ isActive }) => {
               itemToEdit={itemToEdit}
               editMode={editMode}
               setEditMode={setEditMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -390,20 +444,18 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
                   )}
                   {isLoading ? (
                     <Loader />
                   ) : (
                     apiData.map((item, index) => (
                       <tr key={index}>
-                        <td>{item.id}</td>
-                        <td className="content">
+                        <td>{index+1}</td>
+                        <td className="content programs-content">
                           <div>
                             <img src={item.picture} alt="" />
                           </div>
@@ -674,6 +726,8 @@ const MainContent = ({ isActive }) => {
               itemToEdit={itemToEdit}
               editMode={editMode}
               setEditMode={setEditMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
           {/* {menu2Active === 2 && (
@@ -844,6 +898,8 @@ const MainContent = ({ isActive }) => {
               editAPI={
                 "https://9jadelivery.com/femaletechMobile/public/api/editMindfulness"
               }
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -924,6 +980,8 @@ const MainContent = ({ isActive }) => {
               editAPI={
                 "https://9jadelivery.com/femaletechMobile/public/api/editResources"
               }
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -998,6 +1056,8 @@ const MainContent = ({ isActive }) => {
               setFilePreview={setFilePreview}
               coverImagePreview={coverImagePreview}
               setcoverImagePreview={setcoverImagePreview}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -1073,6 +1133,8 @@ const MainContent = ({ isActive }) => {
               setFilePreview={setFilePreview}
               coverImagePreview={coverImagePreview}
               setcoverImagePreview={setcoverImagePreview}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
             />
           )}
         </AdminMenu2>
@@ -1145,20 +1207,18 @@ const MainContent = ({ isActive }) => {
                   </tr>
                 </thead>
                 <tbody>
-                  {errorMessage ? (
+                  {errorMessage && (
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) : (
-                    ""
-                  )}
+                  ) }
                   {isLoading ? (
                     <Loader />
                   ) : (
                     apiData.map((item, index) => (
                       <tr key={index}>
                         <td>{item.id}</td>
-                        <td className="content">
+                        <td className="content programs-content">
                           <div></div>
                           <div>
                             <h3>{item.planType}</h3>
@@ -1209,6 +1269,105 @@ const MainContent = ({ isActive }) => {
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
               editMode={editMode}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+            />
+          )}
+        </AdminMenu2>
+      )}
+      {isActive === 9 && (
+        <AdminMenu2
+          menu2Active={menu2Active}
+          setMenu2Active={setMenu2Active}
+          menu={[
+            {
+              id: 1,
+              icon: (
+                <svg
+                  width="18"
+                  height="14"
+                  viewBox="0 0 20 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.25 0C1.00736 0 0 1.00736 0 2.25V4.75C0 5.99264 1.00736 7 2.25 7H4.75C5.99264 7 7 5.99264 7 4.75V2.25C7 1.00736 5.99264 0 4.75 0H2.25ZM1.5 2.25C1.5 1.83579 1.83579 1.5 2.25 1.5H4.75C5.16421 1.5 5.5 1.83579 5.5 2.25V4.75C5.5 5.16421 5.16421 5.5 4.75 5.5H2.25C1.83579 5.5 1.5 5.16421 1.5 4.75V2.25ZM9.25 1C8.8358 1 8.5 1.33579 8.5 1.75C8.5 2.16421 8.8358 2.5 9.25 2.5H19.25C19.6642 2.5 20 2.16421 20 1.75C20 1.33579 19.6642 1 19.25 1H9.25ZM9.25 4C8.8358 4 8.5 4.33579 8.5 4.75C8.5 5.16421 8.8358 5.5 9.25 5.5H16.25C16.6642 5.5 17 5.16421 17 4.75C17 4.33579 16.6642 4 16.25 4H9.25ZM2.25 9C1.00736 9 0 10.0074 0 11.25V13.75C0 14.9926 1.00736 16 2.25 16H4.75C5.99264 16 7 14.9926 7 13.75V11.25C7 10.0074 5.99264 9 4.75 9H2.25ZM1.5 11.25C1.5 10.8358 1.83579 10.5 2.25 10.5H4.75C5.16421 10.5 5.5 10.8358 5.5 11.25V13.75C5.5 14.1642 5.16421 14.5 4.75 14.5H2.25C1.83579 14.5 1.5 14.1642 1.5 13.75V11.25ZM9.25 10C8.8358 10 8.5 10.3358 8.5 10.75C8.5 11.1642 8.8358 11.5 9.25 11.5H19.25C19.6642 11.5 20 11.1642 20 10.75C20 10.3358 19.6642 10 19.25 10H9.25ZM9.25 13C8.8358 13 8.5 13.3358 8.5 13.75C8.5 14.1642 8.8358 14.5 9.25 14.5H16.25C16.6642 14.5 17 14.1642 17 13.75C17 13.3358 16.6642 13 16.25 13H9.25Z"
+                    fill={menu2Active === 1 ? "#C30532" : "#474747"}
+                  />
+                </svg>
+              ),
+              title: "Mentor Requests",
+            },
+
+            {
+              id: 2,
+              icon: (
+                <svg
+                  width="18"
+                  height="14"
+                  viewBox="0 0 20 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.25 0C1.00736 0 0 1.00736 0 2.25V4.75C0 5.99264 1.00736 7 2.25 7H4.75C5.99264 7 7 5.99264 7 4.75V2.25C7 1.00736 5.99264 0 4.75 0H2.25ZM1.5 2.25C1.5 1.83579 1.83579 1.5 2.25 1.5H4.75C5.16421 1.5 5.5 1.83579 5.5 2.25V4.75C5.5 5.16421 5.16421 5.5 4.75 5.5H2.25C1.83579 5.5 1.5 5.16421 1.5 4.75V2.25ZM9.25 1C8.8358 1 8.5 1.33579 8.5 1.75C8.5 2.16421 8.8358 2.5 9.25 2.5H19.25C19.6642 2.5 20 2.16421 20 1.75C20 1.33579 19.6642 1 19.25 1H9.25ZM9.25 4C8.8358 4 8.5 4.33579 8.5 4.75C8.5 5.16421 8.8358 5.5 9.25 5.5H16.25C16.6642 5.5 17 5.16421 17 4.75C17 4.33579 16.6642 4 16.25 4H9.25ZM2.25 9C1.00736 9 0 10.0074 0 11.25V13.75C0 14.9926 1.00736 16 2.25 16H4.75C5.99264 16 7 14.9926 7 13.75V11.25C7 10.0074 5.99264 9 4.75 9H2.25ZM1.5 11.25C1.5 10.8358 1.83579 10.5 2.25 10.5H4.75C5.16421 10.5 5.5 10.8358 5.5 11.25V13.75C5.5 14.1642 5.16421 14.5 4.75 14.5H2.25C1.83579 14.5 1.5 14.1642 1.5 13.75V11.25ZM9.25 10C8.8358 10 8.5 10.3358 8.5 10.75C8.5 11.1642 8.8358 11.5 9.25 11.5H19.25C19.6642 11.5 20 11.1642 20 10.75C20 10.3358 19.6642 10 19.25 10H9.25ZM9.25 13C8.8358 13 8.5 13.3358 8.5 13.75C8.5 14.1642 8.8358 14.5 9.25 14.5H16.25C16.6642 14.5 17 14.1642 17 13.75C17 13.3358 16.6642 13 16.25 13H9.25Z"
+                    fill={menu2Active === 2 ? "#C30532" : "#474747"}
+                  />
+                </svg>
+              ),
+              title: "Mentors",
+            },
+
+            {
+              id: 3,
+              icon: (
+                <svg
+                  width="18"
+                  height="14"
+                  viewBox="0 0 20 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.25 0C1.00736 0 0 1.00736 0 2.25V4.75C0 5.99264 1.00736 7 2.25 7H4.75C5.99264 7 7 5.99264 7 4.75V2.25C7 1.00736 5.99264 0 4.75 0H2.25ZM1.5 2.25C1.5 1.83579 1.83579 1.5 2.25 1.5H4.75C5.16421 1.5 5.5 1.83579 5.5 2.25V4.75C5.5 5.16421 5.16421 5.5 4.75 5.5H2.25C1.83579 5.5 1.5 5.16421 1.5 4.75V2.25ZM9.25 1C8.8358 1 8.5 1.33579 8.5 1.75C8.5 2.16421 8.8358 2.5 9.25 2.5H19.25C19.6642 2.5 20 2.16421 20 1.75C20 1.33579 19.6642 1 19.25 1H9.25ZM9.25 4C8.8358 4 8.5 4.33579 8.5 4.75C8.5 5.16421 8.8358 5.5 9.25 5.5H16.25C16.6642 5.5 17 5.16421 17 4.75C17 4.33579 16.6642 4 16.25 4H9.25ZM2.25 9C1.00736 9 0 10.0074 0 11.25V13.75C0 14.9926 1.00736 16 2.25 16H4.75C5.99264 16 7 14.9926 7 13.75V11.25C7 10.0074 5.99264 9 4.75 9H2.25ZM1.5 11.25C1.5 10.8358 1.83579 10.5 2.25 10.5H4.75C5.16421 10.5 5.5 10.8358 5.5 11.25V13.75C5.5 14.1642 5.16421 14.5 4.75 14.5H2.25C1.83579 14.5 1.5 14.1642 1.5 13.75V11.25ZM9.25 10C8.8358 10 8.5 10.3358 8.5 10.75C8.5 11.1642 8.8358 11.5 9.25 11.5H19.25C19.6642 11.5 20 11.1642 20 10.75C20 10.3358 19.6642 10 19.25 10H9.25ZM9.25 13C8.8358 13 8.5 13.3358 8.5 13.75C8.5 14.1642 8.8358 14.5 9.25 14.5H16.25C16.6642 14.5 17 14.1642 17 13.75C17 13.3358 16.6642 13 16.25 13H9.25Z"
+                    fill={menu2Active === 3 ? "#C30532" : "#474747"}
+                  />
+                </svg>
+              ),
+              title: "Upcoming mentor session",
+            },
+          ]}
+          setMenuLength={setMenuLength}
+          setEditMode={setEditMode}
+          setFilePreview={setFilePreview}
+        >
+          {menu2Active === 1 && (
+            <MentorshipRequests
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
+            />
+          )}
+          {menu2Active === 2 && (
+            <AllMentors
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
+              mentorReviews={mentorReviews}
+              setMentorReviews={setMentorReviews}
+              confirmDelete = {confirmDelete}
+              setConfirmDelete = {setConfirmDelete}
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
+            />
+          )}
+          {menu2Active === 3 && (
+            <UpcomingMentorSession
+              apiData={apiData}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
             />
           )}
         </AdminMenu2>

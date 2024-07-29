@@ -14,7 +14,6 @@ export const AdminStructure1 = ({
         setIsLoading(true);
         const response = await axios.post(api);
         setApiData(response.data);
-        console.log(response.data[0].data)
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);

@@ -6,6 +6,8 @@ const AdminSubscriptionPlanForm = ({
   setMenu2Active,
   itemToEdit,
   editMode,
+  isLoading,
+  setIsLoading,
 }) => {
   const [planTypeFormData, setPlanTypeFormData] = useState({
     planType: null,
@@ -16,6 +18,7 @@ const AdminSubscriptionPlanForm = ({
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (editMode) {
@@ -70,11 +73,14 @@ const AdminSubscriptionPlanForm = ({
 
   const postResource = async (subscriptionData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/addFetechPackages",
         subscriptionData
       );
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -83,11 +89,14 @@ const AdminSubscriptionPlanForm = ({
 
   const editResource = async (subscriptionData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/editFetechPackages",
         subscriptionData
       );
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -112,8 +121,6 @@ const AdminSubscriptionPlanForm = ({
 
     validateForm(planTypeFormData);
     addResource(planTypeFormData);
-    console.log(planTypeFormData);
-
     setInputError(false);
   };
 
@@ -122,7 +129,8 @@ const AdminSubscriptionPlanForm = ({
       editMode ? await editResource(payload) : await postResource(payload);
       setFormSubmitted(true);
     } catch (err) {
-      console.log(err.message);
+      setErrorMessage(err.message);
+      setIsLoading(false);
     }
   };
 
@@ -132,7 +140,11 @@ const AdminSubscriptionPlanForm = ({
 
   return (
     <div className="resource-form event-form programme-form">
-      <form onSubmit={handleSubmit}>
+      {errorMessage ? (
+        <ErrorMessage
+          message={`Error submitting form : ${errorMessage}`}
+        />
+      ) :(<form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
         {!formSubmitted ? (
           <div>
             <label>
@@ -198,7 +210,7 @@ const AdminSubscriptionPlanForm = ({
             </label>
 
             <br />
-            <button type="submit" className="continue btn2Style">
+            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
               {editMode
                 ? "Update subscription plan"
                 : "Create subscription plan"}
@@ -217,9 +229,17 @@ const AdminSubscriptionPlanForm = ({
             onclick={handleFormHomeBtn}
           />
         )}
-      </form>
+      </form>)}
     </div>
   );
 };
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+}
 
 export default AdminSubscriptionPlanForm;

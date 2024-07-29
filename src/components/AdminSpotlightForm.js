@@ -8,6 +8,8 @@ const AdminSpotlightForm = ({
   editMode,
   coverImagePreview,
   setcoverImagePreview,
+  isLoading,
+  setIsLoading,
 }) => {
   const [spotlightFormData, setSpotlightFormData] = useState({
     content: null,
@@ -16,6 +18,7 @@ const AdminSpotlightForm = ({
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (editMode) {
@@ -48,12 +51,14 @@ const AdminSpotlightForm = ({
 
   const postSpotlight = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/createSpotlight",
         resourceData
       );
-
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -62,11 +67,14 @@ const AdminSpotlightForm = ({
 
   const editSpotlight = async (resourceData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/createSpotlight",
         resourceData
       );
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -94,7 +102,6 @@ const AdminSpotlightForm = ({
 
     validateForm(spotlightFormData);
     addSpotlight(spotlightFormData);
-    console.log(spotlightFormData);
 
     setInputError(false);
   };
@@ -109,7 +116,8 @@ const AdminSpotlightForm = ({
       editMode ? await editSpotlight(formData) : await postSpotlight(formData);
       setFormSubmitted(true);
     } catch (err) {
-      console.log(err.message);
+      setErrorMessage(err.message);
+      setIsLoading(false);
     }
   };
 
@@ -119,7 +127,11 @@ const AdminSpotlightForm = ({
 
   return (
     <div className="resource-form event-form programme-form">
-      <form onSubmit={handleSubmit}>
+     {errorMessage ? (
+        <ErrorMessage
+          message={`Error submitting form : ${errorMessage}`}
+        />
+      ) :( <form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
         {!formSubmitted ? (
           <div>
             {coverImagePreview ? (
@@ -127,7 +139,7 @@ const AdminSpotlightForm = ({
                 <img
                   className="form-flyer"
                   src={spotlightFormData.content}
-                  alt="Resource Cover"
+                  alt="Spotlight Cover"
                 />
                 <p
                   className="remove-form-flyer"
@@ -144,6 +156,7 @@ const AdminSpotlightForm = ({
                   id="image"
                   accept="image/*"
                   onChange={(e) => handleSpolightUpload(e)}
+                  required
                 />
               </label>
             )}
@@ -160,7 +173,7 @@ const AdminSpotlightForm = ({
             </label>
 
             <br />
-            <button type="submit" className="continue btn2Style">
+            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
               {editMode ? "Update content" : "Upload content"}
             </button>
             {inputError && (
@@ -177,9 +190,17 @@ const AdminSpotlightForm = ({
             onclick={handleFormHomeBtn}
           />
         )}
-      </form>
+      </form>)}
     </div>
   );
 };
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+}
 
 export default AdminSpotlightForm;

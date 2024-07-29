@@ -6,7 +6,8 @@ const generateRandomId = () => {
   return Math.floor(Math.random() * 100) + 1;
 };
 
-const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
+const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode, isLoading,
+  setIsLoading, }) => {
   const [programmeFormData, setProgrammeFormData] = useState({
     title: "",
     description: "",
@@ -23,6 +24,7 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
   const [imageToggle, setImageToggle] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (editMode) {
@@ -103,11 +105,14 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
 
   const postProgram = async (formData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/createPrograms",
         formData
       );
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -116,12 +121,14 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
 
   const editProgram = async (formData) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         `https://9jadelivery.com/femaletechMobile/public/api/editPrograms`,
         formData
       );
-
-      return response;
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error posting program:", error.message);
       throw error;
@@ -150,7 +157,8 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
       editMode ? await editProgram(formData) : await postProgram(formData);
       setFormSubmitted(true);
     } catch (err) {
-      console.log(err.message);
+      setErrorMessage(err.message);
+      setIsLoading(false);
     }
   };
 
@@ -175,7 +183,6 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
     }
 
     addProgram(programmeFormData);
-    console.log(programmeFormData);
 
     setInputError(false);
   };
@@ -191,7 +198,11 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
 
   return (
     <div className="programme-form">
-      <form onSubmit={handleSubmit}>
+      {errorMessage ? (
+        <ErrorMessage
+          message={`Error submitting form : ${errorMessage}`}
+        />
+      ) : (<form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
         {!isToggle && !formSubmitted && (
           <div>
             <label>
@@ -373,7 +384,7 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
             >
               Back
             </button>
-            <button type="submit" className="continue btn2Style">
+            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
               {editMode ? "Update program" : "Submit"}
             </button>
             {inputError && (
@@ -391,9 +402,17 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode }) => {
             onclick={handleFormHomeBtn}
           />
         )}
-      </form>
+      </form>)}
     </div>
   );
 };
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+}
 
 export default AdminProgrammeForm;
