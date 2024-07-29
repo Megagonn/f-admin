@@ -692,7 +692,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
   );
 };
 
-const Rating = ({ totalStars = 5, rating = 0, size = "15" }) => {
+const Rating = ({ totalStars = 5, rating=0, size = "15" }) => {
   return (
     <div style={{ display: "flex" }}>
       {[...Array(totalStars)].map((_, index) => {
@@ -733,7 +733,9 @@ const Star = ({ starIndex, rating, size }) => {
 
 const Mentee = (menteeData) => {
   return (
-    <ul>
+    <ul style={{
+      display: "block",
+    }}>
       {menteeData &&
         menteeData.menteeData.length > 0 &&
         menteeData.menteeData.map((item, index) => (
@@ -783,7 +785,7 @@ const MenteeItem = ({ mentee }) => {
           <div style={{
             margin: "0.7rem 0",
           }}>   <Rating
-          rating={mentee.rating[mentee.rating.length - 1].rating}
+          rating={mentee.rating[mentee.rating.length - 1]?.rating}
           size="12"
         /></div>
         <p style={{
