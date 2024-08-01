@@ -4,8 +4,10 @@ import AdminLogin from "./components/AdminLogin";
 import Logout from "./components/Logout";
 import "./styles/app.css";
 
+const basename = process.env.NODE_ENV === 'production' ? '/subdomain' : '';
+
 const App = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={basename}>
     <Routes>
       <Route path="/" element={<AdminLogin />} />
       <Route path="/dashboard" element={<AdminDashboard />} />
