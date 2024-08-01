@@ -233,7 +233,7 @@ const MentorInformation = ({
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
-        pointerEvents: "all",
+        zIndex: "999",
       }}
     >
       <div
@@ -542,7 +542,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
-        pointerEvents: "all",
+        zIndex: "999",
       }}
     >
       <div

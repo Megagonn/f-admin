@@ -49,6 +49,7 @@ const AdminMenu2Item = ({ icon, title, id, menu2Active, onHandleClick }) => {
           : { color: "#474747", borderBottom: "2px solid #474747" }
       }
       onClick={() => onHandleClick(id)}
+      className={!icon && "noIcon"}
     >
       {icon}
       <h4

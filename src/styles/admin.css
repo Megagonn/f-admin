@@ -215,6 +215,10 @@ thead th:nth-of-type(5) {
   padding: 1rem 1.5rem 0.7rem 1rem;
 }
 
+.admin-menu2 li.noIcon {
+  padding: 1rem 3.5rem 0.7rem 3rem;
+}
+
 .admin-menu2 h4 {
   font-weight: 600;
   font-size: 1rem;
@@ -812,11 +816,6 @@ ul.resource-page {
 .mentorship-page li p {
   margin-bottom: 0.3rem;
   font-size: 1.2rem;
-}
-
-.disabled-body {
-  pointer-events: none;
-  background-color: #cfcfcf;
 }
 
 /* Spinner */

@@ -11,6 +11,7 @@ import axios from "axios";
 import AdminResources from "../AdminResources.js";
 import AdminResourcesAndMindfulnessForm from "../AdminResourcesAndMindfulnessForm.js";
 import AdminMindfulness from "../AdminMindfulness.js";
+import PastEvents from "../PastEvents.js";
 import AdminPodcast from "../AdminPodcast.js";
 import AdminPodcastForm from "../AdminPodcastForm.js";
 import AdminSpotlight from "../AdminSpotlight.js";
@@ -24,16 +25,36 @@ import UpcomingMentorSession from "../UpcomingMentorSession.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
+  const [isOverlay, setIsOverlay] = useState(false);
 
   return (
     <div className="admin">
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
-      <MainContent isActive={isActive} key={isActive} />
+      <MainContent
+        isActive={isActive}
+        key={isActive}
+        isOverlay={isOverlay}
+        setIsOverlay={setIsOverlay}
+      />
+      {isOverlay && (
+        <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100dvh",
+          zIndex: 99,
+          background: "#83838340",
+          backdropFilter: "blur(1px)",
+        }}
+        ></div>
+      )}
     </div>
   );
 };
 
-const MainContent = ({ isActive }) => {
+const MainContent = ({ isActive, setIsOverlay }) => {
   const [menu2Active, setMenu2Active] = useState(1);
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -80,9 +101,9 @@ const MainContent = ({ isActive }) => {
 
   useEffect(() => {
     if (allMentorInfo || mentorReviews || confirmDelete) {
-      document.body.classList.add("disabled-body");
+      setIsOverlay(true);
     } else {
-      document.body.classList.remove("disabled-body");
+      setIsOverlay(false);
       if (isActive === 9) {
         if (menu2Active === 1) {
           fetchMentors(
@@ -95,7 +116,14 @@ const MainContent = ({ isActive }) => {
         }
       }
     }
-  }, [allMentorInfo, mentorReviews, menu2Active, isActive, confirmDelete]);
+  }, [
+    allMentorInfo,
+    mentorReviews,
+    menu2Active,
+    isActive,
+    confirmDelete,
+    setIsOverlay,
+  ]);
 
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -109,9 +137,9 @@ const MainContent = ({ isActive }) => {
     try {
       await axiosInstance.post(api, { id: id, title: title });
       setEditMode(false);
-      if (isActive === 2 && menu2Active=== 2 ){
+      if (isActive === 2 && menu2Active === 2) {
         setMenu2Active(3);
-      }else {
+      } else {
         setMenu2Active(menuLength);
       }
     } catch (error) {
@@ -127,12 +155,11 @@ const MainContent = ({ isActive }) => {
         if (response.data) {
           setItemToEdit(response.data);
           setEditMode(true);
-          if (isActive === 2 && menu2Active=== 2 ){
+          if (isActive === 2 && menu2Active === 2) {
             setMenu2Active(3);
-          }else {
+          } else {
             setMenu2Active(menuLength);
           }
-         
         }
       } catch (error) {
         console.error("Error fetching program:", error);
@@ -187,6 +214,10 @@ const MainContent = ({ isActive }) => {
               ),
               title: "List new event",
             },
+            {
+              id: 3,
+              title: "Past events",
+            },
           ]}
           setMenuLength={setMenuLength}
           setEditMode={setEditMode}
@@ -224,7 +255,7 @@ const MainContent = ({ isActive }) => {
                   ) : (
                     apiData.present?.map((item, index) => (
                       <tr key={index}>
-                        <td>{index+1}</td>
+                        <td>{index + 1}</td>
                         <td className="content">
                           <div>
                             <img src={item.eventPicture} alt="" />
@@ -317,6 +348,17 @@ const MainContent = ({ isActive }) => {
               setEditMode={setEditMode}
               isLoading={isLoading}
               setIsLoading={setIsLoading}
+            />
+          )}
+          {menu2Active === 3 && (
+            <PastEvents
+              onDelete={handleDelete}
+              setItemToEdit={setItemToEdit}
+              setEditMode={setEditMode}
+              setMenu2Active={setMenu2Active}
+              menuLength={menuLength}
+              mentorReviews={mentorReviews}
+              setMentorReviews={setMentorReviews}
             />
           )}
         </AdminMenu2>
@@ -454,7 +496,7 @@ const MainContent = ({ isActive }) => {
                   ) : (
                     apiData.map((item, index) => (
                       <tr key={index}>
-                        <td>{index+1}</td>
+                        <td>{index + 1}</td>
                         <td className="content programs-content">
                           <div>
                             <img src={item.picture} alt="" />
@@ -673,9 +715,11 @@ const MainContent = ({ isActive }) => {
                             <td></td>
                           </tr>
                         ))}
-                        <tr style={{
-                                      display: "none",
-                                    }}>
+                        <tr
+                          style={{
+                            display: "none",
+                          }}
+                        >
                           <td></td>
                           <td></td>
                           <td>
@@ -720,7 +764,7 @@ const MainContent = ({ isActive }) => {
               setEditMode={setEditMode}
             />
           )}
-            {menu2Active === 4 && (
+          {menu2Active === 4 && (
             <AdminProgrammeForm
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
@@ -1084,7 +1128,7 @@ const MainContent = ({ isActive }) => {
                   />
                 </svg>
               ),
-              title: "Uploaded spotlight brand",
+              title: "Uploaded spotlight banner",
             },
 
             {
@@ -1103,7 +1147,7 @@ const MainContent = ({ isActive }) => {
                   />
                 </svg>
               ),
-              title: "Add new brand",
+              title: "Add new banner",
             },
           ]}
           setMenuLength={setMenuLength}
@@ -1211,7 +1255,7 @@ const MainContent = ({ isActive }) => {
                     <ErrorMessage
                       message={`Error fetching program data : ${errorMessage}`}
                     />
-                  ) }
+                  )}
                   {isLoading ? (
                     <Loader />
                   ) : (
@@ -1356,8 +1400,8 @@ const MainContent = ({ isActive }) => {
               setAllMentorInfo={setAllMentorInfo}
               mentorReviews={mentorReviews}
               setMentorReviews={setMentorReviews}
-              confirmDelete = {confirmDelete}
-              setConfirmDelete = {setConfirmDelete}
+              confirmDelete={confirmDelete}
+              setConfirmDelete={setConfirmDelete}
               apiData={apiData}
               isLoading={isLoading}
               errorMessage={errorMessage}
