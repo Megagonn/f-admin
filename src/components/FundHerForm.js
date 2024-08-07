@@ -2,7 +2,12 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
 
-const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
+const FundHerForm = ({
+  setMenu2Active,
+  itemToEdit,
+  editMode,
+  setCreateFundHer,
+}) => {
   const [fundHerFormData, setFundHerFormData] = useState({
     fundHer: [
       {
@@ -35,7 +40,7 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
       fundHer: updatedQuestions,
     }));
   };
-  
+
   const addQuestion = () => {
     setFundHerFormData((prevState) => ({
       ...prevState,
@@ -67,7 +72,7 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
       return response;
     } catch (error) {
       console.error("Error posting program:", error.message);
-      setInputError(error.message)
+      setInputError(error.message);
     }
   };
 
@@ -98,20 +103,19 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
     e.preventDefault();
 
     addProgram(fundHerFormData);
-    console.log(fundHerFormData);
 
     setInputError(false);
   };
 
   const handleFormHomeBtn = () => {
-    setMenu2Active(3);
+    setMenu2Active(2);
   };
 
   return (
     <div className="programme-form">
       <form onSubmit={handleSubmit}>
         {!formSubmitted && (
-          <div style={{ height:"50rem", overflow: "auto"}}>
+          <div style={{ height: "50rem", overflow: "auto" }}>
             {fundHerFormData.fundHer.map((field, index) => (
               <div key={index}>
                 <label style={{ fontWeight: "700" }}>
@@ -123,6 +127,7 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
                       handleQuestionChange(index, "question", e.target.value)
                     }
                     style={{ marginBottom: "1.5rem" }}
+                    required
                   />
                 </label>
                 <label style={{ lineHeight: "2.1rem" }}>
@@ -149,7 +154,7 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
                     style={
                       index === fundHerFormData.fundHer.length - 1
                         ? {
-                            width: "17.8%",
+                            width: "18%",
                             backgroundColor: "#c3053c",
                             color: "#ffffff",
                             textAlign: "center",
@@ -167,12 +172,12 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
                     style={
                       index === fundHerFormData.fundHer.length - 1
                         ? {
-                            width: "14.2%",
-                            marginLeft: "8.5rem",
+                            width: "15.2%",
+                            marginLeft: "6.8rem",
                           }
                         : {
-                            width: "14.2%",
-                            marginLeft: "28rem",
+                            width: "15.2%",
+                            marginLeft: "26rem",
                           }
                     }
                   >
@@ -183,6 +188,12 @@ const FundHerForm = ({ setMenu2Active, itemToEdit, editMode }) => {
             ))}
 
             <br />
+            <button
+              className="continue btn2Style"
+              onClick={() => setCreateFundHer(false)}
+            >
+              Cancel
+            </button>
             <button type="submit" className="continue btn2Style">
               {editMode ? "Update form" : "Submit"}
             </button>

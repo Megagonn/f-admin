@@ -36,26 +36,7 @@ const PastEvents = ({
     fetchPastEvents();
   }, [setIsLoading, setErrorMessage]);
 
-  // const handleResourceEdit = (id, api) => {
-  //   const fetch = async () => {
-  //     try {
-  //       const response = await axios.post(api, { id: id });
-  //       if (response.data) {
-  //         if (response.data.article_link.includes("article_file")) {
-  //           setArticleLink(response.data.article_link);
-  //           setMenu2Active(menuLength);
-  //         }
-  //         setItemToEdit(response.data);
-  //         setEditMode(true);
-  //         setMenu2Active(menuLength);
-  //       }
-  //     } catch (error) {
-  //       console.error("Error fetching program:", error);
-  //     }
-  //   };
-
-  //   fetch();
-  // };
+  
   return (
     <>
       {errorMessage && (
@@ -123,6 +104,10 @@ const PastEvent = ({
                 ? pastEvent.eventPicture
                 : PastEventCover
             }
+            style={{
+              width: "100%",
+              height: "150px",
+            }}
             alt="Past Event"
           />
         </div>
@@ -131,9 +116,7 @@ const PastEvent = ({
           <p>
             {descriptionToggle ? fullDescription : truncatedDescription}
             {fullDescription.split(" ").length > 13 && (
-              <span onClick={() => setDescriptionToggle(!descriptionToggle)}>
-                {descriptionToggle ? ` see less` : ` see all`}
-              </span>
+              <span>{descriptionToggle ? ` see less` : ` see all`}</span>
             )}
           </p>
           <p style={{ color: "#c30532", marginBottom: "0" }}>
@@ -292,13 +275,15 @@ const SeeAllEventDetails = ({ pastEvent, setSeeMore }) => {
           <ul className="resource-page">
             {pastEvent.pastEventPictures?.length > 0 &&
               pastEvent.pastEventPictures?.map((item, index) => (
-                <li style={{width: "45%"}}>
+                <li style={{ width: "45%", border:"none" }}>
                   {" "}
-                  <img
-                    src={item}
-                    style={{ width: "100%", borderRadius: "4px" }}
-                    alt="Past Event Picture"
-                  />
+                  {item.includes("images") && (
+                    <img
+                      src={item}
+                      style={{ width: "100%", borderRadius: "6px" }}
+                      alt="Past Event"
+                    />
+                  )}
                 </li>
               ))}
           </ul>

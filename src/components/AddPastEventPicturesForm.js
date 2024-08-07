@@ -1,0 +1,296 @@
+import React, { useState } from "react";
+import axios from "axios";
+import FormSuccessfulMessage from "./FormSuccessfulMessage";
+
+const AddPastEventPicturesForm = ({
+  setConfirmBox,
+  setIsPastEventPictures,
+  isLoading,
+  setIsLoading,
+  editMode,
+  eventID,
+  setMenu2Active
+}) => {
+  const [pastEventData, setPastEventData] = useState({
+    id: eventID,
+    pastEventPictures: [],
+  });
+  const [errorMessage, setErrorMessage] = useState("");
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const handleAddPicture = (e) => {
+    const files = e.target.files;
+    if (files) {
+      const fileArray = Array.from(files).map((file) =>
+        URL.createObjectURL(file)
+      );
+      setPastEventData((prevState) => ({
+        ...prevState,
+        pastEventPictures: [...prevState.pastEventPictures, ...fileArray],
+      }));
+    }
+  };
+
+  const handleRemovePicture = (index) => {
+    setPastEventData((prevState) => ({
+      ...prevState,
+      pastEventPictures: prevState.pastEventPictures.filter(
+        (_, i) => i !== index
+      ),
+    }));
+  };
+
+  const addPastEvents = async (eventData) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/markEventAsDone",
+        eventData
+      );
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
+    } catch (error) {
+      console.error("Error posting program:", error.message);
+      throw error;
+    }
+  };
+
+  const editPastEvents = async (eventData) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(
+        `https://9jadelivery.com/femaletechMobile/public/api/editEvent`,
+        eventData
+      );
+      if (response.data && response.data.code === 200) {
+        setIsLoading(false);
+      }
+    } catch (error) {
+      console.error("Error posting program:", error.message);
+      throw error;
+    }
+  };
+
+
+  const postPastEvents = async (payload) => {
+    const formData = new FormData();
+    Object.entries(payload).forEach(([key, value]) => {
+      if (key === "pastEventPictures" ){
+        payload.pastEventPictures.forEach((img, index) => {
+          formData.append(`pastEventPictures[${index}]`, img);
+        });
+      }else{
+        formData.append(key, value);
+      }
+     
+    });
+
+    // pastEventData.pastEventPictures.forEach((picture, index) => {
+    //   formData.append(`pastEventPictures[${index}]`, picture.fileData);
+    // });
+
+    try {
+      editMode ? await editPastEvents(formData) : await addPastEvents(formData);
+      setFormSubmitted(true);
+    } catch (err) {
+      setErrorMessage(err.message);
+      setIsLoading(false);
+    }
+  };
+
+  const handleCloseBtn = (e) => {
+    setConfirmBox(false);
+    setIsPastEventPictures(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    console.log(pastEventData);
+
+    // postPastEvents(pastEventData);
+  };
+
+  const handleFormHomeBtn = () => {
+    setConfirmBox(false);
+    setIsPastEventPictures(false);
+    setMenu2Active(1);
+  };
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        width: "43rem",
+        height: "45rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        left: "53rem",
+        top: "15rem",
+        pointerEvents: "all",
+        zIndex: 999,
+        padding: "1.5rem",
+      }}
+    >
+      {" "}
+      {errorMessage ? (
+        <ErrorMessage message={`Error submitting form : ${errorMessage}`} />
+      ) : (
+        <form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
+          {!formSubmitted ? (
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <h3>Add event pictures</h3>
+                <button
+                  type="button"
+                  style={{
+                    background: "none",
+                    border: "none",
+                    fontWeight: "700",
+                    fontSize: "1.5rem",
+                  }}
+                  onClick={handleCloseBtn}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M6 6L18.7742 18.7742"
+                      stroke="#14142B"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 18.7734L18.7742 5.99924"
+                      stroke="#14142B"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  height: "14rem",
+                  background: "#F2F2F2",
+                  borderRadius: "8px",
+                  margin: "6rem 0 2rem 0",
+                  paddingLeft: "6rem",
+                }}
+              >
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={handleAddPicture}
+                />
+              </div>
+
+              <div>
+                {pastEventData.pastEventPictures.map((picture, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      marginBottom: "3rem",
+                    }}
+                  >
+                    <img
+                      src={picture}
+                      alt={`Past Event ${index}`}
+                      style={{
+                        width: "40px",
+                        height: "40px",
+                        marginRight: "10px",
+                      }}
+                    />
+                    <button
+                      style={{
+                        background: "none",
+                        border: "none",
+                      }}
+                      onClick={() => handleRemovePicture(index)}
+                    >
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M11.25 0.75L0.75 11.25M0.75 0.75L11.25 11.25"
+                          stroke="#C30532"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <br />
+              <button
+                type="submit"
+                style={{
+                  cursor: isLoading ? "not-allowed" : "pointer",
+                  width: "100%",
+                  marginLeft: "0",
+                  textTransform: "none",
+                  fontWeight: "700",
+                  fontSize: "1.4rem",
+                  color: "#FBFEFB",
+                }}
+                className="continue btn2Style"
+              >
+                {editMode ? "Update content" : "Save content"}
+              </button>
+            </div>
+          ) : (
+            <FormSuccessfulMessage
+              text={
+                editMode
+                  ? "Event updated successfully"
+                  : "Event listed successfully"
+              }
+              onclick={handleFormHomeBtn}
+            />
+          )}
+        </form>
+      )}
+    </div>
+  );
+};
+
+const ErrorMessage = ({ message }) => {
+  return (
+    <p className="error">
+      <span>⛔️</span> {message}
+    </p>
+  );
+};
+
+export default AddPastEventPicturesForm;

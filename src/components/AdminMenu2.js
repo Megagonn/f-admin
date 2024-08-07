@@ -8,6 +8,7 @@ export const AdminMenu2 = ({
   setMenuLength,
   setEditMode,
   setFilePreview,
+  setCreateFundHer
 }) => {
   useEffect(() => {
     setMenuLength(menu.length);
@@ -17,6 +18,7 @@ export const AdminMenu2 = ({
     setMenu2Active(id);
     setEditMode(false);
     setFilePreview(false);
+    setCreateFundHer(false);
   }
 
   return (
