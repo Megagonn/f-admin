@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import axios from "axios";
-import FormSuccessfulMessage from "./FormSuccessfulMessage";
+import Button from "./Button";
+import Success from "../../src/assets/images/success.png";
 
 const AddPastEventPicturesForm = ({
   setConfirmBox,
@@ -9,35 +10,60 @@ const AddPastEventPicturesForm = ({
   setIsLoading,
   editMode,
   eventID,
-  setMenu2Active
+  setMenu2Active,
 }) => {
   const [pastEventData, setPastEventData] = useState({
     id: eventID,
     pastEventPictures: [],
   });
+  const [imagePreviews, setImagePreviews] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const fileInputRef = useRef(null);
+  const [lastFileName, setLastFileName] = useState("No file chosen");
 
   const handleAddPicture = (e) => {
     const files = e.target.files;
-    if (files) {
-      const fileArray = Array.from(files).map((file) =>
-        URL.createObjectURL(file)
-      );
+    if (files && files.length > 0) {
+      const fileArray = Array.from(files);
+  
+      setLastFileName(fileArray[fileArray.length - 1]?.name || 'No file chosen');
+  
+      const previewArray = fileArray.map((file) => URL.createObjectURL(file));
+      setImagePreviews((prevPreviews) => [...prevPreviews, ...previewArray]);
+  
       setPastEventData((prevState) => ({
         ...prevState,
         pastEventPictures: [...prevState.pastEventPictures, ...fileArray],
       }));
+     
+    } else {
+      setLastFileName('No file chosen');
     }
   };
-
+  
   const handleRemovePicture = (index) => {
-    setPastEventData((prevState) => ({
-      ...prevState,
-      pastEventPictures: prevState.pastEventPictures.filter(
+    setPastEventData((prevState) => {
+      const updatedPictures = prevState.pastEventPictures.filter(
         (_, i) => i !== index
-      ),
-    }));
+      );
+
+      if (updatedPictures.length === 0 && fileInputRef.current) {
+        fileInputRef.current.value = null;
+        setLastFileName("No file chosen");
+      } else if (updatedPictures.length > 0) {
+        setLastFileName(updatedPictures[updatedPictures.length - 1].name);
+      }
+
+      return {
+        ...prevState,
+        pastEventPictures: updatedPictures,
+      };
+    });
+
+    setImagePreviews((prevPreviews) =>
+      prevPreviews.filter((_, i) => i !== index)
+    );
   };
 
   const addPastEvents = async (eventData) => {
@@ -72,23 +98,17 @@ const AddPastEventPicturesForm = ({
     }
   };
 
-
   const postPastEvents = async (payload) => {
     const formData = new FormData();
     Object.entries(payload).forEach(([key, value]) => {
-      if (key === "pastEventPictures" ){
+      if (key === "pastEventPictures") {
         payload.pastEventPictures.forEach((img, index) => {
           formData.append(`pastEventPictures[${index}]`, img);
         });
-      }else{
+      } else {
         formData.append(key, value);
       }
-     
     });
-
-    // pastEventData.pastEventPictures.forEach((picture, index) => {
-    //   formData.append(`pastEventPictures[${index}]`, picture.fileData);
-    // });
 
     try {
       editMode ? await editPastEvents(formData) : await addPastEvents(formData);
@@ -99,6 +119,10 @@ const AddPastEventPicturesForm = ({
     }
   };
 
+  const handleClick = () => {
+    fileInputRef.current.click();
+  };
+
   const handleCloseBtn = (e) => {
     setConfirmBox(false);
     setIsPastEventPictures(false);
@@ -107,9 +131,9 @@ const AddPastEventPicturesForm = ({
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log(pastEventData);
+    // console.log(pastEventData);
 
-    // postPastEvents(pastEventData);
+    postPastEvents(pastEventData);
   };
 
   const handleFormHomeBtn = () => {
@@ -202,11 +226,33 @@ const AddPastEventPicturesForm = ({
                   multiple
                   accept="image/*"
                   onChange={handleAddPicture}
+                  ref={fileInputRef}
+                  style={{
+                    display: "none"
+                  }}
                 />
+                <Button
+                type="button"
+                text="Browse"
+                style={{
+                  width: "50%",
+                  fontWeight: "800",
+                  fontSize: "1.2rem",
+                  textTransform: "none",
+                  position: "relative",
+                  right: "3.8rem",
+                  color:"#fbfefb"
+                }}
+                className="btn2Style"
+                onclick={handleClick}
+              />
               </div>
+              <label htmlFor="fileInput" >{lastFileName}</label>
 
-              <div>
-                {pastEventData.pastEventPictures.map((picture, index) => (
+              <div style={{
+                    marginTop: "2rem"
+                  }}>
+                {imagePreviews?.map((picture, index) => (
                   <div
                     key={index}
                     style={{
@@ -218,7 +264,7 @@ const AddPastEventPicturesForm = ({
                   >
                     <img
                       src={picture}
-                      alt={`Past Event ${index}`}
+                      alt={`Preview ${index + 1}`}
                       style={{
                         width: "40px",
                         height: "40px",
@@ -270,14 +316,33 @@ const AddPastEventPicturesForm = ({
               </button>
             </div>
           ) : (
-            <FormSuccessfulMessage
-              text={
-                editMode
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <div className="success-img">
+                <img src={Success} alt="Successful" style={{ margin: "0" }} />
+              </div>
+              <p style={{ margin: "6rem 0 3rem 0" }}>
+                {editMode
                   ? "Event updated successfully"
-                  : "Event listed successfully"
-              }
-              onclick={handleFormHomeBtn}
-            />
+                  : "Event listed successfully"}
+              </p>
+              <Button
+                text="Home"
+                style={{
+                  width: "100%",
+                  fontWeight: "800",
+                  fontSize: "1.2rem",
+                  textTransform: "none",
+                }}
+                className="btn2Style"
+                onclick={handleFormHomeBtn}
+              />
+            </div>
           )}
         </form>
       )}
