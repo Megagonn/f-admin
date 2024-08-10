@@ -272,6 +272,7 @@ const AddPastEventPicturesForm = ({
                       }}
                     />
                     <button
+                    type="button"
                       style={{
                         background: "none",
                         border: "none",
