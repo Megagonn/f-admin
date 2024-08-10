@@ -645,7 +645,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
                     fontWeight: "800",
                   }}
                 >
-                  {/* {mentor.total_no_session} */}
+                  {mentor.amount_earned}
                 </span>
               </p>
               <p>
@@ -655,7 +655,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
                     fontWeight: "800",
                   }}
                 >
-                  {/* {mentor.total_incoming_time} */}
+                  {mentor.premium_session}
                 </span>
               </p>
             </div>
