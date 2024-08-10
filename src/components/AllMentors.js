@@ -11,8 +11,8 @@ export const AllMentors = ({
   errorMessage,
   mentorReviews,
   setMentorReviews,
-  confirmDelete,
-  setConfirmDelete
+  confirmBox,
+  setConfirmBox
 }) => {
   const [selectedMentorId, setSelectedMentorId] = useState(null);
 
@@ -56,8 +56,8 @@ export const AllMentors = ({
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
                 onRemoveMentor={handleRemoveMentor}
-                confirmDelete = {confirmDelete}
-                setConfirmDelete={setConfirmDelete}
+                confirmBox = {confirmBox}
+                setConfirmBox={setConfirmBox}
               />
             ))}
         </ul>
@@ -75,8 +75,8 @@ const Mentor = ({
   onRemoveMentor,
   mentorReviews,
   setMentorReviews,
-  confirmDelete,
-  setConfirmDelete
+  confirmBox,
+  setConfirmBox
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedMentorId(mentor.id);
@@ -180,7 +180,7 @@ const Mentor = ({
           mentor={mentor}
           setAllMentorInfo={setAllMentorInfo}
           setMentorReviews={setMentorReviews}
-          setConfirmDelete={setConfirmDelete}
+          setConfirmBox={setConfirmBox}
           setSelectedMentorId={setSelectedMentorId}
         />
       )}
@@ -193,10 +193,10 @@ const Mentor = ({
         />
       )}
 
-{confirmDelete && selectedMentorId === mentor.id && (
+{confirmBox && selectedMentorId === mentor.id && (
         <DeleteConfirmation
           mentor={mentor}
-          setConfirmDelete={setConfirmDelete}
+          setConfirmBox={setConfirmBox}
           setAllMentorInfo={setAllMentorInfo}
           onRemoveMentor={onRemoveMentor}
         />
@@ -209,7 +209,7 @@ const MentorInformation = ({
   mentor,
   setAllMentorInfo,
   setMentorReviews,
-  setConfirmDelete,
+  setConfirmBox,
   setSelectedMentorId,
 }) => {
   const handleMentorReviewsClick = () => {
@@ -220,7 +220,7 @@ const MentorInformation = ({
   const handleMentorRemovalClick = () => {
     setSelectedMentorId(mentor.id);
     setAllMentorInfo(false);
-    setConfirmDelete(true);
+    setConfirmBox(true);
   };
   return (
     <div
@@ -233,7 +233,7 @@ const MentorInformation = ({
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
-        pointerEvents: "all",
+        zIndex: "999",
       }}
     >
       <div
@@ -542,7 +542,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
-        pointerEvents: "all",
+        zIndex: "999",
       }}
     >
       <div
@@ -850,10 +850,10 @@ const MenteeItem = ({ mentee }) => {
   );
 };
 
-const DeleteConfirmation = ({mentor, setAllMentorInfo, setConfirmDelete, onRemoveMentor}) =>{
+const DeleteConfirmation = ({mentor, setAllMentorInfo, setConfirmBox, onRemoveMentor}) =>{
   const handleConfirmationCancel = () => {
     setAllMentorInfo(true);
-    setConfirmDelete(false);
+    setConfirmBox(false);
   };
   return (
     <div style={{
@@ -869,6 +869,7 @@ const DeleteConfirmation = ({mentor, setAllMentorInfo, setConfirmDelete, onRemov
       fontSize: "1.3rem",
       left: "53rem",
       pointerEvents: "all",
+      zIndex: 999,
     }}>
       <p style={{
       fontSize: "3rem",textAlign:"center"
