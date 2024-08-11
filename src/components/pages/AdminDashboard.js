@@ -26,6 +26,7 @@ import AddPastEventPicturesForm from "../AddPastEventPicturesForm.js";
 import WithdrawalRequest from "../WithdrawalRequest.js";
 import MoveToPastEventsConfirmation from "../MoveToPastEventsConfirmation.js";
 import WithdrawalDetails from "../WithdrawalDetails.js";
+import ServicePackagesForm from "../ServicePackagesForm.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -1629,7 +1630,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                             onClick={() =>
                               handleEdit(
                                 item.id,
-                                "https://9jadelivery.com/femaletechMobile/public/api/getFetechPackages"
+                                "https://9jadelivery.com/femaletechMobile/public/api/getFetechPackageDeals"
                               )
                             }
                           >
@@ -1656,7 +1657,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
             </AdminStructure1>
           )}
           {menu2Active === 2 && (
-            <AdminSubscriptionPlanForm
+            <ServicePackagesForm
               setMenu2Active={setMenu2Active}
               itemToEdit={itemToEdit}
               editMode={editMode}

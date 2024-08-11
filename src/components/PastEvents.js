@@ -47,7 +47,7 @@ const PastEvents = ({
       {isLoading ? (
         <Loader />
       ) : (
-        <ul   style={{height:"50rem", overflow:"auto"}} className="resource-page">
+        <ul style={{height:"50rem", overflow:"auto"}} className="resource-page">
           {pastEvents &&
             pastEvents.past?.length > 0 &&
             pastEvents.past?.map((item, index) => (

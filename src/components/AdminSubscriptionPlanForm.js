@@ -163,7 +163,7 @@ const AdminSubscriptionPlanForm = ({
               {planTypeFormData.benefit &&
                 planTypeFormData.benefit.length > 0 &&
                 planTypeFormData.benefit.map((benefit, index) => (
-                  <div key={index} className="input-options">
+                  <div key={index} style={index === 0 ? { marginTop: "1rem" }:{}} className="input-options">
                     <input
                       type="text"
                       value={benefit}
@@ -224,7 +224,7 @@ const AdminSubscriptionPlanForm = ({
             text={
               editMode
                 ? "Subscription plan updated successfully"
-                : "Subscription plan successfully"
+                : "Subscription plan added successfully"
             }
             onclick={handleFormHomeBtn}
           />
