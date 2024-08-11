@@ -376,7 +376,7 @@ const SidebarList = ({ isActive, setIsActive }) => {
           />
         </svg>
       ),
-      title: "Withdrawal",
+      title: "Withdrawal Request",
     },
   ];
 

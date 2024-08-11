@@ -802,7 +802,7 @@ const MenteeItem = ({ mentee }) => {
           >
             {mentee.session_date}
           </p>
-          <span
+          {/* <span
             style={{
               fontSize: "0.3rem",
               margin: "0 1rem",
@@ -843,7 +843,7 @@ const MenteeItem = ({ mentee }) => {
               marginLeft: "0.3rem",
               marginBottom: "0",
               }}>Premium Session | </p>
-          </div>
+          </div> */}
         </div>
       </div>
     </li>

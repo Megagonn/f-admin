@@ -23,8 +23,9 @@ import MentorshipRequests from "../MentorshipRequests.js";
 import AllMentors from "../AllMentors.js";
 import UpcomingMentorSession from "../UpcomingMentorSession.js";
 import AddPastEventPicturesForm from "../AddPastEventPicturesForm.js";
-import Withdrawal from "../Withdrawal.js";
-
+import WithdrawalRequest from "../WithdrawalRequest.js";
+import MoveToPastEventsConfirmation from "../MoveToPastEventsConfirmation.js";
+import WithdrawalDetails from "../WithdrawalDetails.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -74,6 +75,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   const [createFundHer, setCreateFundHer] = useState(false);
   const [isPastEventPictures, setIsPastEventPictures] = useState(false);
   const [eventID, setEventID] = useState("");
+  const [currentItem, setCurrentItem] = useState("");
 
   useEffect(() => {
     if (isActive === 9) {
@@ -372,7 +374,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                           {item.userId === "null" || item.userId === null ? (
                             <button
                               className="btn2Style"
-                              onClick={() => {setConfirmBox(true); setEventID(item.id)}}
+                              onClick={() => {
+                                setConfirmBox(true);
+                                setEventID(item.id);
+                              }}
                               style={{
                                 textTransform: "none",
                                 fontWeight: "600",
@@ -407,7 +412,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   eventID={eventID}
                   setMenu2Active={setMenu2Active}
                   editMode={editMode}
-              setEditMode={setEditMode}
+                  setEditMode={setEditMode}
                 />
               )}
             </AdminStructure1>
@@ -1561,7 +1566,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           setCreateFundHer={setCreateFundHer}
         >
           {menu2Active === 1 && (
-            <Withdrawal
+            <WithdrawalRequest
               api="https://9jadelivery.com/femaletechMobile/public/api/withdrawalRequest"
               status="Pending"
               setApiData={setApiData}
@@ -1576,7 +1581,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                     <th></th>
                     <th colSpan="2">Amount</th>
                     <th></th>
-                    <th colSpan="2">Date</th>
+                    <th colSpan="3">Date</th>
                     <th></th>
                     <th></th>
                     <th></th>
@@ -1594,167 +1599,153 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                     apiData?.map((item, index) => (
                       <tr key={index}>
                         <td>{index + 1}</td>
-                        <td className="content">
-                          <div>
-                            {/* <img src={item.eventPicture} alt="" /> */}
-                          </div>
-                          <div>
-                            <h3>{item.fullName}</h3>
-                            {/* <p>{item.eventDescription}</p> */}
-                          </div>
+
+                        <td
+                          style={{
+                            textAlign: "center",
+                          }}
+                        >
+                          <h3>{item.fullName}</h3>
                         </td>
                         <td></td>
-                        <td>
+                        <td
+                          style={{
+                            paddingLeft: "1rem",
+                          }}
+                        >
                           {item.currency}
                           {item.amount}
                         </td>
+                        <td></td>
                         <td></td>
                         <td></td>
                         <td>{item.date}</td>
                         <td></td>
                         <td></td>
                         <td>
-                          {item.userId === "null" || item.userId === null ? (
-                            <button
-                              onClick={() =>
-                                handleEdit(
-                                  item.id,
-                                  "https://9jadelivery.com/femaletechMobile/public/api/getEvent"
-                                )
-                              }
-                            >
-                              <svg
-                                width="20"
-                                height="21"
-                                viewBox="0 0 20 21"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M18.9519 1.0481C17.5543 -0.349421 15.2885 -0.349361 13.8911 1.04825L1.94103 12.9997C1.5347 13.4061 1.2491 13.9172 1.116 14.4762L0.0204088 19.0777C-0.0399112 19.3311 0.0355188 19.5976 0.219679 19.7817C0.403849 19.9659 0.670369 20.0413 0.923729 19.981L5.52498 18.8855C6.08418 18.7523 6.59546 18.4666 7.00191 18.0601L8.1531 16.9088C8.0528 16.4552 8 15.9838 8 15.5C8 15.3026 8.0088 15.1073 8.026 14.9144L5.94119 16.9995C5.73104 17.2097 5.46668 17.3574 5.17755 17.4263L1.76191 18.2395L2.57521 14.8237C2.64402 14.5346 2.79168 14.2704 3.00175 14.0603L13 4.06084L15.9394 7.00018L13.9137 9.0261C14.1068 9.0088 14.3024 9 14.5 9C14.9835 9 15.4547 9.0528 15.9081 9.1529L18.952 6.10861C20.3493 4.71112 20.3493 2.4455 18.9519 1.0481ZM14.9518 2.10884C15.7634 1.29709 17.0795 1.29705 17.8912 2.10876C18.7028 2.9204 18.7029 4.23632 17.8913 5.04801L17 5.93946L14.0606 3.00012L14.9518 2.10884ZM20 15.5C20 18.5376 17.5376 21 14.5 21C11.4624 21 9 18.5376 9 15.5C9 12.4624 11.4624 10 14.5 10C17.5376 10 20 12.4624 20 15.5ZM10.5 15.5C10.5 16.3335 10.755 17.1075 11.1911 17.7482L16.7482 12.1911C16.1075 11.755 15.3335 11.5 14.5 11.5C12.2909 11.5 10.5 13.2909 10.5 15.5ZM14.5 19.5C16.7091 19.5 18.5 17.7091 18.5 15.5C18.5 14.6665 18.245 13.8925 17.8089 13.2518L12.2518 18.8089C12.8925 19.245 13.6665 19.5 14.5 19.5Z"
-                                  fill="#C30532"
-                                />
-                              </svg>
-                              <p>Edit</p>
-                            </button>
-                          ) : (
-                            ""
-                          )}
-                        </td>
-                        <td></td>
-                        <td>
-                          {item.userId === "null" || item.userId === null ? (
-                            <button
-                              onClick={() =>
-                                handleDelete(
-                                  item.id,
-                                  item.title,
-                                  "https://9jadelivery.com/femaletechMobile/public/api/deleteEvent"
-                                )
-                              }
-                            >
-                              <svg
-                                width="20"
-                                height="21"
-                                viewBox="0 0 20 21"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M11.7999 3.80078C11.7999 2.80667 10.994 2.00078 9.9999 2.00078C9.00579 2.00078 8.1999 2.80667 8.1999 3.80078H11.7999ZM6.9999 3.80078C6.9999 2.14393 8.34305 0.800781 9.9999 0.800781C11.6567 0.800781 12.9999 2.14393 12.9999 3.80078H18.9999C19.3312 3.80078 19.5999 4.06941 19.5999 4.40078C19.5999 4.73215 19.3312 5.00078 18.9999 5.00078H17.7346L16.7654 13.4008H15.5575L16.5267 5.00078H3.47311L4.88947 17.2758C5.0292 18.4869 6.0546 19.4008 7.27366 19.4008H10.1024C10.036 19.5885 9.9999 19.7904 9.9999 20.0008C9.9999 20.2111 10.036 20.4131 10.1024 20.6008H7.27366C5.44507 20.6008 3.90697 19.2299 3.69738 17.4135L2.26515 5.00078H0.999902C0.668534 5.00078 0.399902 4.73215 0.399902 4.40078C0.399902 4.06941 0.668534 3.80078 0.999902 3.80078H6.9999ZM11.7999 14.6008C11.4686 14.6008 11.1999 14.8695 11.1999 15.2008C11.1999 15.5321 11.4686 15.8008 11.7999 15.8008H18.9999C19.3312 15.8008 19.5999 15.5321 19.5999 15.2008C19.5999 14.8695 19.3312 14.6008 18.9999 14.6008H11.7999ZM11.7999 17.0008C11.4686 17.0008 11.1999 17.2695 11.1999 17.6008C11.1999 17.9321 11.4686 18.2008 11.7999 18.2008H18.9999C19.3312 18.2008 19.5999 17.9321 19.5999 17.6008C19.5999 17.2695 19.3312 17.0008 18.9999 17.0008H11.7999ZM11.7999 19.4008C11.4686 19.4008 11.1999 19.6695 11.1999 20.0008C11.1999 20.3321 11.4686 20.6008 11.7999 20.6008H18.9999C19.3312 20.6008 19.5999 20.3321 19.5999 20.0008C19.5999 19.6695 19.3312 19.4008 18.9999 19.4008H11.7999Z"
-                                  fill="#C30532"
-                                />
-                              </svg>
-                              <p>Remove</p>
-                            </button>
-                          ) : (
-                            ""
-                          )}
+                          <button
+                            className="btn2Style"
+                            onClick={() => {
+                              setConfirmBox(true);
+                              setCurrentItem(item);
+                            }}
+                            style={{
+                              textTransform: "none",
+                              fontWeight: "600",
+                              fontFamily: "Lato, sans-serif",
+                              fontSize: "1.2rem",
+                              padding: "1rem 2rem",
+                            }}
+                          >
+                            Make payment
+                          </button>
                         </td>
                       </tr>
                     ))
                   )}
                 </tbody>
               </table>
-            </Withdrawal>
+              {confirmBox && (
+                <WithdrawalDetails
+                  setConfirmBox={setConfirmBox}
+                  currentItem={currentItem}
+                  setIsLoading={setIsLoading}
+                  isLoading={isLoading}
+                  display={"flex"}
+                />
+              )}
+            </WithdrawalRequest>
           )}
           {menu2Active === 2 && (
-            <Withdrawal
-              api="https://9jadelivery.com/femaletechMobile/public/api/withdrawalRequest"
-              status="Paid"
-              setApiData={setApiData}
-              setIsLoading={setIsLoading}
-              setErrorMessage={setErrorMessage}
-            >
-              <table>
-                <thead>
-                  <tr>
-                    <th>S/N</th>
-                    <th>Name/About</th>
-                    <th></th>
-                    <th colSpan="2">Ticket Price</th>
-                    <th></th>
-                    <th colSpan="2">Ticket Sold</th>
-                    <th></th>
-                    <th></th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {errorMessage && (
-                    <ErrorMessage
-                      message={`Error fetching program data : ${errorMessage}`}
-                    />
-                  )}
-                  {isLoading ? (
-                    <Loader />
-                  ) : (
-                    apiData.present?.map((item, index) => (
-                      <tr key={index}>
-                        <td>{index + 1}</td>
-                        <td className="content">
-                          <div>
-                            <img src={item.eventPicture} alt="" />
-                          </div>
-                          <div>
-                            <h3>{item.eventName}</h3>
-                            <p>{item.eventDescription}</p>
-                          </div>
-                        </td>
-                        <td></td>
-                        <td>
-                          {item.currency}
-                          {item.amountOfEvent}
-                        </td>
-                        <td></td>
-                        <td></td>
-                        <td>{item.totalSold}</td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                        </td>
-                        <td></td>
-                        <td>
-                        <button
-                              className="btn2Style"
-                              onClick={() => {setConfirmBox(true)}}
-                              style={{
-                                textTransform: "none",
-                                fontWeight: "600",
-                                fontFamily: "Lato, sans-serif",
-                                fontSize: "1.2rem",
-                                padding: "1rem 2rem",
-                              }}
-                            >
-                              Mark as Done
-                            </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </Withdrawal>
+             <WithdrawalRequest
+             api="https://9jadelivery.com/femaletechMobile/public/api/withdrawalRequest"
+             status="Paid"
+             setApiData={setApiData}
+             setIsLoading={setIsLoading}
+             setErrorMessage={setErrorMessage}
+           >
+             <table>
+               <thead>
+                 <tr>
+                   <th>S/N</th>
+                   <th>Name</th>
+                   <th></th>
+                   <th colSpan="2">Amount</th>
+                   <th></th>
+                   <th colSpan="3">Date</th>
+                   <th></th>
+                   <th></th>
+                   <th></th>
+                 </tr>
+               </thead>
+               <tbody>
+                 {errorMessage && (
+                   <ErrorMessage
+                     message={`Error fetching program data : ${errorMessage}`}
+                   />
+                 )}
+                 {isLoading ? (
+                   <Loader />
+                 ) : (
+                   apiData?.map((item, index) => (
+                     <tr key={index}>
+                       <td>{index + 1}</td>
+
+                       <td
+                         style={{
+                           textAlign: "center",
+                         }}
+                       >
+                         <h3>{item.fullName}</h3>
+                       </td>
+                       <td></td>
+                       <td
+                         style={{
+                           paddingLeft: "1rem",
+                         }}
+                       >
+                         {item.currency}
+                         {item.amount}
+                       </td>
+                       <td></td>
+                       <td></td>
+                       <td></td>
+                       <td>{item.date}</td>
+                       <td></td>
+                       <td></td>
+                       <td>
+                         <button
+                           className="btn2Style"
+                           onClick={() => {
+                             setConfirmBox(true);
+                             setCurrentItem(item);
+                           }}
+                           style={{
+                             textTransform: "none",
+                             fontWeight: "600",
+                             fontFamily: "Lato, sans-serif",
+                             fontSize: "1.2rem",
+                             padding: "1rem 2rem",
+                           }}
+                         >
+                           Bank Details
+                         </button>
+                       </td>
+                     </tr>
+                   ))
+                 )}
+               </tbody>
+             </table>
+             {confirmBox && (
+               <WithdrawalDetails
+                 setConfirmBox={setConfirmBox}
+                 currentItem={currentItem}
+                 setIsLoading={setIsLoading}
+                 isLoading={isLoading}
+                 display={"none"}
+               />
+             )}
+           </WithdrawalRequest>
           )}
         </AdminMenu2>
       )}
@@ -1762,108 +1753,6 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   );
 };
 
-const MoveToPastEventsConfirmation = ({
-  setConfirmBox,
-  setIsPastEventPictures,
-}) => {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        width: "43rem",
-        height: "25rem",
-        borderRadius: "12px",
-        background: "#ffffff",
-        overflow: "auto",
-        left: "53rem",
-        top: "20rem",
-        pointerEvents: "all",
-        zIndex: 999,
-      }}
-    >
-      <p
-        style={{
-          fontSize: "3rem",
-          textAlign: "center",
-        }}
-      >
-        Are you sure <br /> you want to mark as done?
-      </p>
-      <p
-        style={{
-          fontSize: "2rem",
-          textAlign: "center",
-          marginTop: "3rem",
-        }}
-      >
-        The event will be moved to past events.
-      </p>
 
-      <div
-        style={{
-          margin: "2.6rem 0 1rem 0",
-          display: "flex",
-          gap: "2rem",
-          justifyContent: "space-between",
-        }}
-      >
-        <button
-          style={{
-            width: "46%",
-            marginLeft: "2rem",
-            fontWeight: "700",
-            background: "none",
-            color: "#c3053c",
-            textTransform: "none",
-            fontSize: "1.2rem",
-          }}
-          onClick={() => setConfirmBox(false)}
-        >
-          Cancel
-        </button>
-
-        <button
-          style={{
-            marginLeft: "0",
-            marginRight: "2rem",
-            width: "46%",
-            fontWeight: "700",
-            textTransform: "none",
-            fontSize: "1.2rem",
-          }}
-          className="btn2Style"
-          onClick={() => setIsPastEventPictures(true)}
-        >
-          Proceed
-        </button>
-      </div>
-    </div>
-  );
-};
-
-// const AddPastEventPictures = ({ setConfirmBox }) => {
-//   return (
-//     <div
-//       style={{
-//         position: "absolute",
-//         display: "flex",
-//         flexDirection: "column",
-//         justifyContent: "center",
-//         width: "43rem",
-//         height: "25rem",
-//         borderRadius: "12px",
-//         background: "#ffffff",
-//         overflow: "auto",
-//         left: "53rem",
-//         top: "20rem",
-//         pointerEvents: "all",
-//         zIndex: 999,
-//       }}
-//     ></div>
-//   );
-// };
 
 export default withAuth(AdminDashboard);

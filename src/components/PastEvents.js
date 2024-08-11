@@ -106,7 +106,7 @@ const PastEvent = ({
             }
             style={{
               width: "100%",
-              height: "150px",
+              height: "15rem",
             }}
             alt="Past Event"
           />
