@@ -163,7 +163,7 @@ const ServicePackagesForm = ({
 
     const formattedDetails = servicePackagesFormData.details.map((detail) => {
       const [key, value] = detail.split(":").map((item) => item.trim());
-      return { [key]: value }; // Correct: keys should not have extra quotes
+      return { [key]: value };
     });
 
     const payload = {
