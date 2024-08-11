@@ -7,7 +7,7 @@ const WithdrawalDetails = ({
   isLoading,
   setIsLoading,
   setMenu2Active,
-  display,
+  buttonsDisplay,
 }) => {
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -43,7 +43,7 @@ const WithdrawalDetails = ({
         flexDirection: "column",
         justifyContent: "center",
         width: "43rem",
-        height: display === "flex" ? "35rem" : "28rem",
+        height: buttonsDisplay === "flex" ? "35rem" : "28rem",
         borderRadius: "12px",
         background: "#ffffff",
         overflow: "auto",
@@ -172,7 +172,7 @@ const WithdrawalDetails = ({
           <div
             style={{
               margin: "2.6rem 0 1rem 0",
-              display: display,
+              display: buttonsDisplay,
               gap: "2rem",
               justifyContent: "space-between",
             }}

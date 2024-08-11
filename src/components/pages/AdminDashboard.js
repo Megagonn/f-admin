@@ -1344,7 +1344,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                     <th></th>
                     <th colSpan="2">Currency</th>
                     <th></th>
-                    <th colSpan="2">Amount</th>
+                    <th colSpan="3">Amount</th>
                     <th></th>
                     <th></th>
                     <th></th>
@@ -1362,17 +1362,19 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                     apiData.map((item, index) => (
                       <tr key={index}>
                         <td>{item.id}</td>
-                        <td className="content programs-content">
-                          <div></div>
-                          <div>
-                            <h3>{item.planType}</h3>
-                          </div>
+                        <td style={{
+                            textAlign: "center",
+                          }}>
+                            <h3>{item.planType}</h3> 
                         </td>
                         <td></td>
                         <td>{item.currency}</td>
                         <td></td>
                         <td></td>
-                        <td>{item.amount}</td>
+                        <td></td>
+                        <td style={{
+                            textAlign: "center",
+                          }}>{item.amount}</td>
                         <td></td>
                         <td></td>
                         <td>
@@ -1399,8 +1401,6 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                             <p>Edit</p>
                           </button>
                         </td>
-                        <td></td>
-                        <td></td>
                       </tr>
                     ))
                   )}
@@ -1651,7 +1651,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   currentItem={currentItem}
                   setIsLoading={setIsLoading}
                   isLoading={isLoading}
-                  display={"flex"}
+                  buttonsDisplay={"flex"}
                 />
               )}
             </WithdrawalRequest>
@@ -1742,7 +1742,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                  currentItem={currentItem}
                  setIsLoading={setIsLoading}
                  isLoading={isLoading}
-                 display={"none"}
+                 buttonsDisplay={"none"}
                />
              )}
            </WithdrawalRequest>
