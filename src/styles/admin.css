@@ -5,7 +5,6 @@
 .side-bar {
   border-right: 2px solid #d4d4d4;
   width: 21.5rem;
-  height: 100vh;
   padding: 2.8rem 3rem 0 2rem;
 }
 
@@ -213,6 +212,10 @@ thead th:nth-of-type(5) {
   gap: 1rem;
   cursor: pointer;
   padding: 1rem 1.5rem 0.7rem 1rem;
+}
+
+.admin-menu2 li.noIcon {
+  padding: 1rem 3.5rem 0.7rem 3rem;
 }
 
 .admin-menu2 h4 {
@@ -812,11 +815,6 @@ ul.resource-page {
 .mentorship-page li p {
   margin-bottom: 0.3rem;
   font-size: 1.2rem;
-}
-
-.disabled-body {
-  pointer-events: none;
-  background-color: #cfcfcf;
 }
 
 /* Spinner */

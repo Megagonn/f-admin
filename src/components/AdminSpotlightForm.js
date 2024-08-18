@@ -150,7 +150,7 @@ const AdminSpotlightForm = ({
               </div>
             ) : (
               <label>
-                Upload spotlight:
+                Upload spotlight banner:
                 <input
                   type="file"
                   id="image"

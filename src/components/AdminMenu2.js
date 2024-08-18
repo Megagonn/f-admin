@@ -8,6 +8,7 @@ export const AdminMenu2 = ({
   setMenuLength,
   setEditMode,
   setFilePreview,
+  setCreateFundHer
 }) => {
   useEffect(() => {
     setMenuLength(menu.length);
@@ -17,6 +18,7 @@ export const AdminMenu2 = ({
     setMenu2Active(id);
     setEditMode(false);
     setFilePreview(false);
+    setCreateFundHer(false);
   }
 
   return (
@@ -49,6 +51,7 @@ const AdminMenu2Item = ({ icon, title, id, menu2Active, onHandleClick }) => {
           : { color: "#474747", borderBottom: "2px solid #474747" }
       }
       onClick={() => onHandleClick(id)}
+      className={!icon && "noIcon"}
     >
       {icon}
       <h4
