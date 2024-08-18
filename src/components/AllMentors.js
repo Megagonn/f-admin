@@ -12,22 +12,27 @@ export const AllMentors = ({
   mentorReviews,
   setMentorReviews,
   confirmBox,
-  setConfirmBox
+  setConfirmBox,
+  setIsLoading
 }) => {
   const [selectedMentorId, setSelectedMentorId] = useState(null);
 
   const handleRemoveMentor = async (userId) => {
     try {
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
         { userId }
       );
-      if (response.data && response.data.success) {
+      if (response.status === 200) {
+        setIsLoading(false);
+        setConfirmBox(false);
         setAllMentorInfo(false);
       } else {
         console.log("Failed to admit mentor: ", response.data);
       }
     } catch (error) {
+      setIsLoading(false);
       console.log(error.message);
     }
   };
@@ -56,8 +61,9 @@ export const AllMentors = ({
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
                 onRemoveMentor={handleRemoveMentor}
-                confirmBox = {confirmBox}
+                confirmBox={confirmBox}
                 setConfirmBox={setConfirmBox}
+                isLoading = {isLoading}
               />
             ))}
         </ul>
@@ -76,7 +82,8 @@ const Mentor = ({
   mentorReviews,
   setMentorReviews,
   confirmBox,
-  setConfirmBox
+  setConfirmBox,
+  isLoading
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedMentorId(mentor.id);
@@ -193,12 +200,13 @@ const Mentor = ({
         />
       )}
 
-{confirmBox && selectedMentorId === mentor.id && (
+      {confirmBox && selectedMentorId === mentor.id && (
         <DeleteConfirmation
           mentor={mentor}
           setConfirmBox={setConfirmBox}
           setAllMentorInfo={setAllMentorInfo}
           onRemoveMentor={onRemoveMentor}
+          isLoading = {isLoading}
         />
       )}
     </>
@@ -437,8 +445,8 @@ const MentorInformation = ({
               marginRight: "2rem",
               width: "46%",
               fontWeight: "700",
-              textTransform:"none",
-              fontSize:"1.2rem"
+              textTransform: "none",
+              fontSize: "1.2rem",
             }}
             className="btn2Style"
             onClick={handleMentorRemovalClick}
@@ -452,8 +460,8 @@ const MentorInformation = ({
               fontWeight: "700",
               background: "none",
               color: "#c3053c",
-              textTransform:"none",
-               fontSize:"1.2rem"
+              textTransform: "none",
+              fontSize: "1.2rem",
             }}
             onClick={() => setAllMentorInfo(false)}
           >
@@ -607,7 +615,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
                   ? mentor.picture
                   : MentorPlaceholder
               }
-              style={{ width: "100%", borderRadius:"4px" }}
+              style={{ width: "100%", borderRadius: "4px" }}
               alt="Mentor Cover"
               className="mindfulness-cover"
             />
@@ -623,7 +631,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
                 lineHeight: "1.3em",
                 fontWeight: "700",
                 marginBottom: "0.8rem",
-                color:"#212529"
+                color: "#212529",
               }}
             >
               {mentor.fullName}
@@ -692,7 +700,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
   );
 };
 
-const Rating = ({ totalStars = 5, rating=0, size = "15" }) => {
+const Rating = ({ totalStars = 5, rating = 0, size = "15" }) => {
   return (
     <div style={{ display: "flex" }}>
       {[...Array(totalStars)].map((_, index) => {
@@ -733,9 +741,11 @@ const Star = ({ starIndex, rating, size }) => {
 
 const Mentee = (menteeData) => {
   return (
-    <ul style={{
-      display: "block",
-    }}>
+    <ul
+      style={{
+        display: "block",
+      }}
+    >
       {menteeData &&
         menteeData.menteeData.length > 0 &&
         menteeData.menteeData.map((item, index) => (
@@ -750,17 +760,17 @@ const MenteeItem = ({ mentee }) => {
     <li
       style={{
         display: "flex",
-        alignItems:"flex-start",
+        alignItems: "flex-start",
         border: "none",
         margin: "4rem 0",
-        padding:"0"
+        padding: "0",
       }}
     >
       <div
         style={{
           width: "25%",
           position: "static",
-          padding:"0"
+          padding: "0",
         }}
       >
         <img
@@ -777,24 +787,42 @@ const MenteeItem = ({ mentee }) => {
         <h6
           style={{
             fontSize: "1.4rem",
-            color:"#212529"
+            color: "#212529",
           }}
         >
           {mentee.fullName}
         </h6>
-          <div style={{
+        <div
+          style={{
             margin: "0.7rem 0",
-          }}>   <Rating
-          rating={mentee.rating[mentee.rating.length - 1]?.rating}
-          size="12"
-        /></div>
-        <p style={{
-            fontSize: "1.2rem", color:"#828282"
-          }}>{mentee.aboutMe?mentee.aboutMe:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."}</p>
+          }}
+        >
+          {" "}
+          <Rating
+            rating={mentee.rating[mentee.rating.length - 1]?.rating}
+            size="12"
+          />
+        </div>
+        <p
+          style={{
+            fontSize: "1.2rem",
+            color: "#828282",
+          }}
+        >
+          {mentee.aboutMe
+            ? mentee.aboutMe
+            : "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."}
+        </p>
 
-        <div style={{
-              display: "flex", alignItems:"center", marginTop:"1rem", fontWeight:"600", color:"#212529"
-            }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            marginTop: "1rem",
+            fontWeight: "600",
+            color: "#212529",
+          }}
+        >
           <p
             style={{
               fontSize: "1.3rem",
@@ -850,72 +878,84 @@ const MenteeItem = ({ mentee }) => {
   );
 };
 
-const DeleteConfirmation = ({mentor, setAllMentorInfo, setConfirmBox, onRemoveMentor}) =>{
+const DeleteConfirmation = ({
+  mentor,
+  setAllMentorInfo,
+  setConfirmBox,
+  onRemoveMentor,
+  isLoading
+}) => {
   const handleConfirmationCancel = () => {
     setAllMentorInfo(true);
     setConfirmBox(false);
   };
   return (
-    <div style={{
-      position: "absolute",
-      display: "flex",
-      flexDirection:"column",
-      justifyContent: "center",
-      width: "43rem",
-      height: "20rem",
-      borderRadius: "12px",
-      background: "#ffffff",
-      overflow: "auto",
-      fontSize: "1.3rem",
-      left: "53rem",
-      pointerEvents: "all",
-      zIndex: 999,
-    }}>
-      <p style={{
-      fontSize: "3rem",textAlign:"center"
-    }}>Are you sure you want to remove mentor?</p>
-        <div
+    <div
+      style={{
+        position: "absolute",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        width: "43rem",
+        height: "20rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        fontSize: "1.3rem",
+        left: "53rem",
+        pointerEvents: "all",
+        zIndex: 999,
+      }}
+    >
+      <p
+        style={{
+          fontSize: "3rem",
+          textAlign: "center",
+        }}
+      >
+        Are you sure you want to remove mentor?
+      </p>
+      <div
+        style={{
+          margin: "2.6rem 0",
+          display: "flex",
+          gap: "2rem",
+          justifyContent: "space-between",
+        }}
+      >
+        <button
           style={{
-            margin: "2.6rem 0",
-            display: "flex",
-            gap:"2rem",
-            justifyContent: "space-between",
+            width: "46%",
+            marginLeft: "2rem",
+            fontWeight: "700",
+            background: "none",
+            color: "#c3053c",
+            textTransform: "none",
+            fontSize: "1.2rem",
           }}
+          onClick={handleConfirmationCancel}
         >
-            <button
-            style={{
-              width: "46%",
-              marginLeft: "2rem",
-              fontWeight: "700",
-              background: "none",
-              color: "#c3053c",
-              textTransform:"none",
-               fontSize:"1.2rem"
-            }}
-            onClick={handleConfirmationCancel}
-          >
-            Cancel
-          </button>
-          
-          <button
-            style={{
-              marginLeft: "0",
-              marginRight: "2rem",
-              width: "46%",
-              fontWeight: "700",
-              textTransform:"none",
-              fontSize:"1.2rem"
-            }}
-            className="btn2Style"
-            onClick={() => onRemoveMentor(mentor.userId)}
-          >
-            Remove Mentor
-          </button>
+          Cancel
+        </button>
 
-        
-        </div>
+        <button
+          style={{
+            marginLeft: "0",
+            marginRight: "2rem",
+            width: "46%",
+            fontWeight: "700",
+            textTransform: "none",
+            fontSize: "1.2rem",
+             cursor: isLoading ? "not-allowed" : "pointer"
+          }}
+          className="btn2Style"
+          onClick={() => onRemoveMentor(mentor.userId)}
+        >
+          Remove Mentor
+        </button>
       </div>
+    </div>
   );
-}
+};
 
 export default AllMentors;
