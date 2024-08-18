@@ -19,7 +19,7 @@ import AdminSpotlightForm from "../AdminSpotlightForm.js";
 import AdminSubscriptionPlanForm from "../AdminSubscriptionPlanForm.js";
 import withAuth from "../withAuth.js";
 import FundHerForm from "../FundHerForm.js";
-import MentorshipRequests from "../MentorshipRequests.js";
+import MentorApplication from "../MentorApplication.js";
 import AllMentors from "../AllMentors.js";
 import UpcomingMentorSession from "../UpcomingMentorSession.js";
 import AddPastEventPicturesForm from "../AddPastEventPicturesForm.js";
@@ -1447,7 +1447,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   />
                 </svg>
               ),
-              title: "Mentor Requests",
+              title: "Mentor Application",
             },
 
             {
@@ -1494,11 +1494,12 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           setCreateFundHer={setCreateFundHer}
         >
           {menu2Active === 1 && (
-            <MentorshipRequests
+            <MentorApplication
               allMentorInfo={allMentorInfo}
               setAllMentorInfo={setAllMentorInfo}
               apiData={apiData}
               isLoading={isLoading}
+              setIsLoading={setIsLoading}
               errorMessage={errorMessage}
             />
           )}
@@ -1512,6 +1513,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               setConfirmBox={setConfirmBox}
               apiData={apiData}
               isLoading={isLoading}
+              setIsLoading={setIsLoading}
               errorMessage={errorMessage}
             />
           )}

@@ -3,11 +3,12 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
-export const MentorshipRequests = ({
+export const MentorApplication = ({
   allMentorInfo,
   setAllMentorInfo,
   apiData,
   isLoading,
+  setIsLoading,
   errorMessage,
 }) => {
 
@@ -16,18 +17,20 @@ export const MentorshipRequests = ({
   const handleAcceptMentor = (userId) => {
     const acceptMentor = async () => {
       try {
-        console.log(`userId:${userId}`);
+        setIsLoading(true);
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/admitMentor",
           { userId }
         );
         console.log(response.data);
-        if (response.data && response.data.success) {
+        if (response.status === 200) {
+          setIsLoading(false);
           setAllMentorInfo(false);
         } else {
           console.log("Failed to admit mentor: ", response.data);
         }
       } catch (error) {
+        setIsLoading(false);
         console.log(error.message);
       }
     };
@@ -37,21 +40,24 @@ export const MentorshipRequests = ({
 
   const handleRejectMentor = async (userId) => {
     try {
-      console.log(`userId:${userId}`);
+      setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/rejectMentor",
         { userId }
       );
       console.log(response.data);
-      if (response.data && response.data.success) {
-        setAllMentorInfo(false);
+      if (response.status === 200) {
+        setIsLoading(false);
+        setAllMentorInfo(false); 
       } else {
-        console.log("Failed to admit mentor: ", response.data);
+        console.log("Failed to reject mentor: ", response.data);
       }
     } catch (error) {
+      setIsLoading(false);
       console.log(error.message);
     }
   };
+  
 
   return (
     <>
@@ -76,6 +82,7 @@ export const MentorshipRequests = ({
                 setSelectedMentorId={setSelectedMentorId}
                 onAcceptMentor={handleAcceptMentor}
                 onRejectMentor={handleRejectMentor}
+                isLoading = {isLoading}
               />
             ))}
         </ul>
@@ -92,6 +99,7 @@ const MentorshipRequest = ({
   setSelectedMentorId,
   onAcceptMentor,
   onRejectMentor,
+  isLoading
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedMentorId(mentorRequest.id);
@@ -110,7 +118,7 @@ const MentorshipRequest = ({
                   : MentorPlaceholder
               }
               style={{ width: "100%" }}
-              alt="Podcast Cover"
+              alt="Applicant Cover"
               className="mindfulness-cover"
             />
           </div>
@@ -199,6 +207,7 @@ const MentorshipRequest = ({
           setAllMentorInfo={setAllMentorInfo}
           onAcceptMentor={onAcceptMentor}
           onRejectMentor={onRejectMentor}
+          isLoading = {isLoading}
         />
       )}
     </>
@@ -210,6 +219,7 @@ const MentorInformation = ({
   setAllMentorInfo,
   onAcceptMentor,
   onRejectMentor,
+  isLoading
 }) => {
   return (
     <div
@@ -223,13 +233,14 @@ const MentorInformation = ({
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
-        pointerEvents: "all",
+        zIndex: "999",
       }}
     >
       <div
         style={{
           display: "flex",
           justifyContent: "flex-end",
+          marginBottom:"1rem",
         }}
       >
         <button
@@ -259,7 +270,7 @@ const MentorInformation = ({
                 : MentorPlaceholder
             }
             style={{ width: "100%" }}
-            alt="Podcast Cover"
+            alt="Applicant Cover"
             className="mindfulness-cover"
           />
         </div>
@@ -272,7 +283,7 @@ const MentorInformation = ({
             style={{
               fontSize: "1.4rem",
               lineHeight: "1.3em",
-              fontWeight: "600",
+              fontWeight: "700",
               marginBottom: "0.8rem",
             }}
           >
@@ -280,7 +291,7 @@ const MentorInformation = ({
           </h3>
           <p
             style={{
-              marginBottom: "0.3rem",
+              marginBottom: "0.5rem",
             }}
           >
             {`Profession: `}
@@ -294,7 +305,7 @@ const MentorInformation = ({
           </p>
           <p
             style={{
-              marginBottom: "0.3rem",
+              marginBottom: "0.5rem",
             }}
           >
             {`Experience: `}
@@ -309,7 +320,7 @@ const MentorInformation = ({
 
           <p
             style={{
-              marginBottom: "0.3rem",
+              marginBottom: "0.5rem",
             }}
           >
             {`Current role: `}
@@ -360,6 +371,7 @@ const MentorInformation = ({
             marginRight: "2rem",
             width: "46%",
             fontWeight: "700",
+            cursor: isLoading ? "not-allowed" : "pointer"
           }}
           className="btn2Style"
           onClick={() => onAcceptMentor(mentorRequest.userId)}
@@ -370,6 +382,7 @@ const MentorInformation = ({
           style={{
             width: "46%",
             fontWeight: "700",
+            cursor: isLoading ? "not-allowed" : "pointer"
           }}
           className="btn1Style"
           onClick={() => onRejectMentor(mentorRequest.userId)}
@@ -381,4 +394,4 @@ const MentorInformation = ({
   );
 };
 
-export default MentorshipRequests;
+export default MentorApplication;
