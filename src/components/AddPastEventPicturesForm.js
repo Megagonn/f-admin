@@ -21,17 +21,16 @@ const AddPastEventPicturesForm = ({
   const [errorMessage, setErrorMessage] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const fileInputRef = useRef(null);
-  const [lastFileName, setLastFileName] = useState("No file chosen");
+  const [lastFileName, setLastFileName] = useState("No file chosen yet");
 
   useEffect(() => {
-    console.log("first");
     if (editMode) {
-      console.log("first");
       setPastEventData((prevFormData) => ({
         ...prevFormData,
         id: itemToEdit.id,
         pastEventPictures: itemToEdit.pastEventPictures,
       }));
+      setImagePreviews(itemToEdit.pastEventPictures);
     }
   }, [editMode, itemToEdit]);
 
@@ -41,18 +40,21 @@ const AddPastEventPicturesForm = ({
       const fileArray = Array.from(files);
 
       setLastFileName(
-        fileArray[fileArray.length - 1]?.name || "No file chosen"
+        fileArray[fileArray.length - 1]?.name || "No file chosen yet"
       );
 
-      const previewArray = fileArray.map((file) => URL.createObjectURL(file));
-      setImagePreviews((prevPreviews) => [...prevPreviews, ...previewArray]);
+      const previewArray = fileArray?.map((file) => URL.createObjectURL(file));
+      setImagePreviews((prevPreviews) => [...(prevPreviews || []), ...previewArray]);
 
       setPastEventData((prevState) => ({
         ...prevState,
-        pastEventPictures: [...prevState.pastEventPictures, ...fileArray],
+        pastEventPictures: [
+          ...(prevState.pastEventPictures || []),
+          ...fileArray,
+        ],
       }));
     } else {
-      setLastFileName("No file chosen");
+      setLastFileName("No file chosen yet");
     }
   };
 
@@ -87,7 +89,7 @@ const AddPastEventPicturesForm = ({
         "https://9jadelivery.com/femaletechMobile/public/api/markEventAsDone",
         eventData
       );
-      if (response.data && response.data.code === 200) {
+      if (response.status === 200) {
         setIsLoading(false);
       }
     } catch (error) {
@@ -103,8 +105,11 @@ const AddPastEventPicturesForm = ({
         `https://9jadelivery.com/femaletechMobile/public/api/markEventAsDone`,
         eventData
       );
-      if (response.data && response.data.code === 200) {
+      if (response.status === 200) {
         setIsLoading(false);
+        setConfirmBox(false);
+        setIsPastEventPictures(false);
+        setMenu2Active(1);
       }
     } catch (error) {
       console.error("Error posting program:", error.message);

@@ -171,6 +171,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           } else if (isActive === 1 && menu2Active === 3) {
             setMentorReviews(false);
             setIsPastEventPictures(true);
+            setConfirmBox(true)
           } else {
             setMenu2Active(menuLength);
           }

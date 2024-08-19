@@ -132,8 +132,9 @@ const PastEvent = ({
                 : PastEventCover
             }
             style={{
-              width: "100%",
+              width: "30rem",
               height: "15rem",
+              objectFit: "cover",
             }}
             alt="Past Event"
           />
