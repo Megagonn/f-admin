@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import Button from "./Button";
 import Success from "../../src/assets/images/success.png";
@@ -11,6 +11,7 @@ const AddPastEventPicturesForm = ({
   editMode,
   eventID,
   setMenu2Active,
+  itemToEdit,
 }) => {
   const [pastEventData, setPastEventData] = useState({
     id: eventID,
@@ -20,28 +21,43 @@ const AddPastEventPicturesForm = ({
   const [errorMessage, setErrorMessage] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const fileInputRef = useRef(null);
-  const [lastFileName, setLastFileName] = useState("No file chosen");
+  const [lastFileName, setLastFileName] = useState("No file chosen yet");
+
+  useEffect(() => {
+    if (editMode) {
+      setPastEventData((prevFormData) => ({
+        ...prevFormData,
+        id: itemToEdit.id,
+        pastEventPictures: itemToEdit.pastEventPictures,
+      }));
+      setImagePreviews(itemToEdit.pastEventPictures);
+    }
+  }, [editMode, itemToEdit]);
 
   const handleAddPicture = (e) => {
     const files = e.target.files;
     if (files && files.length > 0) {
       const fileArray = Array.from(files);
-  
-      setLastFileName(fileArray[fileArray.length - 1]?.name || 'No file chosen');
-  
-      const previewArray = fileArray.map((file) => URL.createObjectURL(file));
-      setImagePreviews((prevPreviews) => [...prevPreviews, ...previewArray]);
-  
+
+      setLastFileName(
+        fileArray[fileArray.length - 1]?.name || "No file chosen yet"
+      );
+
+      const previewArray = fileArray?.map((file) => URL.createObjectURL(file));
+      setImagePreviews((prevPreviews) => [...(prevPreviews || []), ...previewArray]);
+
       setPastEventData((prevState) => ({
         ...prevState,
-        pastEventPictures: [...prevState.pastEventPictures, ...fileArray],
+        pastEventPictures: [
+          ...(prevState.pastEventPictures || []),
+          ...fileArray,
+        ],
       }));
-     
     } else {
-      setLastFileName('No file chosen');
+      setLastFileName("No file chosen yet");
     }
   };
-  
+
   const handleRemovePicture = (index) => {
     setPastEventData((prevState) => {
       const updatedPictures = prevState.pastEventPictures.filter(
@@ -73,7 +89,7 @@ const AddPastEventPicturesForm = ({
         "https://9jadelivery.com/femaletechMobile/public/api/markEventAsDone",
         eventData
       );
-      if (response.data && response.data.code === 200) {
+      if (response.status === 200) {
         setIsLoading(false);
       }
     } catch (error) {
@@ -86,11 +102,14 @@ const AddPastEventPicturesForm = ({
     try {
       setIsLoading(true);
       const response = await axios.post(
-        `https://9jadelivery.com/femaletechMobile/public/api/editEvent`,
+        `https://9jadelivery.com/femaletechMobile/public/api/markEventAsDone`,
         eventData
       );
-      if (response.data && response.data.code === 200) {
+      if (response.status === 200) {
         setIsLoading(false);
+        setConfirmBox(false);
+        setIsPastEventPictures(false);
+        setMenu2Active(1);
       }
     } catch (error) {
       console.error("Error posting program:", error.message);
@@ -228,30 +247,32 @@ const AddPastEventPicturesForm = ({
                   onChange={handleAddPicture}
                   ref={fileInputRef}
                   style={{
-                    display: "none"
+                    display: "none",
                   }}
                 />
                 <Button
-                type="button"
-                text="Browse"
-                style={{
-                  width: "50%",
-                  fontWeight: "800",
-                  fontSize: "1.2rem",
-                  textTransform: "none",
-                  position: "relative",
-                  right: "3.8rem",
-                  color:"#fbfefb"
-                }}
-                className="btn2Style"
-                onclick={handleClick}
-              />
+                  type="button"
+                  text="Browse"
+                  style={{
+                    width: "50%",
+                    fontWeight: "800",
+                    fontSize: "1.2rem",
+                    textTransform: "none",
+                    position: "relative",
+                    right: "3.8rem",
+                    color: "#fbfefb",
+                  }}
+                  className="btn2Style"
+                  onclick={handleClick}
+                />
               </div>
-              <label htmlFor="fileInput" >{lastFileName}</label>
+              <label htmlFor="fileInput">{lastFileName}</label>
 
-              <div style={{
-                    marginTop: "2rem"
-                  }}>
+              <div
+                style={{
+                  marginTop: "2rem",
+                }}
+              >
                 {imagePreviews?.map((picture, index) => (
                   <div
                     key={index}
@@ -272,7 +293,7 @@ const AddPastEventPicturesForm = ({
                       }}
                     />
                     <button
-                    type="button"
+                      type="button"
                       style={{
                         background: "none",
                         border: "none",
