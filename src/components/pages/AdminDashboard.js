@@ -168,6 +168,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
             setMenu2Active(2);
           } else if (isActive === 2 && menu2Active === 2) {
             setCreateFundHer(true);
+          } else if (isActive === 1 && menu2Active === 3) {
+            setMentorReviews(false);
+            setIsPastEventPictures(true);
+            setConfirmBox(true)
           } else {
             setMenu2Active(menuLength);
           }
@@ -285,7 +289,11 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                           <div>
                             <img src={item.eventPicture} alt="" />
                           </div>
-                          <div>
+                          <div
+                            style={{
+                              width: "190%",
+                            }}
+                          >
                             <h3>{item.eventName}</h3>
                             <p>{item.eventDescription}</p>
                           </div>
@@ -298,7 +306,11 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                         <td></td>
                         <td></td>
                         <td>{item.totalSold}</td>
-                        <td></td>
+                        <td
+                          style={{
+                            padding: "1rem",
+                          }}
+                        ></td>
                         <td></td>
                         <td>
                           {item.userId === "null" || item.userId === null ? (
@@ -369,7 +381,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                         ></td>
                         <td
                           style={{
-                            padding: "0",
+                            padding: "1.3rem 0 0 0",
                           }}
                         >
                           {item.userId === "null" || item.userId === null ? (
@@ -414,6 +426,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   setMenu2Active={setMenu2Active}
                   editMode={editMode}
                   setEditMode={setEditMode}
+                  itemToEdit={itemToEdit}
                 />
               )}
             </AdminStructure1>
@@ -436,6 +449,15 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               menuLength={menuLength}
               mentorReviews={mentorReviews}
               setMentorReviews={setMentorReviews}
+              onEdit={handleEdit}
+              isPastEventPictures={isPastEventPictures}
+              setConfirmBox={setConfirmBox}
+              setIsPastEventPictures={setIsPastEventPictures}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              eventID={eventID}
+              editMode={editMode}
+              itemToEdit={itemToEdit}
             />
           )}
         </AdminMenu2>
@@ -560,7 +582,11 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                           <div>
                             <img src={item.picture} alt="" />
                           </div>
-                          <div>
+                          <div
+                            style={{
+                              width: "100%",
+                            }}
+                          >
                             <h3>{item.title}</h3>
                             <p>{item.description}</p>
                           </div>

@@ -2,15 +2,21 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import PastEventCover from "../assets/images/resource.png";
+import AddPastEventPicturesForm from "./AddPastEventPicturesForm";
 
 const PastEvents = ({
   onDelete,
-  setItemToEdit,
   setEditMode,
   setMenu2Active,
-  menuLength,
   mentorReviews,
   setMentorReviews,
+  onEdit,
+  setConfirmBox,
+  setIsPastEventPictures,
+  isPastEventPictures,
+  eventID,
+  editMode,
+  itemToEdit,
 }) => {
   const [pastEvents, setPastEvent] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -36,7 +42,6 @@ const PastEvents = ({
     fetchPastEvents();
   }, [setIsLoading, setErrorMessage]);
 
-  
   return (
     <>
       {errorMessage && (
@@ -47,7 +52,10 @@ const PastEvents = ({
       {isLoading ? (
         <Loader />
       ) : (
-        <ul style={{height:"50rem", overflow:"auto"}} className="resource-page">
+        <ul
+          style={{ height: "50rem", overflow: "auto" }}
+          className="resource-page"
+        >
           {pastEvents &&
             pastEvents.past?.length > 0 &&
             pastEvents.past?.map((item, index) => (
@@ -61,6 +69,17 @@ const PastEvents = ({
                 setSeeMore={setMentorReviews}
                 selectedMentorId={selectedMentorId}
                 setSelectedMentorId={setSelectedMentorId}
+                onEdit={onEdit}
+                isPastEventPictures={isPastEventPictures}
+                setConfirmBox={setConfirmBox}
+                setIsPastEventPictures={setIsPastEventPictures}
+                isLoading={isLoading}
+                setIsLoading={setIsLoading}
+                eventID={eventID}
+                setMenu2Active={setMenu2Active}
+                editMode={editMode}
+                setEditMode={setEditMode}
+                itemToEdit={itemToEdit}
               />
             ))}
         </ul>
@@ -72,13 +91,21 @@ const PastEvents = ({
 const PastEvent = ({
   pastEvent,
   descriptionToggle,
-  setDescriptionToggle,
   selectedMentorId,
   setSelectedMentorId,
   seeMore,
   setSeeMore,
-  onDelete,
-  handleResourceEdit,
+  onEdit,
+  isPastEventPictures,
+  setConfirmBox,
+  setIsPastEventPictures,
+  isLoading,
+  setIsLoading,
+  eventID,
+  setMenu2Active,
+  editMode,
+  setEditMode,
+  itemToEdit,
 }) => {
   const fullDescription = pastEvent.eventDescription;
   const truncatedDescription = pastEvent.eventDescription
@@ -105,8 +132,9 @@ const PastEvent = ({
                 : PastEventCover
             }
             style={{
-              width: "100%",
+              width: "30rem",
               height: "15rem",
+              objectFit: "cover",
             }}
             alt="Past Event"
           />
@@ -127,13 +155,30 @@ const PastEvent = ({
         </div>
       </li>
       {seeMore && selectedMentorId === pastEvent.id && (
-        <SeeAllEventDetails pastEvent={pastEvent} setSeeMore={setSeeMore} />
+        <SeeAllEventDetails
+          pastEvent={pastEvent}
+          setSeeMore={setSeeMore}
+          onEdit={onEdit}
+        />
+      )}
+      {isPastEventPictures && (
+        <AddPastEventPicturesForm
+          setConfirmBox={setConfirmBox}
+          setIsPastEventPictures={setIsPastEventPictures}
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+          eventID={eventID}
+          setMenu2Active={setMenu2Active}
+          editMode={editMode}
+          setEditMode={setEditMode}
+          itemToEdit={itemToEdit}
+        />
       )}
     </>
   );
 };
 
-const SeeAllEventDetails = ({ pastEvent, setSeeMore }) => {
+const SeeAllEventDetails = ({ pastEvent, setSeeMore, onEdit }) => {
   return (
     <div
       style={{
@@ -241,6 +286,12 @@ const SeeAllEventDetails = ({ pastEvent, setSeeMore }) => {
               display: "flex",
               padding: "0",
             }}
+            onClick={() =>
+              onEdit(
+                pastEvent.id,
+                "https://9jadelivery.com/femaletechMobile/public/api/getEvent"
+              )
+            }
           >
             <svg
               width="14"
@@ -275,7 +326,7 @@ const SeeAllEventDetails = ({ pastEvent, setSeeMore }) => {
           <ul className="resource-page">
             {pastEvent.pastEventPictures?.length > 0 &&
               pastEvent.pastEventPictures?.map((item, index) => (
-                <li style={{ width: "45%", border:"none" }}>
+                <li style={{ width: "45%", border: "none" }}>
                   {" "}
                   {item.includes("images") && (
                     <img
