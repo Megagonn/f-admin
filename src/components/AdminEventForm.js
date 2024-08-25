@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
-// import CalendarInput from "./CalendarInput";
+import Datepicker from "./Datepicker";
+
 
 const AdminEventForm = ({
   setMenu2Active,
@@ -22,6 +23,8 @@ const AdminEventForm = ({
     currency: "",
     amountOfEvent: "",
   });
+
+  // const [onDateChange, setOnDateChange] = useState(null);
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [inputError, setInputError] = useState(false);
@@ -129,7 +132,9 @@ const AdminEventForm = ({
       return;
     }
 
-    addEvent(eventFormData);
+    // addEvent(eventFormData);
+
+    console.log(eventFormData)
   };
 
   const handleFormHomeBtn = () => {
@@ -166,13 +171,17 @@ const AdminEventForm = ({
                                   handleInputChange({ target: { name: "date", value: date } })
                                 }
                               /> */}
-                  <input
+                  <Datepicker selectedDate={eventFormData.date}
+                                onDateChange={(date) =>
+                                  handleInputChange({ target: { name: "date", value: date } })
+                                }/>
+                  {/* <input
                     type="text"
                     name="date"
                     value={eventFormData.date}
                     onChange={handleInputChange}
                     placeholder="January 28, 2024"
-                  />
+                  /> */}
                   <svg
                     width="20"
                     height="20"
