@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
 import DatePicker from "./DatePicker1";
-import Timepicker from "./TimePicker";
+import Timepicker from "./Timepicker1";
 
 const AdminEventForm = ({
   setMenu2Active,
@@ -31,7 +31,6 @@ const AdminEventForm = ({
 
   useEffect(() => {
     if (editMode) {
-
       setEventFormData((prevFormData) => ({
         ...prevFormData,
         id: itemToEdit.id,
@@ -49,7 +48,6 @@ const AdminEventForm = ({
       setImageToggle(true);
     }
   }, [editMode, itemToEdit]);
-
 
   const handleInputChange = ({ target }) => {
     const { name, value } = target;
@@ -143,7 +141,6 @@ const AdminEventForm = ({
     addEvent(eventFormData);
 
     // console.log(eventFormData);
-
   };
 
   const handleFormHomeBtn = () => {
@@ -274,7 +271,7 @@ const AdminEventForm = ({
                       margin: 0,
                     }}
                   >
-                    <Timepicker 
+                    <Timepicker
                       selectedTime={eventFormData.time}
                       onTimeChange={(time) =>
                         handleInputChange({
