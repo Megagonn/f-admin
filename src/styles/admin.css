@@ -379,7 +379,7 @@ table.fundHer td.content2 > div:nth-of-type(1) {
 
 .event-form .date-time {
   display: flex;
-  width: 43%;
+  width: fit-content;
 }
 
 .event-form .time {
@@ -388,8 +388,12 @@ table.fundHer td.content2 > div:nth-of-type(1) {
 
 .time-icon {
   position: relative;
-  top: 19px;
+  top: 18px;
   right: 30px;
+}
+
+.calendar input.rmdp-input {
+  padding: 1.65rem;
 }
 
 .form-flyer {
