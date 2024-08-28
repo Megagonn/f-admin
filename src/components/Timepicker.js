@@ -1,28 +1,41 @@
-// import React from "react";
-import React from "react";
-import DatePicker from "react-multi-date-picker";
-import TimePicker from "react-multi-date-picker/plugins/time_picker";
+import React, { useState } from "react";
+import DatePicker from "react-datepicker";
+import moment from "moment";
 import "react-datepicker/dist/react-datepicker.css";
 
+const TimePicker = ({ selectedTime = null, onTimeChange }) => {
+  const [isTimepickerOpen, setTimepickerOpen] = useState(false);
 
-const Timepicker = ({ value, onChange }) => {
-  const handleDateTimeChange = (newTime) => {
-    // const formattedTime = newTime.format("hh:mm:ss A");
-    onChange(newTime); 
+  const handleTimeChange = (time) => {
+    if (time) {
+      onTimeChange(moment(time).format("HH:mm:ss"));
+      setTimepickerOpen(false);
+    } else {
+      onTimeChange(null);
+    }
   };
+
+  const parsedTime = selectedTime
+    ? moment(selectedTime, "HH:mm:ss").toDate()
+    : null;
 
   return (
     <div className="calendar">
       <DatePicker
-        disableDayPicker
-        value={value}
-        onChange={handleDateTimeChange}
-        format="hh:mm A"
-        placeholder="02:00 PM"
-        plugins={[<TimePicker hideSeconds position="bottom" />]}
+        selected={parsedTime}
+        onChange={handleTimeChange}
+        showTimeSelect
+        showTimeSelectOnly
+        timeIntervals={15}
+        timeCaption="Time"
+        dateFormat="HH:mm:ss"
+        placeholderText="Select a time"
+        open={isTimepickerOpen}
+        onFocus={() => setTimepickerOpen(true)}
+        onBlur={() => setTimepickerOpen(false)}
       />
     </div>
   );
 };
 
-export default Timepicker;
+export default TimePicker;

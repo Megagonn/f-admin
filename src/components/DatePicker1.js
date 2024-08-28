@@ -1,30 +1,27 @@
 import React, { useState } from "react";
-import Datepicker from "react-datepicker";
+import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import moment from "moment";
 
-
-const DatePicker = ({ selectedDate = null, onDateChange }) => {
+const DatePicker1 = ({ selectedDate = null, onDateChange }) => {
   const [isDatepickerOpen, setDatepickerOpen] = useState(false);
 
   const handleDateChange = (date) => {
-    const formattedDate = new Date(date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-
-    onDateChange(formattedDate);
-    setDatepickerOpen(false);
+    if (date) {
+      onDateChange(moment(date).format("YYYY-MM-DD"));
+      setDatepickerOpen(false);
+    } else {
+      onDateChange(null);
+    }
   };
 
   return (
     <div className="calendar">
-      <Datepicker
-        name="date"
+      <DatePicker
         selected={selectedDate ? new Date(selectedDate) : null}
         onChange={handleDateChange}
-        dateFormat="MMMM d, yyyy"
-        placeholderText="January 28, 2024"
+        dateFormat="yyyy-MM-dd"
+        placeholderText="Select a date"
         open={isDatepickerOpen}
         onFocus={() => setDatepickerOpen(!isDatepickerOpen)}
         onBlur={() => setDatepickerOpen(false)}
@@ -33,5 +30,4 @@ const DatePicker = ({ selectedDate = null, onDateChange }) => {
   );
 };
 
-
-export default DatePicker;
+export default DatePicker1;

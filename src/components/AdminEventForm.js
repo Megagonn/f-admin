@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
-import DatePicker from "./DatePicker";
-import Timepicker from "./Timepicker";
-import moment from 'moment';
-// import DateObject from "react-multi-date-picker";
-import TimePicker from "react-multi-date-picker/plugins/time_picker";
+import DatePicker from "./DatePicker1";
+import Timepicker from "./TimePicker";
 
 const AdminEventForm = ({
   setMenu2Active,
@@ -32,45 +29,26 @@ const AdminEventForm = ({
   const [imageToggle, setImageToggle] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // useEffect(() => {
-  //   if (editMode) {
+  useEffect(() => {
+    if (editMode) {
 
-  //     function convert12HourTimeToTimePickerFormat(timeString) {
-  //       // Parse the 12-hour time string (assuming format like "3:45 PM")
-  //       const parsedTime = moment(timeString, 'h:mm a');
-      
-  //       // Create a Date object
-  //       const timeObject = parsedTime.toDate();
-      
-  //       // Format the time using the desired format
-  //       const formattedTime = TimePicker.format(timeObject, 'h:mm a');
-      
-  //       return formattedTime;
-  //     }
-      
-  //     // Usage:
-  //     const timeString = '3:45 PM';
-  //     const formattedTime = convert12HourTimeToTimePickerFormat(timeString);
-      
+      setEventFormData((prevFormData) => ({
+        ...prevFormData,
+        id: itemToEdit.id,
+        eventPicture: itemToEdit.eventPicture,
+        eventName: itemToEdit.eventName,
+        eventDescription: itemToEdit.eventDescription,
+        date: itemToEdit.date,
+        time: itemToEdit.time,
+        duration: itemToEdit.duration,
+        location: itemToEdit.location,
+        currency: itemToEdit.currency,
+        amountOfEvent: itemToEdit.amountOfEvent,
+      }));
 
-  //     // Set event form data
-  //     setEventFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       id: itemToEdit.id,
-  //       eventPicture: itemToEdit.eventPicture,
-  //       eventName: itemToEdit.eventName,
-  //       eventDescription: itemToEdit.eventDescription,
-  //       date: itemToEdit.date,
-  //       time: formattedTime,
-  //       duration: itemToEdit.duration,
-  //       location: itemToEdit.location,
-  //       currency: itemToEdit.currency,
-  //       amountOfEvent: itemToEdit.amountOfEvent,
-  //     }));
-
-  //     setImageToggle(true);
-  //   }
-  // }, [editMode, itemToEdit]);
+      setImageToggle(true);
+    }
+  }, [editMode, itemToEdit]);
 
 
   const handleInputChange = ({ target }) => {
@@ -162,20 +140,10 @@ const AdminEventForm = ({
       return;
     }
 
-    let formattedTime = eventFormData.time;
-    if (eventFormData.time && typeof eventFormData.time.format === "function") {
-      formattedTime = eventFormData.time.format("hh:mm A");
-    }
+    addEvent(eventFormData);
 
-    const updatedEventFormData = {
-      ...eventFormData,
-      time: formattedTime,
-    };
-
-    addEvent(updatedEventFormData);
-
-    // console.log(updatedEventFormData);
     // console.log(eventFormData);
+
   };
 
   const handleFormHomeBtn = () => {
@@ -218,13 +186,6 @@ const AdminEventForm = ({
                         })
                       }
                     />
-                    {/* <input
-                    type="text"
-                    name="date"
-                    value={eventFormData.date}
-                    onChange={handleInputChange}
-                    placeholder="January 28, 2024"
-                  /> */}
                     <svg
                       width="20"
                       height="20"
@@ -314,20 +275,13 @@ const AdminEventForm = ({
                     }}
                   >
                     <Timepicker 
-                      value={eventFormData.time}
-                      onChange={(time) =>
+                      selectedTime={eventFormData.time}
+                      onTimeChange={(time) =>
                         handleInputChange({
                           target: { name: "time", value: time },
                         })
                       }
                     />
-                    {/* <input
-                      type="text"
-                      name="time"
-                      value={eventFormData.time}
-                      onChange={handleInputChange}
-                      placeholder="02:00 PM"
-                    /> */}
                     <svg
                       width="20"
                       height="20"

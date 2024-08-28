@@ -244,10 +244,6 @@ thead th:nth-of-type(5) {
   margin-top: 0;
 }
 
-.programme-form input::placeholder {
-  color: #c30532;
-}
-
 .programme-form label {
   margin-top: 2rem;
 }
@@ -265,7 +261,8 @@ thead th:nth-of-type(5) {
 .programme-form input,
 .programme-form textarea,
 .programme-form .continue,
-.resource-form select {
+.resource-form select,
+.programme-form .react-datepicker-wrapper {
   width: 40%;
 }
 
@@ -277,6 +274,14 @@ thead th:nth-of-type(5) {
   margin-left: 0;
   text-align: center;
   display: block;
+}
+
+.programme-form .calendar input {
+  width: 100%;
+}
+
+.event-form.programme-form .calendar input {
+  width: fit-content;
 }
 
 .input-options {
@@ -394,6 +399,17 @@ table.fundHer td.content2 > div:nth-of-type(1) {
 
 .calendar input.rmdp-input {
   padding: 1.65rem;
+}
+
+.react-datepicker__time-container
+  .react-datepicker__time
+  .react-datepicker__time-box
+  ul.react-datepicker__time-list {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: 200px;
+  overflow-y: auto;
 }
 
 .form-flyer {
@@ -859,7 +875,6 @@ ul.resource-page {
   background-color: #c30532;
 }
 
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -879,4 +894,3 @@ ul.resource-page {
     width: 100%;
   }
 }
-
