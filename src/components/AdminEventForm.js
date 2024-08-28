@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
-// import CalendarInput from "./CalendarInput";
+import DatePicker from "./DatePicker1";
+import Timepicker from "./Timepicker1";
 
 const AdminEventForm = ({
   setMenu2Active,
@@ -43,6 +44,7 @@ const AdminEventForm = ({
         currency: itemToEdit.currency,
         amountOfEvent: itemToEdit.amountOfEvent,
       }));
+
       setImageToggle(true);
     }
   }, [editMode, itemToEdit]);
@@ -115,6 +117,7 @@ const AdminEventForm = ({
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // Check for empty fields
     const isAnyFieldEmpty = Object.entries(eventFormData).some(
       ([key, value]) => {
         if (key === "picture") {
@@ -126,10 +129,18 @@ const AdminEventForm = ({
 
     if (isAnyFieldEmpty) {
       setInputError(true);
+
+      // Clear the error after 2 seconds
+      setTimeout(() => {
+        setInputError(false);
+      }, 2000);
+
       return;
     }
 
     addEvent(eventFormData);
+
+    // console.log(eventFormData);
   };
 
   const handleFormHomeBtn = () => {
@@ -139,9 +150,7 @@ const AdminEventForm = ({
   return (
     <div className="event-form programme-form">
       {errorMessage ? (
-        <ErrorMessage
-          message={`Error submitting form : ${errorMessage}`}
-        />
+        <ErrorMessage message={`Error submitting form : ${errorMessage}`} />
       ) : (
         <form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
           {!formSubmitted ? (
@@ -157,136 +166,145 @@ const AdminEventForm = ({
                 />
               </label>
               <br />
-              <label>
+              <div>
                 Date/Time:
                 <div className="date-time">
-                  {/* <CalendarInput
-                                selectedDate={eventFormData.date}
-                                onDateChange={(date) =>
-                                  handleInputChange({ target: { name: "date", value: date } })
-                                }
-                              /> */}
-                  <input
-                    type="text"
-                    name="date"
-                    value={eventFormData.date}
-                    onChange={handleInputChange}
-                    placeholder="January 28, 2024"
-                  />
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="calendar-icon"
+                  <label
+                    style={{
+                      display: "flex",
+                      margin: 0,
+                    }}
                   >
-                    <rect
-                      x="2"
-                      y="3"
+                    <DatePicker
+                      selectedDate={eventFormData.date}
+                      onDateChange={(date) =>
+                        handleInputChange({
+                          target: { name: "date", value: date },
+                        })
+                      }
+                    />
+                    <svg
                       width="20"
-                      height="19"
-                      rx="3"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                    />
-                    <path
-                      d="M7 1V3"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M17 1V3"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M2 8H22"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M6.5 13H7.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M11.5 13H12.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M16.5 13H17.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M6.5 17H7.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M11.5 17H12.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M16.5 17H17.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <input
-                    type="text"
-                    name="time"
-                    value={eventFormData.time}
-                    onChange={handleInputChange}
-                    placeholder="02:00 PM"
-                    className="time"
-                  />
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="time-icon"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="calendar-icon"
+                    >
+                      <rect
+                        x="2"
+                        y="3"
+                        width="20"
+                        height="19"
+                        rx="3"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M7 1V3"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M17 1V3"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M2 8H22"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M6.5 13H7.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M11.5 13H12.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16.5 13H17.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M6.5 17H7.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M11.5 17H12.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M16.5 17H17.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </label>
+                  <label
+                    style={{
+                      display: "flex",
+                      margin: 0,
+                    }}
                   >
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="11"
-                      stroke="#6C757D"
-                      stroke-width="2"
+                    <Timepicker
+                      selectedTime={eventFormData.time}
+                      onTimeChange={(time) =>
+                        handleInputChange({
+                          target: { name: "time", value: time },
+                        })
+                      }
                     />
-                    <path
-                      d="M12 7V13L14.5 15.5"
-                      stroke="#6C757D"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="time-icon"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="11"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M12 7V13L14.5 15.5"
+                        stroke="#6C757D"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </label>
                 </div>
-              </label>
+              </div>
               <br />
               <label>
                 Description:
@@ -406,6 +424,6 @@ const ErrorMessage = ({ message }) => {
       <span>⛔️</span> {message}
     </p>
   );
-}
+};
 
 export default AdminEventForm;

@@ -1,13 +1,20 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
+import DatePicker from "./DatePicker1";
+import Timepicker from "./Timepicker1";
 
 const generateRandomId = () => {
   return Math.floor(Math.random() * 100) + 1;
 };
 
-const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode, isLoading,
-  setIsLoading, }) => {
+const AdminProgrammeForm = ({
+  setMenu2Active,
+  itemToEdit,
+  editMode,
+  isLoading,
+  setIsLoading,
+}) => {
   const [programmeFormData, setProgrammeFormData] = useState({
     title: "",
     description: "",
@@ -199,210 +206,218 @@ const AdminProgrammeForm = ({ setMenu2Active, itemToEdit, editMode, isLoading,
   return (
     <div className="programme-form">
       {errorMessage ? (
-        <ErrorMessage
-          message={`Error submitting form : ${errorMessage}`}
-        />
-      ) : (<form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
-        {!isToggle && !formSubmitted && (
-          <div>
-            <label>
-              Title:
-              <input
-                type="text"
-                name="title"
-                value={programmeFormData.title}
-                onChange={handleInputChange}
-                placeholder="Nill"
-              />
-            </label>
-            <br />
-            <label>
-              Description:
-              <textarea
-                id="description"
-                name="description"
-                rows="4"
-                cols="50"
-                value={programmeFormData.description}
-                onChange={handleInputChange}
-                placeholder="Enter a description"
-              ></textarea>
-            </label>
-            <br />
-            <label>
-              Date:
-              <input
-                type="text"
-                name="date"
-                value={programmeFormData.date}
-                onChange={handleInputChange}
-                placeholder="Nill"
-              />
-            </label>
-            <br />
-            <label>
-              Time:
-              <input
-                type="text"
-                name="time"
-                value={programmeFormData.time}
-                onChange={handleInputChange}
-                placeholder="Nill"
-              />
-            </label>
-            <br />
-            <label>
-              List features:
-              {programmeFormData.feature.map((feature, index) => (
-                <div key={index} className="input-options">
-                  <input
-                    type="text"
-                    value={feature.feature}
-                    onChange={(e) => handleFeatureChange(index, e.target.value)}
-                    placeholder={`Feature ${index + 1}`}
-                    className="dynamic-input"
-                  />
-                  <button
-                    type="button"
-                    className="delete-input"
-                    onClick={() => deleteDynamicInput(index, "feature")}
-                  >
-                    x
-                  </button>
-                </div>
-              ))}
-              <button type="button" onClick={addFeature}>
-                + Add another
-              </button>
-            </label>
-            <br />
-            <label>
-              Currency:
-              <input
-                type="text"
-                name="currency"
-                value={programmeFormData.currency}
-                onChange={handleInputChange}
-                placeholder="Nill"
-              />
-            </label>
-            <br />
-            <label>
-              Amount:
-              <input
-                type="number"
-                name="amount"
-                value={programmeFormData.amount}
-                onChange={handleInputChange}
-                placeholder="0"
-              />
-            </label>
-            <br />
-
-            <button
-              type="button"
-              className="continue btn2Style"
-              onClick={() => setIsToggle(!isToggle)}
-            >
-              Continue
-            </button>
-            <br />
-          </div>
-        )}
-        {isToggle && !formSubmitted && (
-          <div>
-            {editMode && imageToggle && (
-              <div>
-                <img
-                  className="form-flyer"
-                  src={programmeFormData.picture}
-                  alt="Programme Flyer"
-                />
-                <p
-                  className="remove-form-flyer"
-                  onClick={() => setImageToggle(false)}
-                >
-                  Remove Image
-                </p>
-              </div>
-            )}
-            {!imageToggle && (
+        <ErrorMessage message={`Error submitting form : ${errorMessage}`} />
+      ) : (
+        <form onSubmit={isLoading ? (e) => e.preventDefault() : handleSubmit}>
+          {!isToggle && !formSubmitted && (
+            <div>
               <label>
-                Upload picture:
+                Title:
                 <input
-                  type="file"
-                  id="image"
-                  accept=".png, .jpg, .jpeg"
-                  onChange={(e) => getImage(e)}
+                  type="text"
+                  name="title"
+                  value={programmeFormData.title}
+                  onChange={handleInputChange}
+                  placeholder="Nill"
                 />
               </label>
-            )}
-            <br />
-            <label>
-              Duration:
-              <input
-                type="text"
-                name="duration"
-                value={programmeFormData.duration}
-                onChange={handleInputChange}
-                placeholder="Nill"
-              />
-            </label>
-            <h3>Add input field for mobile registration</h3>
-            <br />
-            <label>
-              Input question:
-              {programmeFormData.field.map((field, index) => (
-                <div key={index} className="input-options">
-                  <input
-                    type="text"
-                    value={field}
-                    onChange={(e) =>
-                      handleQuestionChange(index, e.target.value)
-                    }
-                    placeholder={`Question ${index + 1}`}
-                    className="dynamic-input"
-                  />
-                  <button
-                    type="button"
-                    className="delete-input"
-                    onClick={() => deleteDynamicInput(index, "field")}
-                  >
-                    x
-                  </button>
-                </div>
-              ))}
-              <button type="button" onClick={addQuestion}>
-                + Add another question
+              <br />
+              <label>
+                Description:
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="4"
+                  cols="50"
+                  value={programmeFormData.description}
+                  onChange={handleInputChange}
+                  placeholder="Enter a description"
+                ></textarea>
+              </label>
+              <br />
+              <label>
+                Date:
+                <DatePicker
+                  selectedDate={programmeFormData.date}
+                  onDateChange={(date) =>
+                    handleInputChange({
+                      target: { name: "date", value: date },
+                    })
+                  }
+                />
+              </label>
+              <br />
+              <label>
+                Time:
+                <Timepicker
+                  selectedTime={programmeFormData.time}
+                  onTimeChange={(time) =>
+                    handleInputChange({
+                      target: { name: "time", value: time },
+                    })
+                  }
+                />
+              </label>
+              <br />
+              <label>
+                List features:
+                {programmeFormData.feature.map((feature, index) => (
+                  <div key={index} className="input-options">
+                    <input
+                      type="text"
+                      value={feature.feature}
+                      onChange={(e) =>
+                        handleFeatureChange(index, e.target.value)
+                      }
+                      placeholder={`Feature ${index + 1}`}
+                      className="dynamic-input"
+                    />
+                    <button
+                      type="button"
+                      className="delete-input"
+                      onClick={() => deleteDynamicInput(index, "feature")}
+                    >
+                      x
+                    </button>
+                  </div>
+                ))}
+                <button type="button" onClick={addFeature}>
+                  + Add another
+                </button>
+              </label>
+              <br />
+              <label>
+                Currency:
+                <input
+                  type="text"
+                  name="currency"
+                  value={programmeFormData.currency}
+                  onChange={handleInputChange}
+                  placeholder="Nill"
+                />
+              </label>
+              <br />
+              <label>
+                Amount:
+                <input
+                  type="number"
+                  name="amount"
+                  value={programmeFormData.amount}
+                  onChange={handleInputChange}
+                  placeholder="0"
+                />
+              </label>
+              <br />
+
+              <button
+                type="button"
+                className="continue btn2Style"
+                onClick={() => setIsToggle(!isToggle)}
+              >
+                Continue
               </button>
-            </label>
-            <br />
-            <button
-              type="button"
-              className="continue btn2Style"
-              onClick={handleBackBtn}
-            >
-              Back
-            </button>
-            <button type="submit" style={{ cursor: isLoading ? "not-allowed" : "pointer" }} className="continue btn2Style">
-              {editMode ? "Update program" : "Submit"}
-            </button>
-            {inputError && (
-              <p className="input-error">⛔ Please fill in all fields</p>
-            )}
-          </div>
-        )}
-        {formSubmitted && isToggle && (
-          <FormSuccessfulMessage
-            text={
-              editMode
-                ? "Programme updated successfully"
-                : "Programme added successfully"
-            }
-            onclick={handleFormHomeBtn}
-          />
-        )}
-      </form>)}
+              <br />
+            </div>
+          )}
+          {isToggle && !formSubmitted && (
+            <div>
+              {editMode && imageToggle && (
+                <div>
+                  <img
+                    className="form-flyer"
+                    src={programmeFormData.picture}
+                    alt="Programme Flyer"
+                  />
+                  <p
+                    className="remove-form-flyer"
+                    onClick={() => setImageToggle(false)}
+                  >
+                    Remove Image
+                  </p>
+                </div>
+              )}
+              {!imageToggle && (
+                <label>
+                  Upload picture:
+                  <input
+                    type="file"
+                    id="image"
+                    accept=".png, .jpg, .jpeg"
+                    onChange={(e) => getImage(e)}
+                  />
+                </label>
+              )}
+              <br />
+              <label>
+                Duration:
+                <input
+                  type="text"
+                  name="duration"
+                  value={programmeFormData.duration}
+                  onChange={handleInputChange}
+                  placeholder="Nill"
+                />
+              </label>
+              <h3>Add input field for mobile registration</h3>
+              <br />
+              <label>
+                Input question:
+                {programmeFormData.field.map((field, index) => (
+                  <div key={index} className="input-options">
+                    <input
+                      type="text"
+                      value={field}
+                      onChange={(e) =>
+                        handleQuestionChange(index, e.target.value)
+                      }
+                      placeholder={`Question ${index + 1}`}
+                      className="dynamic-input"
+                    />
+                    <button
+                      type="button"
+                      className="delete-input"
+                      onClick={() => deleteDynamicInput(index, "field")}
+                    >
+                      x
+                    </button>
+                  </div>
+                ))}
+                <button type="button" onClick={addQuestion}>
+                  + Add another question
+                </button>
+              </label>
+              <br />
+              <button
+                type="button"
+                className="continue btn2Style"
+                onClick={handleBackBtn}
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                style={{ cursor: isLoading ? "not-allowed" : "pointer" }}
+                className="continue btn2Style"
+              >
+                {editMode ? "Update program" : "Submit"}
+              </button>
+              {inputError && (
+                <p className="input-error">⛔ Please fill in all fields</p>
+              )}
+            </div>
+          )}
+          {formSubmitted && isToggle && (
+            <FormSuccessfulMessage
+              text={
+                editMode
+                  ? "Programme updated successfully"
+                  : "Programme added successfully"
+              }
+              onclick={handleFormHomeBtn}
+            />
+          )}
+        </form>
+      )}
     </div>
   );
 };
@@ -413,6 +428,6 @@ const ErrorMessage = ({ message }) => {
       <span>⛔️</span> {message}
     </p>
   );
-}
+};
 
 export default AdminProgrammeForm;
