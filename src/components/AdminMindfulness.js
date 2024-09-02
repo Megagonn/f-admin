@@ -85,11 +85,7 @@ export const AdminMindfulness = ({
   );
 };
 
-const Mindfulness = ({
-  mindfulness,
-  onDelete,
-  handleResourceEdit,
-}) => {
+const Mindfulness = ({ mindfulness, onDelete, handleResourceEdit }) => {
   const [expandedResourceId, setExpandedResourceId] = useState(null);
   const fullDescription = mindfulness.description;
   const truncatedDescription = mindfulness.description
@@ -97,9 +93,9 @@ const Mindfulness = ({
     .slice(0, 13)
     .join(" ");
 
-    const toggleDescription = (id) => {
-      setExpandedResourceId(expandedResourceId === id ? null : id);
-    };
+  const toggleDescription = (id) => {
+    setExpandedResourceId(expandedResourceId === id ? null : id);
+  };
 
   let cover;
 
@@ -127,6 +123,20 @@ const Mindfulness = ({
         <source src={mindfulness.video} type="video/mp4" />
         Your browser does not support the video element. Upload mp4
       </video>
+    );
+  } else if (mindfulness.typeOfContent === "external_link") {
+    cover = (
+      <a href={mindfulness.external_link} target="_blank" rel="noreferrer">
+        <img
+          src={
+            mindfulness.cover_image.includes("images")
+              ? mindfulness.cover_image
+              : ResourceCover
+          }
+          alt="ResourceCover"
+          className="mindfulness-cover"
+        />
+      </a>
     );
   } else {
     cover = (
@@ -173,7 +183,13 @@ const Mindfulness = ({
       </div>
       <div>{cover}</div>
       <div className="resource-content" style={{ padding: "1rem 0" }}>
-        <h3>{mindfulness.title}</h3>
+      {mindfulness.typeOfContent === "external_link" ? (
+          <a href={mindfulness.external_link} target="_blank" rel="noreferrer">
+            <h3>{mindfulness.title}</h3>
+          </a>
+        ) : (
+          <h3>{mindfulness.title}</h3>
+        )}
         <p>
           {expandedResourceId === mindfulness.id
             ? fullDescription

@@ -86,11 +86,7 @@ export const AdminResources = ({
   );
 };
 
-const Resource = ({
-  resource,
-  onDelete,
-  handleResourceEdit,
-}) => {
+const Resource = ({ resource, onDelete, handleResourceEdit }) => {
   const [expandedResourceId, setExpandedResourceId] = useState(null);
   const fullDescription = resource.description;
   const truncatedDescription = resource.description
@@ -98,9 +94,9 @@ const Resource = ({
     .slice(0, 13)
     .join(" ");
 
-    const toggleDescription = (id) => {
-      setExpandedResourceId(expandedResourceId === id ? null : id);
-    };
+  const toggleDescription = (id) => {
+    setExpandedResourceId(expandedResourceId === id ? null : id);
+  };
 
   let cover;
 
@@ -133,6 +129,19 @@ const Resource = ({
         />
         Your browser does not support the video element. Upload mp4
       </video>
+    );
+  } else if (resource.typeOfContent === "external_link") {
+    cover = (
+      <a href={resource.external_link} target="_blank" rel="noreferrer">
+        <img
+          src={
+            resource.cover_image
+              ? `https://9jadelivery.com/femaletechMobile/storage/app/${resource.cover_image}`
+              : ResourceCover
+          }
+          alt="ResourceCover"
+        />
+      </a>
     );
   } else {
     cover = (
@@ -178,7 +187,14 @@ const Resource = ({
       </div>
       <div>{cover}</div>
       <div className="resource-content">
-        <h3>{resource.title}</h3>
+        {resource.typeOfContent === "external_link" ? (
+          <a href={resource.external_link} target="_blank" rel="noreferrer">
+            <h3>{resource.title}</h3>
+          </a>
+        ) : (
+          <h3>{resource.title}</h3>
+        )}
+
         <p>
           {expandedResourceId === resource.id
             ? fullDescription
