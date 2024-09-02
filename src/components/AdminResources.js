@@ -17,7 +17,6 @@ export const AdminResources = ({
   const [allResources, setAllResources] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [descriptionToggle, setDescriptionToggle] = useState(false);
 
   useEffect(() => {
     const fetchResources = async () => {
@@ -76,8 +75,6 @@ export const AdminResources = ({
             allResources.map((item, index) => (
               <Resource
                 resource={item}
-                descriptionToggle={descriptionToggle}
-                setDescriptionToggle={setDescriptionToggle}
                 key={index}
                 onDelete={onDelete}
                 handleResourceEdit={handleResourceEdit}
@@ -91,16 +88,19 @@ export const AdminResources = ({
 
 const Resource = ({
   resource,
-  descriptionToggle,
-  setDescriptionToggle,
   onDelete,
   handleResourceEdit,
 }) => {
+  const [expandedResourceId, setExpandedResourceId] = useState(null);
   const fullDescription = resource.description;
   const truncatedDescription = resource.description
     .split(" ")
     .slice(0, 13)
     .join(" ");
+
+    const toggleDescription = (id) => {
+      setExpandedResourceId(expandedResourceId === id ? null : id);
+    };
 
   let cover;
 
@@ -169,17 +169,23 @@ const Resource = ({
               : null
           }
         >
-          {`Resource type: ${resource.typeOfContent}`}
+          {`Resource type: ${
+            resource.typeOfContent === "external_link"
+              ? "link"
+              : resource.typeOfContent
+          }`}
         </p>
       </div>
       <div>{cover}</div>
       <div className="resource-content">
         <h3>{resource.title}</h3>
         <p>
-          {descriptionToggle ? fullDescription : truncatedDescription}
+          {expandedResourceId === resource.id
+            ? fullDescription
+            : truncatedDescription}
           {fullDescription.split(" ").length > 13 && (
-            <span onClick={() => setDescriptionToggle(!descriptionToggle)}>
-              {descriptionToggle ? ` see less` : ` see all`}
+            <span onClick={() => toggleDescription(resource.id)}>
+              {expandedResourceId === resource.id ? ` see less` : ` see all`}
             </span>
           )}
         </p>

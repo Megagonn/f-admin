@@ -17,7 +17,6 @@ export const AdminMindfulness = ({
   const [allMindfulness, setAllMindfulness] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [descriptionToggle, setDescriptionToggle] = useState(false);
 
   useEffect(() => {
     const fetchResources = async () => {
@@ -75,8 +74,6 @@ export const AdminMindfulness = ({
             allMindfulness.map((item, index) => (
               <Mindfulness
                 mindfulness={item}
-                descriptionToggle={descriptionToggle}
-                setDescriptionToggle={setDescriptionToggle}
                 key={index}
                 onDelete={onDelete}
                 handleResourceEdit={handleResourceEdit}
@@ -90,16 +87,19 @@ export const AdminMindfulness = ({
 
 const Mindfulness = ({
   mindfulness,
-  descriptionToggle,
-  setDescriptionToggle,
   onDelete,
   handleResourceEdit,
 }) => {
+  const [expandedResourceId, setExpandedResourceId] = useState(null);
   const fullDescription = mindfulness.description;
   const truncatedDescription = mindfulness.description
     .split(" ")
     .slice(0, 13)
     .join(" ");
+
+    const toggleDescription = (id) => {
+      setExpandedResourceId(expandedResourceId === id ? null : id);
+    };
 
   let cover;
 
@@ -164,17 +164,23 @@ const Mindfulness = ({
           }
           style={{ marginLeft: "0", backgroundColor: "#FFF5CC" }}
         >
-          {`Resource type: ${mindfulness.typeOfContent}`}
+          {`Resource type: ${
+            mindfulness.typeOfContent === "external_link"
+              ? "link"
+              : mindfulness.typeOfContent
+          }`}
         </p>
       </div>
       <div>{cover}</div>
       <div className="resource-content" style={{ padding: "1rem 0" }}>
         <h3>{mindfulness.title}</h3>
         <p>
-          {descriptionToggle ? fullDescription : truncatedDescription}
+          {expandedResourceId === mindfulness.id
+            ? fullDescription
+            : truncatedDescription}
           {fullDescription.split(" ").length > 13 && (
-            <span onClick={() => setDescriptionToggle(!descriptionToggle)}>
-              {descriptionToggle ? ` see less` : ` see all`}
+            <span onClick={() => toggleDescription(mindfulness.id)}>
+              {expandedResourceId === mindfulness.id ? ` see less` : ` see all`}
             </span>
           )}
         </p>
