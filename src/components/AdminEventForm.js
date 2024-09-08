@@ -14,6 +14,7 @@ const AdminEventForm = ({
   const [eventFormData, setEventFormData] = useState({
     id: null,
     eventPicture: null,
+    cta: null,
     eventName: "",
     eventDescription: "",
     date: "",
@@ -43,6 +44,7 @@ const AdminEventForm = ({
         location: itemToEdit.location,
         currency: itemToEdit.currency,
         amountOfEvent: itemToEdit.amountOfEvent,
+        cta: itemToEdit.cta,
       }));
 
       setImageToggle(true);
@@ -120,7 +122,7 @@ const AdminEventForm = ({
     // Check for empty fields
     const isAnyFieldEmpty = Object.entries(eventFormData).some(
       ([key, value]) => {
-        if (key === "picture") {
+        if (key === "picture" || key === "cta") {
           return value === null;
         }
         return value === "";
@@ -360,6 +362,17 @@ const AdminEventForm = ({
                   value={eventFormData.amountOfEvent}
                   onChange={handleInputChange}
                   placeholder="0"
+                />
+              </label>
+              <br />
+              <label>
+                Call To Action:
+                <input
+                  type="text"
+                  name="cta"
+                  value={eventFormData.cta}
+                  onChange={handleInputChange}
+                  placeholder="Nill"
                 />
               </label>
               <br />
