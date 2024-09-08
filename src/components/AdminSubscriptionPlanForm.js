@@ -14,6 +14,8 @@ const AdminSubscriptionPlanForm = ({
     amount: "",
     currency: "",
     benefit: [""],
+    role: "",
+    state: "",
   });
 
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -31,6 +33,8 @@ const AdminSubscriptionPlanForm = ({
         benefit: Array.isArray(itemToEdit.benefit)
           ? itemToEdit.benefit
           : [itemToEdit.benefit || ""],
+        role: itemToEdit.role,
+        state: itemToEdit.state,
       }));
     }
   }, [editMode, itemToEdit]);
@@ -82,7 +86,6 @@ const AdminSubscriptionPlanForm = ({
         setIsLoading(false);
       }
     } catch (error) {
-      console.error("Error posting program:", error.message);
       throw error;
     }
   };
@@ -98,7 +101,6 @@ const AdminSubscriptionPlanForm = ({
         setIsLoading(false);
       }
     } catch (error) {
-      console.error("Error posting program:", error.message);
       throw error;
     }
   };
@@ -121,6 +123,8 @@ const AdminSubscriptionPlanForm = ({
 
     validateForm(planTypeFormData);
     addResource(planTypeFormData);
+
+    // console.log(planTypeFormData)
     setInputError(false);
   };
 
@@ -186,6 +190,32 @@ const AdminSubscriptionPlanForm = ({
                 + Add another benefit
               </button>
             </label>
+            <br />
+            <label>
+                Role:
+                <select
+                  name="role"
+                  value={planTypeFormData.role}
+                  onChange={handleInputChange}
+                >
+                  <option value="">Select</option>
+                  <option value="Member">Member</option>
+                  <option value="Partner">Partner</option>
+                </select>
+              </label>
+              <br />
+              <label>
+                State:
+                <select
+                  name="state"
+                  value={planTypeFormData.state}
+                  onChange={handleInputChange}
+                >
+                  <option value="">Select</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Active">Active</option>
+                </select>
+              </label>
             <br />
             <label>
               Amount:

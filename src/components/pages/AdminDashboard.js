@@ -27,6 +27,7 @@ import WithdrawalRequest from "../WithdrawalRequest.js";
 import MoveToPastEventsConfirmation from "../MoveToPastEventsConfirmation.js";
 import WithdrawalDetails from "../WithdrawalDetails.js";
 import ServicePackagesForm from "../ServicePackagesForm.js";
+import DeleteConfirmation from "../DeleteConfirmation.js";
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -73,6 +74,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   const [allMentorInfo, setAllMentorInfo] = useState(false);
   const [mentorReviews, setMentorReviews] = useState(false);
   const [confirmBox, setConfirmBox] = useState(false);
+  const [confirmBox2, setConfirmBox2] = useState(false);
   const [createFundHer, setCreateFundHer] = useState(false);
   const [isPastEventPictures, setIsPastEventPictures] = useState(false);
   const [eventID, setEventID] = useState("");
@@ -109,7 +111,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   };
 
   useEffect(() => {
-    if (allMentorInfo || mentorReviews || confirmBox) {
+    if (allMentorInfo || mentorReviews || confirmBox || confirmBox2) {
       setIsOverlay(true);
     } else {
       setIsOverlay(false);
@@ -131,30 +133,9 @@ const MainContent = ({ isActive, setIsOverlay }) => {
     menu2Active,
     isActive,
     confirmBox,
+    confirmBox2,
     setIsOverlay,
   ]);
-
-  const axiosInstance = axios.create({
-    baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-    },
-  });
-
-  const handleDelete = async (id, title, api) => {
-    try {
-      await axiosInstance.post(api, { id: id, title: title });
-      setEditMode(false);
-      if (isActive === 1 && menu2Active === 1) {
-        setMenu2Active(2);
-      } else {
-        setMenu2Active(menuLength);
-      }
-    } catch (error) {
-      console.error("Error deleting program:", error);
-    }
-  };
 
   const handleEdit = (id, api) => {
     const fetch = async () => {
@@ -171,7 +152,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           } else if (isActive === 1 && menu2Active === 3) {
             setMentorReviews(false);
             setIsPastEventPictures(true);
-            setConfirmBox(true)
+            setConfirmBox(true);
           } else {
             setMenu2Active(menuLength);
           }
@@ -348,13 +329,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                         <td>
                           {item.userId === "null" || item.userId === null ? (
                             <button
-                              onClick={() =>
-                                handleDelete(
-                                  item.id,
-                                  item.title,
-                                  "https://9jadelivery.com/femaletechMobile/public/api/deleteEvent"
-                                )
-                              }
+                              onClick={() => {
+                                setConfirmBox2(true);
+                                setEventID(item.id);
+                              }}
                             >
                               <svg
                                 width="20"
@@ -410,6 +388,20 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   )}
                 </tbody>
               </table>
+              {confirmBox2 && (
+                <DeleteConfirmation
+                  setConfirmBox2={setConfirmBox2}
+                  eventID={eventID}
+                  api={
+                    "https://9jadelivery.com/femaletechMobile/public/api/deleteEvent"
+                  }
+                  setEditMode={setEditMode}
+                  isActive={isActive}
+                  menu2Active={menu2Active}
+                  setMenu2Active={setMenu2Active}
+                  menuLength={menuLength}
+                />
+              )}
               {confirmBox && (
                 <MoveToPastEventsConfirmation
                   setConfirmBox={setConfirmBox}
@@ -442,7 +434,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
           {menu2Active === 3 && (
             <PastEvents
-              onDelete={handleDelete}
+              // onDelete={handleDelete}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}
@@ -628,13 +620,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                         <td></td>
                         <td>
                           <button
-                            onClick={() =>
-                              handleDelete(
-                                item.id,
-                                item.title,
-                                "https://9jadelivery.com/femaletechMobile/public/api/deletePrograms"
-                              )
-                            }
+                            onClick={() => {
+                              setConfirmBox2(true);
+                              setEventID(item.id);
+                            }}
                           >
                             <svg
                               width="20"
@@ -656,6 +645,20 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   )}
                 </tbody>
               </table>
+              {confirmBox2 && (
+                <DeleteConfirmation
+                  setConfirmBox2={setConfirmBox2}
+                  eventID={eventID}
+                  api={
+                    "https://9jadelivery.com/femaletechMobile/public/api/deletePrograms"
+                  }
+                  setEditMode={setEditMode}
+                  isActive={isActive}
+                  menu2Active={menu2Active}
+                  setMenu2Active={setMenu2Active}
+                  menuLength={menuLength}
+                />
+              )}
             </AdminStructure1>
           )}
           {menu2Active === 2 && (
@@ -853,12 +856,12 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                             <td></td>
                             <td>
                               <button
-                                onClick={() =>
-                                  handleDelete(
-                                    apiData[0]?.id,
-                                    "https://9jadelivery.com/femaletechMobile/public/api/deleteFundHer"
-                                  )
-                                }
+                                // onClick={() =>
+                                //   handleDelete(
+                                //     apiData[0]?.id,
+                                //     "https://9jadelivery.com/femaletechMobile/public/api/deleteFundHer"
+                                //   )
+                                // }
                                 className="btn2Style"
                                 style={{
                                   padding: "1rem 2rem",
@@ -1038,7 +1041,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
         >
           {menu2Active === 1 && (
             <AdminMindfulness
-              onDelete={handleDelete}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}
@@ -1046,6 +1050,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               setArticleLink={setArticleLink}
               setFilePreview={setFilePreview}
               setcoverImagePreview={setcoverImagePreview}
+              eventID={eventID}
+              setEventID={setEventID}
+              isActive={isActive}
+              menu2Active={menu2Active}
             />
           )}
           {menu2Active === 2 && (
@@ -1121,7 +1129,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
         >
           {menu2Active === 1 && (
             <AdminResources
-              onDelete={handleDelete}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}
@@ -1129,6 +1138,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               setArticleLink={setArticleLink}
               setFilePreview={setFilePreview}
               setcoverImagePreview={setcoverImagePreview}
+              eventID={eventID}
+              setEventID={setEventID}
+              isActive={isActive}
+              menu2Active={menu2Active}
             />
           )}
           {menu2Active === 2 && (
@@ -1204,7 +1217,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
         >
           {menu2Active === 1 && (
             <AdminPodcast
-              onDelete={handleDelete}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}
@@ -1212,6 +1226,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               setArticleLink={setArticleLink}
               setFilePreview={setFilePreview}
               setcoverImagePreview={setcoverImagePreview}
+              eventID={eventID}
+              setEventID={setEventID}
+              isActive={isActive}
+              menu2Active={menu2Active}
             />
           )}
           {menu2Active === 2 && (
@@ -1282,7 +1300,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
         >
           {menu2Active === 1 && (
             <AdminSpotlight
-              onDelete={handleDelete}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}
@@ -1290,6 +1309,10 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               setArticleLink={setArticleLink}
               setFilePreview={setFilePreview}
               setcoverImagePreview={setcoverImagePreview}
+              eventID={eventID}
+              setEventID={setEventID}
+              isActive={isActive}
+              menu2Active={menu2Active}
             />
           )}
           {menu2Active === 2 && (
@@ -1368,11 +1391,19 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                   <tr>
                     <th>S/N</th>
                     <th>Subscription Plan</th>
+
+                    <th>Currency</th>
                     <th></th>
-                    <th colSpan="2">Currency</th>
+                    <th
+                      style={{
+                        paddingLeft: "1rem",
+                      }}
+                    >
+                      Amount
+                    </th>
                     <th></th>
-                    <th colSpan="3">Amount</th>
-                    <th></th>
+                    <th>Role</th>
+                    <th>State</th>
                     <th></th>
                     <th></th>
                   </tr>
@@ -1396,19 +1427,30 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                         >
                           <h3>{item.planType}</h3>
                         </td>
-                        <td></td>
+
                         <td>{item.currency}</td>
                         <td></td>
-                        <td></td>
-                        <td></td>
+
+                        <td>{item.amount}</td>
+                        <td
+                          style={{
+                            padding: "1rem",
+                          }}
+                        ></td>
                         <td
                           style={{
                             textAlign: "center",
                           }}
                         >
-                          {item.amount}
+                          {item.role}
                         </td>
-                        <td></td>
+                        <td
+                          style={{
+                            textAlign: "center",
+                          }}
+                        >
+                          {item.state}
+                        </td>
                         <td></td>
                         <td>
                           <button
@@ -1434,11 +1476,47 @@ const MainContent = ({ isActive, setIsOverlay }) => {
                             <p>Edit</p>
                           </button>
                         </td>
+                        <td>
+                          <button
+                            onClick={() => {
+                              setConfirmBox2(true);
+                              setEventID(item.id);
+                            }}
+                          >
+                            <svg
+                              width="20"
+                              height="21"
+                              viewBox="0 0 20 21"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M11.7999 3.80078C11.7999 2.80667 10.994 2.00078 9.9999 2.00078C9.00579 2.00078 8.1999 2.80667 8.1999 3.80078H11.7999ZM6.9999 3.80078C6.9999 2.14393 8.34305 0.800781 9.9999 0.800781C11.6567 0.800781 12.9999 2.14393 12.9999 3.80078H18.9999C19.3312 3.80078 19.5999 4.06941 19.5999 4.40078C19.5999 4.73215 19.3312 5.00078 18.9999 5.00078H17.7346L16.7654 13.4008H15.5575L16.5267 5.00078H3.47311L4.88947 17.2758C5.0292 18.4869 6.0546 19.4008 7.27366 19.4008H10.1024C10.036 19.5885 9.9999 19.7904 9.9999 20.0008C9.9999 20.2111 10.036 20.4131 10.1024 20.6008H7.27366C5.44507 20.6008 3.90697 19.2299 3.69738 17.4135L2.26515 5.00078H0.999902C0.668534 5.00078 0.399902 4.73215 0.399902 4.40078C0.399902 4.06941 0.668534 3.80078 0.999902 3.80078H6.9999ZM11.7999 14.6008C11.4686 14.6008 11.1999 14.8695 11.1999 15.2008C11.1999 15.5321 11.4686 15.8008 11.7999 15.8008H18.9999C19.3312 15.8008 19.5999 15.5321 19.5999 15.2008C19.5999 14.8695 19.3312 14.6008 18.9999 14.6008H11.7999ZM11.7999 17.0008C11.4686 17.0008 11.1999 17.2695 11.1999 17.6008C11.1999 17.9321 11.4686 18.2008 11.7999 18.2008H18.9999C19.3312 18.2008 19.5999 17.9321 19.5999 17.6008C19.5999 17.2695 19.3312 17.0008 18.9999 17.0008H11.7999ZM11.7999 19.4008C11.4686 19.4008 11.1999 19.6695 11.1999 20.0008C11.1999 20.3321 11.4686 20.6008 11.7999 20.6008H18.9999C19.3312 20.6008 19.5999 20.3321 19.5999 20.0008C19.5999 19.6695 19.3312 19.4008 18.9999 19.4008H11.7999Z"
+                                fill="#C30532"
+                              />
+                            </svg>
+                            <p>Delete</p>
+                          </button>
+                        </td>
                       </tr>
                     ))
                   )}
                 </tbody>
               </table>
+              {confirmBox2 && (
+                <DeleteConfirmation
+                  setConfirmBox2={setConfirmBox2}
+                  eventID={eventID}
+                  api={
+                    "https://9jadelivery.com/femaletechMobile/public/api/deleteFetechPackages"
+                  }
+                  setEditMode={setEditMode}
+                  isActive={isActive}
+                  menu2Active={menu2Active}
+                  setMenu2Active={setMenu2Active}
+                  menuLength={menuLength}
+                />
+              )}
             </AdminStructure1>
           )}
           {menu2Active === 2 && (
