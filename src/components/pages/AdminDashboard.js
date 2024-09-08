@@ -434,7 +434,6 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
           {menu2Active === 3 && (
             <PastEvents
-              // onDelete={handleDelete}
               setItemToEdit={setItemToEdit}
               setEditMode={setEditMode}
               setMenu2Active={setMenu2Active}

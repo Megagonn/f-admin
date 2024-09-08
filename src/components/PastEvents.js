@@ -5,7 +5,6 @@ import PastEventCover from "../assets/images/resource.png";
 import AddPastEventPicturesForm from "./AddPastEventPicturesForm";
 
 const PastEvents = ({
-  onDelete,
   setEditMode,
   setMenu2Active,
   mentorReviews,
@@ -64,7 +63,6 @@ const PastEvents = ({
                 descriptionToggle={descriptionToggle}
                 setDescriptionToggle={setDescriptionToggle}
                 key={index}
-                onDelete={onDelete}
                 seeMore={mentorReviews}
                 setSeeMore={setMentorReviews}
                 selectedMentorId={selectedMentorId}
