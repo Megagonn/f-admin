@@ -19,8 +19,41 @@ const DeleteConfirmation = ({
   });
 
   const handleDelete = async (id, api) => {
+    if (
+      api ===
+      "https://9jadelivery.com/femaletechMobile/public/api/deleteFetechPackages"
+    ) {
+      try {
+        await axiosInstance.post(api, { planId: id });
+        setEditMode(false);
+        setConfirmBox2(false);
+        if (isActive === 1 && menu2Active === 1) {
+          setMenu2Active(2);
+        } else {
+          setMenu2Active(menuLength);
+        }
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
+    } else {
+      try {
+        await axiosInstance.post(api, { id: id });
+        setEditMode(false);
+        setConfirmBox2(false);
+        if (isActive === 1 && menu2Active === 1) {
+          setMenu2Active(2);
+        } else {
+          setMenu2Active(menuLength);
+        }
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
+    }
+  };
+
+  const handleSubscriptionDelete = async (id, api) => {
     try {
-      await axiosInstance.post(api, { id: id });
+      await axiosInstance.post(api, { planId: id });
       setEditMode(false);
       setConfirmBox2(false);
       if (isActive === 1 && menu2Active === 1) {
@@ -31,7 +64,6 @@ const DeleteConfirmation = ({
     } catch (error) {
       console.error("Error deleting program:", error);
     }
-
   };
 
   return (

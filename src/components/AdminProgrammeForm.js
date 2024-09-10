@@ -26,6 +26,7 @@ const AdminProgrammeForm = ({
     amount: "",
     picture: null,
     field: [""],
+    cta: null,
   });
   const [isToggle, setIsToggle] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -177,7 +178,7 @@ const AdminProgrammeForm = ({
         if (Array.isArray(value)) {
           return value.some((item) => item === "");
         }
-        if (key === "picture") {
+        if (key === "picture"|| key === "cta") {
           return value === null;
         }
         return value === "";
@@ -358,7 +359,7 @@ const AdminProgrammeForm = ({
                   placeholder="Nill"
                 />
               </label>
-              <h3>Add input field for mobile registration</h3>
+              <h3>Add input field(s) for mobile registration</h3>
               <br />
               <label>
                 Input question:
@@ -387,8 +388,20 @@ const AdminProgrammeForm = ({
                 </button>
               </label>
               <br />
+              <label>
+                Call To Action:
+                <input
+                  type="text"
+                  name="cta"
+                  value={programmeFormData.cta}
+                  onChange={handleInputChange}
+                  placeholder="Nill"
+                />
+              </label>
+              <br />
               <button
                 type="button"
+                style={{ marginTop: "1rem"}}
                 className="continue btn2Style"
                 onClick={handleBackBtn}
               >
