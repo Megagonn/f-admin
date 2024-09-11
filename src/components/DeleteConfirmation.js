@@ -19,19 +19,36 @@ const DeleteConfirmation = ({
   });
 
   const handleDelete = async (id, api) => {
-    try {
-      await axiosInstance.post(api, { id: id });
-      setEditMode(false);
-      setConfirmBox2(false);
-      if (isActive === 1 && menu2Active === 1) {
-        setMenu2Active(2);
-      } else {
-        setMenu2Active(menuLength);
+    if (
+      api ===
+      "https://9jadelivery.com/femaletechMobile/public/api/deleteFetechPackages"
+    ) {
+      try {
+        await axiosInstance.post(api, { planId: id });
+        setEditMode(false);
+        setConfirmBox2(false);
+        if (isActive === 1 && menu2Active === 1) {
+          setMenu2Active(2);
+        } else {
+          setMenu2Active(menuLength);
+        }
+      } catch (error) {
+        console.error("Error deleting program:", error);
       }
-    } catch (error) {
-      console.error("Error deleting program:", error);
+    } else {
+      try {
+        await axiosInstance.post(api, { id: id });
+        setEditMode(false);
+        setConfirmBox2(false);
+        if (isActive === 1 && menu2Active === 1) {
+          setMenu2Active(2);
+        } else {
+          setMenu2Active(menuLength);
+        }
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
     }
-
   };
 
   return (
