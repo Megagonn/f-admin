@@ -51,21 +51,6 @@ const DeleteConfirmation = ({
     }
   };
 
-  const handleSubscriptionDelete = async (id, api) => {
-    try {
-      await axiosInstance.post(api, { planId: id });
-      setEditMode(false);
-      setConfirmBox2(false);
-      if (isActive === 1 && menu2Active === 1) {
-        setMenu2Active(2);
-      } else {
-        setMenu2Active(menuLength);
-      }
-    } catch (error) {
-      console.error("Error deleting program:", error);
-    }
-  };
-
   return (
     <div
       style={{
