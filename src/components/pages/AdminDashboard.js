@@ -28,6 +28,8 @@ import MoveToPastEventsConfirmation from "../MoveToPastEventsConfirmation.js";
 import WithdrawalDetails from "../WithdrawalDetails.js";
 import ServicePackagesForm from "../ServicePackagesForm.js";
 import DeleteConfirmation from "../DeleteConfirmation.js";
+import DashboardAnalytics from "../DashboardAnalytics.js";
+
 
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
@@ -81,7 +83,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   const [currentItem, setCurrentItem] = useState("");
 
   useEffect(() => {
-    if (isActive === 9) {
+    if (isActive === 10) {
       if (menu2Active === 1) {
         fetchMentors(
           "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
@@ -115,7 +117,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
       setIsOverlay(true);
     } else {
       setIsOverlay(false);
-      if (isActive === 9) {
+      if (isActive === 10) {
         if (menu2Active === 1) {
           fetchMentors(
             "https://9jadelivery.com/femaletechMobile/public/api/mentorRequest"
@@ -145,11 +147,11 @@ const MainContent = ({ isActive, setIsOverlay }) => {
         if (response.data) {
           setItemToEdit(response.data);
           setEditMode(true);
-          if (isActive === 1 && menu2Active === 1) {
+          if (isActive === 2 && menu2Active === 1) {
             setMenu2Active(2);
-          } else if (isActive === 2 && menu2Active === 2) {
+          } else if (isActive === 3 && menu2Active === 2) {
             setCreateFundHer(true);
-          } else if (isActive === 1 && menu2Active === 3) {
+          } else if (isActive === 2 && menu2Active === 3) {
             setMentorReviews(false);
             setIsPastEventPictures(true);
             setConfirmBox(true);
@@ -168,7 +170,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   return (
     <div className="main-content">
       <AdminNavbar />
-      {isActive === 1 && (
+      {isActive === 1 && <DashboardAnalytics />}
+      {isActive === 2 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -453,7 +456,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 2 && (
+      {isActive === 3 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -990,7 +993,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )} */}
         </AdminMenu2>
       )}
-      {isActive === 3 && (
+      {isActive === 4 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1078,7 +1081,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 4 && (
+      {isActive === 5 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1166,7 +1169,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 5 && (
+      {isActive === 6 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1248,8 +1251,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 6 && <AdminChatSupport />}
-      {isActive === 7 && (
+      {isActive === 7 && <AdminChatSupport />}
+      {isActive === 8 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1331,7 +1334,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 8 && (
+      {isActive === 9 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1529,7 +1532,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 9 && (
+      {isActive === 10 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1629,7 +1632,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 10 && (
+      {isActive === 11 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
@@ -1772,7 +1775,7 @@ const MainContent = ({ isActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 11 && (
+      {isActive === 12 && (
         <AdminMenu2
           menu2Active={menu2Active}
           setMenu2Active={setMenu2Active}
