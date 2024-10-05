@@ -19,8 +19,8 @@ export const DashboardAnalytics = () => {
           "https://9jadelivery.com/femaletechMobile/public/api/analytics"
         );
         setMoblieAnalytics(response.data);
-        setRecentActions(response.data.recentActivities.slice(-6).reverse());
-        // console.log(response.data);
+        setRecentActions(response.data.recentActivities?.slice(-6).reverse());
+        console.log(response.data.length);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -143,7 +143,7 @@ export const DashboardAnalytics = () => {
                     </defs>
                   </svg>
                 }
-                counter={mobileAnalytics.allUser}
+                counter={mobileAnalytics.allUser?.length}
                 text={"Total Members"}
               />
               <MembersCard
@@ -181,7 +181,7 @@ export const DashboardAnalytics = () => {
                     </defs>
                   </svg>
                 }
-                counter={mobileAnalytics.partnerOrBusinessFounder}
+                counter={mobileAnalytics.partnerOrBusinessFounder?.length}
                 text={"Partners"}
               />
               <MembersCard
@@ -207,7 +207,7 @@ export const DashboardAnalytics = () => {
                     />
                   </svg>
                 }
-                counter={mobileAnalytics.freeMembers}
+                counter={mobileAnalytics.freeMembers?.length}
                 text={"Founderly Members"}
               />
             </div>
@@ -251,7 +251,7 @@ export const DashboardAnalytics = () => {
                       fontWeight: "500",
                     }}
                   >
-                    {mobileAnalytics.approvedMentors}
+                    {mobileAnalytics.approvedMentors?.length}
                   </span>
                   <span
                     style={{
@@ -281,7 +281,7 @@ export const DashboardAnalytics = () => {
                       alt="Team"
                     />
                   }
-                  counter={mobileAnalytics.mentorRequests}
+                  counter={mobileAnalytics.mentorRequests?.length}
                   buttonText={"Mentor Requests"}
                 />
                 <MentorsCard
@@ -294,7 +294,7 @@ export const DashboardAnalytics = () => {
                       alt="Team"
                     />
                   }
-                  counter={mobileAnalytics.upcomingSession}
+                  counter={mobileAnalytics.upcomingSession?.length}
                   buttonText={"Upcoming Sessions"}
                 />
                 <MentorsCard
@@ -312,7 +312,7 @@ export const DashboardAnalytics = () => {
                       />
                     </svg>
                   }
-                  counter={mobileAnalytics.suspendedMentors}
+                  counter={mobileAnalytics.suspendedMentors?.length}
                   buttonText={"Suspended Mentors"}
                 />
               </div>
@@ -461,7 +461,7 @@ export const DashboardAnalytics = () => {
                       fontFamily: "Lato, sans-serif",
                     }}
                   >
-                    {mobileAnalytics.countries}
+                    {mobileAnalytics.countries?.length}
                   </p>
                 </div>
                 <div
