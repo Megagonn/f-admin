@@ -30,7 +30,6 @@ import ServicePackagesForm from "../ServicePackagesForm.js";
 import DeleteConfirmation from "../DeleteConfirmation.js";
 import DashboardAnalytics from "../DashboardAnalytics.js";
 
-
 const AdminDashboard = () => {
   const [isActive, setIsActive] = useState(1);
   const [isOverlay, setIsOverlay] = useState(false);
@@ -40,6 +39,7 @@ const AdminDashboard = () => {
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
       <MainContent
         isActive={isActive}
+        setIsActive={setIsActive}
         key={isActive}
         isOverlay={isOverlay}
         setIsOverlay={setIsOverlay}
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
   );
 };
 
-const MainContent = ({ isActive, setIsOverlay }) => {
+const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
   const [menu2Active, setMenu2Active] = useState(1);
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -81,6 +81,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   const [isPastEventPictures, setIsPastEventPictures] = useState(false);
   const [eventID, setEventID] = useState("");
   const [currentItem, setCurrentItem] = useState("");
+  // const [approvedMentorsClick, setApprovedMentorsClick] = useState(false);
+
 
   useEffect(() => {
     if (isActive === 10) {
@@ -170,7 +172,14 @@ const MainContent = ({ isActive, setIsOverlay }) => {
   return (
     <div className="main-content">
       <AdminNavbar />
-      {isActive === 1 && <DashboardAnalytics />}
+      {isActive === 1 && (
+        <DashboardAnalytics
+          isActive={isActive}
+          setIsActive={setIsActive}
+          menu2Active={menu2Active}
+          setMenu2Active={setMenu2Active}
+        />
+      )}
       {isActive === 2 && (
         <AdminMenu2
           menu2Active={menu2Active}
@@ -1607,6 +1616,8 @@ const MainContent = ({ isActive, setIsOverlay }) => {
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               errorMessage={errorMessage}
+              setMenu2Active={setMenu2Active}
+              menu2Active={menu2Active}
             />
           )}
           {menu2Active === 2 && (

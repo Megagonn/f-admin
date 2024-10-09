@@ -4,7 +4,7 @@ import { ErrorMessage, Loader } from "./AdminStructure1.js";
 import Topographic from "../assets/images/topographic.png";
 import Team from "../assets/images/team.png";
 
-export const DashboardAnalytics = () => {
+export const DashboardAnalytics = ({ setIsActive }) => {
   const [mobileAnalytics, setMoblieAnalytics] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -20,7 +20,7 @@ export const DashboardAnalytics = () => {
         );
         setMoblieAnalytics(response.data);
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
-        console.log(response.data.length);
+        // console.log(response.data);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -232,6 +232,7 @@ export const DashboardAnalytics = () => {
                     padding: "0.8rem 3rem 1rem 1rem",
                     borderRadius: "4px",
                   }}
+                  onClick={() => setIsActive(10)}
                 >
                   <span>
                     <svg
@@ -262,7 +263,12 @@ export const DashboardAnalytics = () => {
                     Approved Mentors
                   </span>
                 </button>
-                <Button color={"#000000"} text={"Manage Mentors"} />
+                <Button
+                  color={"#000000"}
+                  text={"Manage Mentors"}
+                  setIsActive={setIsActive}
+                  isActiveNumber={10}
+                />
               </div>
               <div
                 style={{
@@ -283,6 +289,8 @@ export const DashboardAnalytics = () => {
                   }
                   counter={mobileAnalytics.mentorRequests?.length}
                   buttonText={"Mentor Requests"}
+                  setIsActive={setIsActive}
+                  isActiveNumber={10}
                 />
                 <MentorsCard
                   icon={
@@ -296,6 +304,8 @@ export const DashboardAnalytics = () => {
                   }
                   counter={mobileAnalytics.upcomingSession?.length}
                   buttonText={"Upcoming Sessions"}
+                  setIsActive={setIsActive}
+                  isActiveNumber={10}
                 />
                 <MentorsCard
                   icon={
@@ -314,6 +324,8 @@ export const DashboardAnalytics = () => {
                   }
                   counter={mobileAnalytics.suspendedMentors?.length}
                   buttonText={"Suspended Mentors"}
+                  setIsActive={setIsActive}
+                  isActiveNumber={10}
                 />
               </div>
             </div>
@@ -346,7 +358,10 @@ export const DashboardAnalytics = () => {
                   >
                     Recent Actions
                   </p>
-                  <Button color={"#2c2c2cd6"} text={"See all notifications"} />
+                  <Button
+                    color={"#2c2c2cd6"}
+                    text={"See all notifications"}
+                  />
                 </div>
                 <table className="recent-actions">
                   <thead>
@@ -499,7 +514,12 @@ export const DashboardAnalytics = () => {
               >
                 Events
               </p>
-              <Button color={"#2c2c2cd6"} text={"See all"} />
+              <Button
+                color={"#2c2c2cd6"}
+                text={"See all"}
+                setIsActive={setIsActive}
+                isActiveNumber={2}
+              />
             </div>
             <div
               style={{
@@ -579,7 +599,13 @@ const MembersCard = ({ icon, counter, text }) => {
   );
 };
 
-const MentorsCard = ({ icon, counter, buttonText }) => {
+const MentorsCard = ({
+  icon,
+  counter,
+  buttonText,
+  setIsActive,
+  isActiveNumber,
+}) => {
   return (
     <div
       style={{
@@ -609,7 +635,12 @@ const MentorsCard = ({ icon, counter, buttonText }) => {
         >
           {counter}
         </span>
-        <Button color={"#C30532"} text={buttonText} />
+        <Button
+          color={"#C30532"}
+          text={buttonText}
+          setIsActive={setIsActive}
+          isActiveNumber={10}
+        />
       </div>
     </div>
   );
@@ -649,7 +680,7 @@ const Event = ({ image, title, date, time, currency, amount }) => {
   );
 };
 
-const Button = ({ color, text }) => {
+const Button = ({ color, text, setIsActive, isActiveNumber }) => {
   return (
     <button
       style={{
@@ -657,6 +688,7 @@ const Button = ({ color, text }) => {
         alignItems: "center",
         gap: "0.5rem",
       }}
+      onClick={() => setIsActive(isActiveNumber)}
     >
       <span
         style={{
