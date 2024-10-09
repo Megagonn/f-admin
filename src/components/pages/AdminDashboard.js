@@ -174,10 +174,12 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
       <AdminNavbar />
       {isActive === 1 && (
         <DashboardAnalytics
-          isActive={isActive}
           setIsActive={setIsActive}
-          menu2Active={menu2Active}
-          setMenu2Active={setMenu2Active}
+          isActive={isActive}
+          confirmBox={confirmBox}
+          setConfirmBox={setConfirmBox}
+          setMenu2Active = {setMenu2Active}
+          menu2Active = {menu2Active}
         />
       )}
       {isActive === 2 && (
