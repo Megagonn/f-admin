@@ -578,7 +578,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
             </div>
           </div>
           {confirmBox && (
-            <AllMembers mobileAnalytics={mobileAnalytics} />
+            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} />
           )}
         </>
       )}

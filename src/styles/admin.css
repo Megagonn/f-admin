@@ -117,7 +117,7 @@ header .search, .all-members .search {
 }
 
 .all-members input {
-  width: 62rem;
+  width: 66rem;
 }
 
 header .search{
@@ -879,21 +879,33 @@ ul.resource-page {
   width: 42px;
   height: 18px;
   border-radius: 15px;
-  background-color: #d1d1d1b4;
+  background-color: #D4D4D4;
   position: relative;
   cursor: pointer;
   transition: background-color 0.2s;
+}
+
+.members-switch {
+  width: 25px;
+  height: 10px;
 }
 
 .toggle-switch .slider {
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: #5A5A5A;
   position: absolute;
   top: -3px;
   left: 3px;
   transition: all 0.2s;
+}
+
+.toggle-switch .members-slider {
+  width: 14px;
+  height: 14px;
+  top: -2px;
+  left: 1px;
 }
 
 .toggle-switch .slider.suspend-mentor {
@@ -922,6 +934,7 @@ table.recent-actions th {
 
 table.recent-actions td {
   padding: 1rem 0;
+  font-weight: 500;
 }
 
 table.all-members th {
@@ -932,6 +945,7 @@ table.all-members th {
 
 table.all-members {
   font-size: 1.3rem;
+  font-family: Raleway, sans-serif;
 }
 
 @keyframes spin {

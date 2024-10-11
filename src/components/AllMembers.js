@@ -1,16 +1,15 @@
-// import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { Search } from "./AdminNavbar";
 
-const AllMembers = ({ mobileAnalytics }) => {
-  // const [currentItem, setCurrentItem] = useState("");
-
+const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
   return (
     <div
       style={{
         position: "absolute",
         display: "flex",
         flexDirection: "column",
-        width: "71rem",
+        width: "75rem",
         height: "65rem",
         borderRadius: "12px",
         background: "#ffffff",
@@ -23,6 +22,88 @@ const AllMembers = ({ mobileAnalytics }) => {
       }}
       className="all-members"
     >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "2.5rem",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "1.85rem",
+            fontWeight: "700",
+          }}
+        >{`${mobileAnalytics.allUser?.length} Total members`}</h2>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "1.6rem",
+          }}
+        >
+          <button
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              border: "none",
+              background: "#c30532",
+              color: "#ffffff",
+              borderRadius: "4px",
+              padding: "0.8rem",
+              textTransform: "none",
+              fontSize: "1rem",
+            }}
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6.81216 0.25C7.09694 0.25 7.33237 0.461508 7.36964 0.73606L7.37481 0.812388L7.37571 6.25H12.8155C13.1262 6.25 13.378 6.50185 13.378 6.8125C13.378 7.09727 13.1664 7.33263 12.8919 7.3699L12.8155 7.375H7.37571L7.37721 12.8118C7.37729 13.1225 7.12551 13.3745 6.81486 13.3745C6.53009 13.3745 6.29466 13.163 6.25739 12.8884L6.25221 12.812L6.25071 7.375H0.813965C0.5033 7.375 0.251465 7.12315 0.251465 6.8125C0.251465 6.52773 0.463077 6.29237 0.737637 6.2551L0.813965 6.25H6.25071L6.24981 0.812612C6.24974 0.501955 6.50151 0.25 6.81216 0.25Z"
+                fill="white"
+              />
+            </svg>
+            <span>Export List</span>
+          </button>
+          <button
+            style={{
+              border: "none",
+              background: "none",
+              padding: "0",
+            }}
+            onClick={() => setConfirmBox(false)}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 6L18.7742 18.7742"
+                stroke="#14142B"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 18.7734L18.7742 5.99924"
+                stroke="#14142B"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
       <div
         style={{
           marginBottom: "2rem",
@@ -181,14 +262,84 @@ const TableRow = ({ member, index }) => {
       <td></td>
       <td
         style={{
-          color: "#C30532",
+          fontSize: "1.2rem",
           fontWeight: "500",
           verticalAlign: "middle",
         }}
       >
-        toggle
+           <div
+          style={{
+            display: "flex",
+            gap: "1rem",
+            alignItems: "center",
+          }}
+        ><span>Suspend</span>
+          <ToggleSwitch member={member} />
+        </div>
+    
       </td>
     </tr>
+  );
+};
+
+const ToggleSwitch = ({ member }) => {
+  const [isOn, setIsOn] = useState(false);
+  const [toggleIsLoading, setToggleIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (member.suspended === null || "0") {
+      setIsOn(false);
+    } else {
+      setIsOn(true);
+    }
+  }, [member.suspended, isOn]);
+
+  const handleToggle = async (id) => {
+    if (!isOn) {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/analytics/suspendMember",
+          { userId: id, status: false }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(true);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to suspend member: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    } else {
+      try {
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/analytics/suspendMember",
+          { userId: id, status: true }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(false);
+        } else {
+          console.log("Failed to suspend member: ", response.data);
+        }
+      } catch (error) {
+        console.log(error.message);
+      }
+    }
+  };
+
+  return (
+    <div
+      className="toggle-switch members-switch"
+      onClick={() => !toggleIsLoading && handleToggle(member.id)}
+      style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
+    >
+      <div className={`slider members-slider ${isOn ? "suspend-mentor" : ""}`}></div>
+    </div>
   );
 };
 

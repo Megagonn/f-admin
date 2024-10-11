@@ -1634,6 +1634,7 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               errorMessage={errorMessage}
+              isActive = {isActive}
             />
           )}
           {menu2Active === 3 && (
