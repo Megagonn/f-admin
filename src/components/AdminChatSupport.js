@@ -15,7 +15,7 @@ const defaultAdminMessage = {
   file: "",
 };
 
-const AdminChatSupport = () => {
+const AdminChatSupport = ({isActive}) => {
   const [adminMessage, setAdminMessage] = useState(defaultAdminMessage);
   const [allUsers, setAllUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -274,7 +274,7 @@ const AdminChatSupport = () => {
       ) : (
         <section className="chat-support">
           <div>
-            <SearchComponent allUsers={allUsers} setAllUsers={setAllUsers} />
+            <SearchComponent allUsers={allUsers} setAllUsers={setAllUsers} isActive = {isActive} />
             <ChatList
               allUsers={allUsers}
               handleChatMessages={handleChatMessages}

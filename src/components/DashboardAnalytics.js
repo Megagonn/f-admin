@@ -24,7 +24,6 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
         );
         setMoblieAnalytics(response.data);
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
-        // console.log(response.data);
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -52,7 +51,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
 
 
   useEffect(() => {
-    console.log(byPass)
+    // console.log(byPass)
     if(byPass === true){
       setIsActive(10);
     }
@@ -60,16 +59,13 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
   }, [byPass, setMenu2Activee, menu2Activee, setIsActive]);
 
   useEffect(() => {
-    if(byPass === true){
-      setMenu2Active(2);
-    }
+    setTimeout(() => {
+      if(byPass === true){
+        setMenu2Active(2);
+      }
+    }, 2000);
      
-  }, [byPass, isActive, setMenu2Active, menu2Active]);
-
-  useEffect(() => {
-  console.log(menu2Activee)
-     
-  }, [menu2Activee]);
+  }, [byPass, setMenu2Active]);
 
 
   const handleApprovedMentors = () => {
@@ -176,7 +172,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                       </defs>
                     </svg>
                   }
-                  counter={mobileAnalytics.allUser?.length}
+                  counter={mobileAnalytics?.allUser?.length}
                   text={"Total Members"}
                   setConfirmBox={setConfirmBox}
                 />
@@ -215,7 +211,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                       </defs>
                     </svg>
                   }
-                  counter={mobileAnalytics.partnerOrBusinessFounder?.length}
+                  counter={mobileAnalytics?.partnerOrBusinessFounder?.length}
                   text={"Partners"}
                   setConfirmBox={setConfirmBox}
                 />
@@ -242,7 +238,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                       />
                     </svg>
                   }
-                  counter={mobileAnalytics.freeMembers?.length}
+                  counter={mobileAnalytics?.freeMembers?.length}
                   text={"Founderly Members"}
                   setConfirmBox={setConfirmBox}
                 />
@@ -288,7 +284,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                         fontWeight: "500",
                       }}
                     >
-                      {mobileAnalytics.approvedMentors?.length}
+                      {mobileAnalytics?.approvedMentors?.length}
                     </span>
                     <span
                       style={{
@@ -323,7 +319,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                         alt="Team"
                       />
                     }
-                    counter={mobileAnalytics.mentorRequests?.length}
+                    counter={mobileAnalytics?.mentorRequests?.length}
                     buttonText={"Mentor Requests"}
                     setIsActive={setIsActive}
                     isActiveNumber={10}
@@ -338,7 +334,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                         alt="Team"
                       />
                     }
-                    counter={mobileAnalytics.upcomingSession?.length}
+                    counter={mobileAnalytics?.upcomingSession?.length}
                     buttonText={"Upcoming Sessions"}
                     setIsActive={setIsActive}
                     isActiveNumber={10}
@@ -358,7 +354,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                         />
                       </svg>
                     }
-                    counter={mobileAnalytics.suspendedMentors?.length}
+                    counter={mobileAnalytics?.suspendedMentors?.length}
                     buttonText={"Suspended Mentors"}
                     setIsActive={setIsActive}
                     isActiveNumber={10}
@@ -512,7 +508,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                         fontFamily: "Lato, sans-serif",
                       }}
                     >
-                      {mobileAnalytics.countries?.length}
+                      {mobileAnalytics?.countries?.length}
                     </p>
                   </div>
                   <div

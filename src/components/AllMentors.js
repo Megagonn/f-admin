@@ -480,7 +480,7 @@ const ToggleSwitch = ({ mentor }) => {
   useEffect(() => {
     if (mentor.suspended === "0") {
       setIsOn(false);
-    } else {
+    } else if (mentor.suspended === "1") {
       setIsOn(true);
     }
   }, [mentor.suspended]);

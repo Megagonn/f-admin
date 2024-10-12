@@ -83,7 +83,6 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
   const [currentItem, setCurrentItem] = useState("");
   // const [approvedMentorsClick, setApprovedMentorsClick] = useState(false);
 
-
   useEffect(() => {
     if (isActive === 10) {
       if (menu2Active === 1) {
@@ -178,8 +177,8 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
           isActive={isActive}
           confirmBox={confirmBox}
           setConfirmBox={setConfirmBox}
-          setMenu2Active = {setMenu2Active}
-          menu2Active = {menu2Active}
+          setMenu2Active={setMenu2Active}
+          menu2Active={menu2Active}
         />
       )}
       {isActive === 2 && (
@@ -1262,7 +1261,7 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
           )}
         </AdminMenu2>
       )}
-      {isActive === 7 && <AdminChatSupport />}
+      {isActive === 7 && <AdminChatSupport isActive={isActive} />}
       {isActive === 8 && (
         <AdminMenu2
           menu2Active={menu2Active}
@@ -1634,7 +1633,7 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               errorMessage={errorMessage}
-              isActive = {isActive}
+              isActive={isActive}
             />
           )}
           {menu2Active === 3 && (

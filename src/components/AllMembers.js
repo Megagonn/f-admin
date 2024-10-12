@@ -1,8 +1,23 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Search } from "./AdminNavbar";
+import SearchComponent from "./SearchComponent";
 
 const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
+  const [allMembers, setAllmembers] = useState([]);
+
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      try {
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/analytics"
+        );
+        setAllmembers(response.data);
+      } catch (error) {}
+    };
+
+    fetchAnalytics();
+  }, [setAllmembers]);
+
   return (
     <div
       style={{
@@ -35,7 +50,7 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
             fontSize: "1.85rem",
             fontWeight: "700",
           }}
-        >{`${mobileAnalytics.allUser?.length} Total members`}</h2>
+        >{`${mobileAnalytics?.allUser?.length} Total members`}</h2>
         <div
           style={{
             display: "flex",
@@ -109,7 +124,10 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
           marginBottom: "2rem",
         }}
       >
-        <Search />
+        <SearchComponent
+          allUsers={allMembers?.allUser}
+          setAllUsers={setAllmembers}
+        />
       </div>
       <table className="all-members recent-actions">
         <thead>
@@ -147,8 +165,8 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
           </tr>
         </thead>
         <tbody>
-          {mobileAnalytics.allUser?.map((item, index) => {
-            return <TableRow member={item} index={index} />;
+          {allMembers?.allUser?.map((item, index) => {
+            return <TableRow member={item} key={index} />;
           })}
         </tbody>
       </table>
@@ -156,7 +174,7 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
   );
 };
 
-const TableRow = ({ member, index }) => {
+const TableRow = ({ member }) => {
   let firstLetter = member.fullName?.charAt(0);
   let memberPicture;
 
@@ -225,7 +243,7 @@ const TableRow = ({ member, index }) => {
   }
 
   return (
-    <tr key={index}>
+    <tr>
       <td
         style={{
           paddingLeft: "1.2rem",
@@ -267,16 +285,16 @@ const TableRow = ({ member, index }) => {
           verticalAlign: "middle",
         }}
       >
-           <div
+        <div
           style={{
             display: "flex",
             gap: "1rem",
             alignItems: "center",
           }}
-        ><span>Suspend</span>
+        >
+          <span>Suspend</span>
           <ToggleSwitch member={member} />
         </div>
-    
       </td>
     </tr>
   );
@@ -287,48 +305,31 @@ const ToggleSwitch = ({ member }) => {
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
   useEffect(() => {
-    if (member.suspended === null || "0") {
+    if (member.suspended === "0") {
       setIsOn(false);
-    } else {
+    } else if (member.suspended === "1") {
       setIsOn(true);
     }
-  }, [member.suspended, isOn]);
+  }, [member.suspended]);
 
   const handleToggle = async (id) => {
-    if (!isOn) {
-      try {
-        setToggleIsLoading(true);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/analytics/suspendMember",
-          { userId: id, status: false }
-        );
+    try {
+      setToggleIsLoading(true);
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/suspendMember",
+        { userId: id, status: !isOn } 
+      );
 
-        if (response.data && response.data.code === 200) {
-          setIsOn(true);
-          setToggleIsLoading(false);
-        } else {
-          console.log("Failed to suspend member: ", response.data);
-          setToggleIsLoading(false);
-        }
-      } catch (error) {
-        console.log(error.message);
+      if (response.data && response.data.code === 200) {
+        setIsOn(!isOn); 
+        setToggleIsLoading(false);
+      } else {
+        console.log("Failed to toggle suspension: ", response.data);
         setToggleIsLoading(false);
       }
-    } else {
-      try {
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/analytics/suspendMember",
-          { userId: id, status: true }
-        );
-
-        if (response.data && response.data.code === 200) {
-          setIsOn(false);
-        } else {
-          console.log("Failed to suspend member: ", response.data);
-        }
-      } catch (error) {
-        console.log(error.message);
-      }
+    } catch (error) {
+      console.log(error.message);
+      setToggleIsLoading(false);
     }
   };
 
@@ -338,7 +339,7 @@ const ToggleSwitch = ({ member }) => {
       onClick={() => !toggleIsLoading && handleToggle(member.id)}
       style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
     >
-      <div className={`slider members-slider ${isOn ? "suspend-mentor" : ""}`}></div>
+      <div className={`slider members-slider ${isOn ? "suspend-member" : ""}`} />
     </div>
   );
 };

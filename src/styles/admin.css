@@ -913,6 +913,11 @@ ul.resource-page {
   background-color: #c30532;
 }
 
+.members-switch .slider.suspend-member {
+  left: 11px;
+  background-color: #c30532;
+}
+
 table.recent-actions {
   font-size: 1rem;
   text-align: left;
