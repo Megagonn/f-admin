@@ -2,24 +2,9 @@ import React, { useState } from "react";
 import axios from "axios";
 import SearchIcon from "../assets/icons/search.svg";
 
-const SearchComponent = ({ allUsers, setAllUsers, isActive }) => {
+const SearchComponent = ({ allUsers, setAllUsers, isActive, fetchMembers }) => {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const fetchMembers = async () => {
-    try {
-      const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/analytics"
-      );
-      if (response.data) {
-        setAllUsers((prevData) => ({
-          ...prevData, 
-          allUser: response.data?.allUser, 
-        }));
-      }
-    } catch (error) {
-      // Handle error
-    }
-  };
 
   const fetchUsers = async () => {
     try {
@@ -58,15 +43,7 @@ const SearchComponent = ({ allUsers, setAllUsers, isActive }) => {
       }
       return false;
     });
-    // console.log(filtered)
-    if (isActive === 7) {
-      setAllUsers(filtered);
-    } else {
-      setAllUsers((prevData) => ({
-        ...prevData, 
-        allUser: filtered, 
-      }));
-    }
+    setAllUsers(filtered);
   };
 
   return (

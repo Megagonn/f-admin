@@ -2,8 +2,23 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import SearchComponent from "./SearchComponent";
 
-const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
+const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
   const [allMembers, setAllmembers] = useState([]);
+  const [usersLength, setUsersLength] = useState(0);
+  const [userType, setUserType] = useState('');
+  
+  useEffect(() => {
+    if(membersCardNumber === 1) {
+      setUsersLength(mobileAnalytics?.allUser.length);
+      setUserType("Total members");
+    } else if(membersCardNumber === 2) {
+      setUsersLength(mobileAnalytics?.partnerOrBusinessFounder.length);
+      setUserType("Partners");
+    } else if(membersCardNumber === 3) {
+      setUsersLength(mobileAnalytics?.freeMembers.length);
+      setUserType("Founderly members");
+    }
+  }, [membersCardNumber, mobileAnalytics]);
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -11,12 +26,39 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/analytics"
         );
-        setAllmembers(response.data);
+        if(membersCardNumber === 1){
+          setAllmembers(response.data?.allUser);
+        }else if(membersCardNumber === 2){
+          setAllmembers(response.data?.partnerOrBusinessFounder);
+        }else if(membersCardNumber === 3){
+          setAllmembers(response.data?.freeMembers);
+        }
+      
       } catch (error) {}
     };
 
     fetchAnalytics();
-  }, [setAllmembers]);
+  }, [setAllmembers, membersCardNumber]);
+
+  const fetchMembers = async () => {
+    try {
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/analytics"
+      );
+      if (response.data) {
+        if(membersCardNumber === 1){
+          setAllmembers(response.data?.allUser);
+        }else if(membersCardNumber === 2){
+          setAllmembers(response.data?.partnerOrBusinessFounder);
+        }else if(membersCardNumber === 3){
+          setAllmembers(response.data?.freeMembers);
+        }
+      }
+    } catch (error) {
+      // Handle error
+    }
+  };
+
 
   return (
     <div
@@ -50,7 +92,7 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
             fontSize: "1.85rem",
             fontWeight: "700",
           }}
-        >{`${mobileAnalytics?.allUser?.length} Total members`}</h2>
+        >{`${usersLength} ${userType}`}</h2>
         <div
           style={{
             display: "flex",
@@ -125,8 +167,10 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
         }}
       >
         <SearchComponent
-          allUsers={allMembers?.allUser}
+          allUsers={allMembers}
           setAllUsers={setAllmembers}
+          membersCardNumber = {membersCardNumber}
+          fetchMembers={fetchMembers}
         />
       </div>
       <table className="all-members recent-actions">
@@ -165,7 +209,7 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox }) => {
           </tr>
         </thead>
         <tbody>
-          {allMembers?.allUser?.map((item, index) => {
+          {allMembers.map((item, index) => {
             return <TableRow member={item} key={index} />;
           })}
         </tbody>

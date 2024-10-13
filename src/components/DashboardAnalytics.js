@@ -13,6 +13,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
   const [events, setEvents] = useState([]);
   const [menu2Activee, setMenu2Activee] = useState(menu2Active);
   const [byPass, setByPass] = useState(false);
+  const [membersCardNumber, setMembersCardNumber] = useState(1);
    
 
   useEffect(() => {
@@ -84,7 +85,6 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
         <Loader />
       ) : (
         <>
-          {" "}
           <div
             style={{
               display: "flex",
@@ -175,6 +175,8 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                   counter={mobileAnalytics?.allUser?.length}
                   text={"Total Members"}
                   setConfirmBox={setConfirmBox}
+                  setMembersCardNumber={setMembersCardNumber}
+                  number={1}
                 />
                 <MembersCard
                   icon={
@@ -214,6 +216,8 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                   counter={mobileAnalytics?.partnerOrBusinessFounder?.length}
                   text={"Partners"}
                   setConfirmBox={setConfirmBox}
+                  setMembersCardNumber={setMembersCardNumber}
+                  number={2}
                 />
                 <MembersCard
                   icon={
@@ -241,6 +245,8 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                   counter={mobileAnalytics?.freeMembers?.length}
                   text={"Founderly Members"}
                   setConfirmBox={setConfirmBox}
+                  setMembersCardNumber={setMembersCardNumber}
+                  number={3}
                 />
               </div>
               <div
@@ -573,8 +579,14 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
               </div>
             </div>
           </div>
-          {confirmBox && (
-            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} />
+          {(confirmBox && membersCardNumber === 1) &&  (
+            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber} />
+          )}
+            {(confirmBox && membersCardNumber === 2) &&  (
+            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber} />
+          )}
+            {(confirmBox && membersCardNumber === 3) &&  (
+            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber}/>
           )}
         </>
       )}
@@ -582,7 +594,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
   );
 };
 
-const MembersCard = ({ icon, counter, text, setConfirmBox }) => {
+const MembersCard = ({ icon, counter, text, setConfirmBox, setMembersCardNumber, number }) => {
   return (
     <div
       style={{
@@ -597,7 +609,7 @@ const MembersCard = ({ icon, counter, text, setConfirmBox }) => {
         padding: "1.7rem 0",
         cursor: "pointer",
       }}
-      onClick={()=>setConfirmBox(true)}
+      onClick={()=>{setConfirmBox(true); setMembersCardNumber(number)}}
     >
       <div
         style={{
