@@ -69,7 +69,8 @@
 .admin header,
 .admin header > div:nth-of-type(2),
 .admin header > div:nth-of-type(2) > div:nth-of-type(1),
-.admin header > div:nth-of-type(2) > div:nth-of-type(3), .all-members .search {
+.admin header > div:nth-of-type(2) > div:nth-of-type(3),
+.all-members .search {
   display: flex;
   align-items: center;
 }
@@ -93,7 +94,8 @@
 }
 
 .admin header .notification,
-header .search, .all-members .search {
+header .search,
+.all-members .search {
   box-shadow: 2px 0px 20px 0px #00000010;
   border-radius: 8px;
 }
@@ -108,7 +110,8 @@ header .search, .all-members .search {
 }
 
 .admin header input,
-.chat-support input, .all-members input {
+.chat-support input,
+.all-members input {
   width: 47rem;
   border: none;
   outline: none;
@@ -120,7 +123,7 @@ header .search, .all-members .search {
   width: 66rem;
 }
 
-header .search{
+header .search {
   flex: 1;
   box-shadow: 2px 0px 20px 0px #00000010;
   padding: 0 1rem 0 2rem;
@@ -134,14 +137,13 @@ header .search{
 }
 
 .admin header .search img,
-.chat-support .search img{
+.chat-support .search img {
   width: 4%;
 }
 
 .all-members .search img {
   width: 3%;
 }
-
 
 table {
   padding-top: 2rem;
@@ -879,7 +881,7 @@ ul.resource-page {
   width: 42px;
   height: 18px;
   border-radius: 15px;
-  background-color: #D4D4D4;
+  background-color: #d4d4d4;
   position: relative;
   cursor: pointer;
   transition: background-color 0.2s;
@@ -894,7 +896,7 @@ ul.resource-page {
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background-color: #5A5A5A;
+  background-color: #5a5a5a;
   position: absolute;
   top: -3px;
   left: 3px;
@@ -945,12 +947,19 @@ table.recent-actions td {
 table.all-members th {
   font-size: 1.3rem;
   letter-spacing: 0.1rem;
-   padding-bottom: 2rem
+  padding-bottom: 2rem;
 }
 
-table.all-members {
+table.all-members,
+.member-info p {
   font-size: 1.3rem;
   font-family: Raleway, sans-serif;
+}
+
+.member-info p > span:nth-of-type(2) {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #212529;
 }
 
 @keyframes spin {

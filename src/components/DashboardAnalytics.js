@@ -3,18 +3,26 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1.js";
 import Topographic from "../assets/images/topographic.png";
 import Team from "../assets/images/team.png";
-import AllMembers from "./AllMembers.js";
+import AllMembers, { ToggleSwitch } from "./AllMembers.js";
 
-export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, setMenu2Active, menu2Active, isActive }) => {
+export const DashboardAnalytics = ({
+  setIsActive,
+  confirmBox,
+  setConfirmBox,
+  setMenu2Active,
+  menu2Active,
+  confirmBox2,
+  setConfirmBox2,
+}) => {
   const [mobileAnalytics, setMoblieAnalytics] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [recentActions, setRecentActions] = useState([]);
   const [events, setEvents] = useState([]);
   const [menu2Activee, setMenu2Activee] = useState(menu2Active);
+  const [currentMember, setCurrentMember] = useState({});
   const [byPass, setByPass] = useState(false);
   const [membersCardNumber, setMembersCardNumber] = useState(1);
-   
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -50,29 +58,24 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
     fetchEvents();
   }, [setIsLoading, setErrorMessage]);
 
-
   useEffect(() => {
     // console.log(byPass)
-    if(byPass === true){
+    if (byPass === true) {
       setIsActive(10);
     }
-     
   }, [byPass, setMenu2Activee, menu2Activee, setIsActive]);
 
   useEffect(() => {
     setTimeout(() => {
-      if(byPass === true){
+      if (byPass === true) {
         setMenu2Active(2);
       }
     }, 2000);
-     
   }, [byPass, setMenu2Active]);
 
-
   const handleApprovedMentors = () => {
-   setByPass(()=>true);
- 
-  }
+    setByPass(() => true);
+  };
 
   return (
     <>
@@ -270,7 +273,7 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
                       padding: "0.8rem 3rem 1rem 1rem",
                       borderRadius: "4px",
                     }}
-                    onClick={()=>handleApprovedMentors()}
+                    onClick={() => handleApprovedMentors()}
                   >
                     <span>
                       <svg
@@ -579,14 +582,40 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
               </div>
             </div>
           </div>
-          {(confirmBox && membersCardNumber === 1) &&  (
-            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber} />
+          {confirmBox && membersCardNumber === 1 && (
+            <AllMembers
+              mobileAnalytics={mobileAnalytics}
+              setConfirmBox={setConfirmBox}
+              membersCardNumber={membersCardNumber}
+              setCurrentMember={setCurrentMember}
+              setConfirmBox2={setConfirmBox2}
+            />
           )}
-            {(confirmBox && membersCardNumber === 2) &&  (
-            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber} />
+          {confirmBox && membersCardNumber === 2 && (
+            <AllMembers
+              mobileAnalytics={mobileAnalytics}
+              setConfirmBox={setConfirmBox}
+              membersCardNumber={membersCardNumber}
+              setCurrentMember={setCurrentMember}
+              setConfirmBox2={setConfirmBox2}
+            />
           )}
-            {(confirmBox && membersCardNumber === 3) &&  (
-            <AllMembers mobileAnalytics={mobileAnalytics} setConfirmBox={setConfirmBox} membersCardNumber={membersCardNumber}/>
+          {confirmBox && membersCardNumber === 3 && (
+            <AllMembers
+              mobileAnalytics={mobileAnalytics}
+              setConfirmBox={setConfirmBox}
+              membersCardNumber={membersCardNumber}
+              setCurrentMember={setCurrentMember}
+              setConfirmBox2={setConfirmBox2}
+            />
+          )}
+          {confirmBox2 && (
+            <MemberInformation
+              mobileAnalytics={mobileAnalytics}
+              currentMember={currentMember}
+              setConfirmBox={setConfirmBox}
+              setConfirmBox2={setConfirmBox2}
+            />
           )}
         </>
       )}
@@ -594,7 +623,14 @@ export const DashboardAnalytics = ({ setIsActive, confirmBox, setConfirmBox, set
   );
 };
 
-const MembersCard = ({ icon, counter, text, setConfirmBox, setMembersCardNumber, number }) => {
+const MembersCard = ({
+  icon,
+  counter,
+  text,
+  setConfirmBox,
+  setMembersCardNumber,
+  number,
+}) => {
   return (
     <div
       style={{
@@ -609,7 +645,10 @@ const MembersCard = ({ icon, counter, text, setConfirmBox, setMembersCardNumber,
         padding: "1.7rem 0",
         cursor: "pointer",
       }}
-      onClick={()=>{setConfirmBox(true); setMembersCardNumber(number)}}
+      onClick={() => {
+        setConfirmBox(true);
+        setMembersCardNumber(number);
+      }}
     >
       <div
         style={{
@@ -768,6 +807,296 @@ const Button = ({ color, text, setIsActive, isActiveNumber }) => {
         </svg>
       </span>
     </button>
+  );
+};
+
+const MemberInformation = ({
+  currentMember,
+  setConfirmBox,
+  setConfirmBox2,
+}) => {
+  let firstLetter = currentMember?.fullName?.charAt(0);
+  let memberPicture;
+
+  if (currentMember?.picture?.includes("images")) {
+    memberPicture = (
+      <div
+        style={{
+          width: "58%",
+          marginBottom: "1.6rem",
+        }}
+      >
+        <img
+          style={{
+            width: "100%",
+            height: "9.4rem",
+            borderRadius: "50%",
+            objectFit: "cover",
+          }}
+          src={currentMember.picture}
+          alt="User"
+        />
+      </div>
+    );
+  } else {
+    memberPicture = (
+      <div
+        style={{
+          background: "#c30532",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          borderRadius: "50%",
+          height: "9rem",
+          width: "9rem",
+          marginBottom: "1.6rem",
+        }}
+      >
+        <p
+          style={{
+            color: "#ffffff",
+            fontSize: "4rem",
+          }}
+        >
+          {firstLetter}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        display: "flex",
+        width: "70rem",
+        height: "29rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        left: "32rem",
+        top: "15rem",
+        pointerEvents: "all",
+        zIndex: 999,
+      }}
+      className="member-info"
+    >
+      <div
+        style={{
+          width: "20rem",
+          borderRight: "1px solid #E4E4E4",
+          padding: "2rem",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        {memberPicture}
+        <div>
+          <h3
+            style={{
+              fontSize: "1.75rem",
+              textAlign:"center"
+            }}
+          >
+            {currentMember.fullName}
+          </h3>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
+            <p
+              style={{
+                margin: "0.5rem 0",
+              }}
+            >
+              Total earnings
+            </p>
+            <p>
+              <span>
+                {currentMember?.currency ? currentMember.currency : ""}
+              </span>
+              <span
+                style={{
+                  fontWeight: "500",
+                  fontSize: "1.6rem",
+                  color: "#c30532",
+                }}
+              >
+                {currentMember?.balance ? currentMember.balance : "Nil"}
+              </span>
+            </p>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.7rem",
+              margin: "1rem 0 2rem",
+            }}
+          >
+            <h5>Suspend</h5> <ToggleSwitch member={currentMember} />
+          </div>
+          <button
+            style={{
+              background: "none",
+              border: "none",
+              padding: "0",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.7rem",
+            }}
+          >
+            <svg
+              width="15"
+              height="13"
+              viewBox="0 0 18 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.0625 6.375C8.0625 6.18958 8.11748 6.00832 8.2205 5.85415C8.32351 5.69998 8.46993 5.57982 8.64123 5.50886C8.81254 5.43791 9.00104 5.41934 9.1829 5.45551C9.36475 5.49169 9.5318 5.58098 9.66291 5.71209C9.79402 5.8432 9.88331 6.01025 9.91949 6.1921C9.95566 6.37396 9.93709 6.56246 9.86614 6.73377C9.79518 6.90507 9.67502 7.05149 9.52085 7.1545C9.36668 7.25752 9.18542 7.3125 9 7.3125C8.75136 7.3125 8.5129 7.21373 8.33709 7.03791C8.16127 6.8621 8.0625 6.62364 8.0625 6.375ZM12.4375 7.3125C12.6229 7.3125 12.8042 7.25752 12.9583 7.1545C13.1125 7.05149 13.2327 6.90507 13.3036 6.73377C13.3746 6.56246 13.3932 6.37396 13.357 6.1921C13.3208 6.01025 13.2315 5.8432 13.1004 5.71209C12.9693 5.58098 12.8023 5.49169 12.6204 5.45551C12.4385 5.41934 12.25 5.43791 12.0787 5.50886C11.9074 5.57982 11.761 5.69998 11.658 5.85415C11.555 6.00832 11.5 6.18958 11.5 6.375C11.5 6.62364 11.5988 6.8621 11.7746 7.03791C11.9504 7.21373 12.1889 7.3125 12.4375 7.3125ZM17.125 1.375V11.375C17.125 11.7065 16.9933 12.0245 16.7589 12.2589C16.5245 12.4933 16.2065 12.625 15.875 12.625H11.2289L10.0695 14.5227C9.95793 14.707 9.80058 14.8593 9.61275 14.9649C9.42492 15.0705 9.21298 15.1257 8.9975 15.1253C8.78203 15.1248 8.57034 15.0686 8.38297 14.9622C8.1956 14.8558 8.03891 14.7028 7.92812 14.518L6.77109 12.625H2.125C1.79348 12.625 1.47554 12.4933 1.24112 12.2589C1.0067 12.0245 0.875 11.7065 0.875 11.375V1.375C0.875 1.04348 1.0067 0.725537 1.24112 0.491116C1.47554 0.256696 1.79348 0.125 2.125 0.125H15.875C16.2065 0.125 16.5245 0.256696 16.7589 0.491116C16.9933 0.725537 17.125 1.04348 17.125 1.375ZM15.875 1.375H2.125V11.375H6.77109C6.98628 11.3756 7.19772 11.4314 7.38514 11.5371C7.57255 11.6429 7.72966 11.795 7.84141 11.9789L9 13.875L10.1578 11.975C10.27 11.7917 10.4275 11.6402 10.615 11.5351C10.8026 11.4301 11.0139 11.3749 11.2289 11.375H15.875V1.375ZM5.5625 7.3125C5.74792 7.3125 5.92918 7.25752 6.08335 7.1545C6.23752 7.05149 6.35768 6.90507 6.42864 6.73377C6.49959 6.56246 6.51816 6.37396 6.48199 6.1921C6.44581 6.01025 6.35652 5.8432 6.22541 5.71209C6.0943 5.58098 5.92725 5.49169 5.7454 5.45551C5.56354 5.41934 5.37504 5.43791 5.20373 5.50886C5.03243 5.57982 4.88601 5.69998 4.783 5.85415C4.67998 6.00832 4.625 6.18958 4.625 6.375C4.625 6.62364 4.72377 6.8621 4.89959 7.03791C5.0754 7.21373 5.31386 7.3125 5.5625 7.3125Z"
+                fill="#009B81"
+              />
+            </svg>
+            <span  style={{
+              color: "#009B81",
+              textTransform:"none",
+              fontSize:"1.1rem",
+              letterSpacing:"0"
+            }}>Send user a message</span>
+          </button>
+        </div>
+      </div>
+      <div
+        style={{
+          flex: "1",
+          padding: "1.5rem 1.8rem 1.5rem 1rem",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+          }}
+        >
+          <button
+            style={{
+              border: "none",
+              background: "none",
+              padding: "0",
+            }}
+            onClick={() => {
+              setConfirmBox2(false);
+              setConfirmBox(true);
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 6L18.7742 18.7742"
+                stroke="#14142B"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 18.7734L18.7742 5.99924"
+                stroke="#14142B"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.5rem",
+          }}
+        >
+          <p>
+            <span>Registration date:</span>
+            <span
+              style={{
+                marginLeft: "0.7rem",
+              }}
+            >
+              {currentMember?.created_at ? currentMember.created_at : "Nil"}
+            </span>
+          </p>
+          <p>
+            <span>Subscription plan:</span>
+            <span
+              style={{
+                marginLeft: "0.7rem",
+              }}
+            >
+              {currentMember?.plan ? currentMember.plan : "Nil"}
+            </span>
+          </p>
+          <p>
+            <span>Email:</span>
+            <span
+              style={{
+                marginLeft: "0.7rem",
+              }}
+            >
+              {currentMember?.email ? currentMember.email : "Nil"}
+            </span>
+          </p>
+          <p>
+            <span>Phone number:</span>
+            <span
+              style={{
+                marginLeft: "0.7rem",
+              }}
+            >
+              {currentMember?.phone ? currentMember.phone : "Nil"}
+            </span>
+          </p>
+          <p>
+            <span>Mentorship Sessions:</span>
+            <span
+              style={{
+                marginLeft: "0.7rem",
+              }}
+            >
+              {currentMember?.created_at ? currentMember.created_at : "Nil"}
+            </span>
+          </p>
+          <p>
+            <span
+              style={{
+                fontWeight: "700",
+              }}
+            >
+              Bio
+            </span>
+            <span
+              style={{
+                marginTop: "1rem",
+                display: "block",
+                fontWeight: "400",
+              }}
+            >
+              {currentMember?.aboutMe ? currentMember.aboutMe : "Nil"}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
 

@@ -2,19 +2,25 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import SearchComponent from "./SearchComponent";
 
-const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
+const AllMembers = ({
+  mobileAnalytics,
+  setConfirmBox,
+  setConfirmBox2,
+  membersCardNumber,
+  setCurrentMember,
+}) => {
   const [allMembers, setAllmembers] = useState([]);
   const [usersLength, setUsersLength] = useState(0);
-  const [userType, setUserType] = useState('');
-  
+  const [userType, setUserType] = useState("");
+
   useEffect(() => {
-    if(membersCardNumber === 1) {
+    if (membersCardNumber === 1) {
       setUsersLength(mobileAnalytics?.allUser.length);
       setUserType("Total members");
-    } else if(membersCardNumber === 2) {
+    } else if (membersCardNumber === 2) {
       setUsersLength(mobileAnalytics?.partnerOrBusinessFounder.length);
       setUserType("Partners");
-    } else if(membersCardNumber === 3) {
+    } else if (membersCardNumber === 3) {
       setUsersLength(mobileAnalytics?.freeMembers.length);
       setUserType("Founderly members");
     }
@@ -26,14 +32,13 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
         const response = await axios.post(
           "https://9jadelivery.com/femaletechMobile/public/api/analytics"
         );
-        if(membersCardNumber === 1){
+        if (membersCardNumber === 1) {
           setAllmembers(response.data?.allUser);
-        }else if(membersCardNumber === 2){
+        } else if (membersCardNumber === 2) {
           setAllmembers(response.data?.partnerOrBusinessFounder);
-        }else if(membersCardNumber === 3){
+        } else if (membersCardNumber === 3) {
           setAllmembers(response.data?.freeMembers);
         }
-      
       } catch (error) {}
     };
 
@@ -46,11 +51,11 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
         "https://9jadelivery.com/femaletechMobile/public/api/analytics"
       );
       if (response.data) {
-        if(membersCardNumber === 1){
+        if (membersCardNumber === 1) {
           setAllmembers(response.data?.allUser);
-        }else if(membersCardNumber === 2){
+        } else if (membersCardNumber === 2) {
           setAllmembers(response.data?.partnerOrBusinessFounder);
-        }else if(membersCardNumber === 3){
+        } else if (membersCardNumber === 3) {
           setAllmembers(response.data?.freeMembers);
         }
       }
@@ -58,7 +63,6 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
       // Handle error
     }
   };
-
 
   return (
     <div
@@ -169,7 +173,7 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
         <SearchComponent
           allUsers={allMembers}
           setAllUsers={setAllmembers}
-          membersCardNumber = {membersCardNumber}
+          membersCardNumber={membersCardNumber}
           fetchMembers={fetchMembers}
         />
       </div>
@@ -210,7 +214,15 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
         </thead>
         <tbody>
           {allMembers.map((item, index) => {
-            return <TableRow member={item} key={index} />;
+            return (
+              <TableRow
+                key={index}
+                member={item}
+                setConfirmBox={setConfirmBox}
+                setConfirmBox2={setConfirmBox2}
+                setCurrentMember={setCurrentMember}
+              />
+            );
           })}
         </tbody>
       </table>
@@ -218,7 +230,26 @@ const AllMembers = ({ mobileAnalytics, setConfirmBox, membersCardNumber }) => {
   );
 };
 
-const TableRow = ({ member }) => {
+const TableRow = ({
+  member,
+  setConfirmBox,
+  setConfirmBox2,
+  setCurrentMember,
+}) => {
+  const fetchUserProfile = async (id) => {
+    try {
+      const response = await axios.get(
+        `https://9jadelivery.com/femaletechMobile/public/api/getUserProfile`, 
+        {
+          params: {
+            userId: id
+          }
+        }
+      );
+      setCurrentMember(response.data);
+    } catch (error) {}
+  };
+
   let firstLetter = member.fullName?.charAt(0);
   let memberPicture;
 
@@ -300,8 +331,19 @@ const TableRow = ({ member }) => {
             alignItems: "center",
           }}
         >
-          {memberPicture}
-          {member.fullName}
+          <span>{memberPicture}</span>
+          <span
+            style={{
+              cursor: "pointer",
+            }}
+            onClick={() => {
+              setConfirmBox(false);
+              setConfirmBox2(true);
+              fetchUserProfile(member.id)
+            }}
+          >
+            {member.fullName}
+          </span>
         </div>
       </td>
       <td></td>
@@ -344,14 +386,14 @@ const TableRow = ({ member }) => {
   );
 };
 
-const ToggleSwitch = ({ member }) => {
+export const ToggleSwitch = ({ member }) => {
   const [isOn, setIsOn] = useState(false);
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
   useEffect(() => {
-    if (member.suspended === "0") {
+    if (member.suspended === 0) {
       setIsOn(false);
-    } else if (member.suspended === "1") {
+    } else if (member.suspended === 1) {
       setIsOn(true);
     }
   }, [member.suspended]);
@@ -361,11 +403,11 @@ const ToggleSwitch = ({ member }) => {
       setToggleIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/suspendMember",
-        { userId: id, status: !isOn } 
+        { userId: id, status: !isOn }
       );
 
       if (response.data && response.data.code === 200) {
-        setIsOn(!isOn); 
+        setIsOn(!isOn);
         setToggleIsLoading(false);
       } else {
         console.log("Failed to toggle suspension: ", response.data);
@@ -383,7 +425,9 @@ const ToggleSwitch = ({ member }) => {
       onClick={() => !toggleIsLoading && handleToggle(member.id)}
       style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
     >
-      <div className={`slider members-slider ${isOn ? "suspend-member" : ""}`} />
+      <div
+        className={`slider members-slider ${isOn ? "suspend-member" : ""}`}
+      />
     </div>
   );
 };

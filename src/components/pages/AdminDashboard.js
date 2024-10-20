@@ -177,6 +177,8 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
           isActive={isActive}
           confirmBox={confirmBox}
           setConfirmBox={setConfirmBox}
+          confirmBox2={confirmBox2}
+          setConfirmBox2={setConfirmBox2}
           setMenu2Active={setMenu2Active}
           menu2Active={menu2Active}
         />
