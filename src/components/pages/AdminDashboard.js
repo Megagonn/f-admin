@@ -181,6 +181,8 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
           setConfirmBox2={setConfirmBox2}
           setMenu2Active={setMenu2Active}
           menu2Active={menu2Active}
+          mentorReviews={mentorReviews}
+          setMentorReviews={setMentorReviews}
         />
       )}
       {isActive === 2 && (

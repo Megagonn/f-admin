@@ -928,6 +928,11 @@ table.recent-actions {
   width: 100%;
 }
 
+table.all-notification {
+  font-size: 1.3rem;
+  font-family: Raleway, sans-serif;
+}
+
 table.recent-actions thead {
   border: none;
 }
@@ -939,9 +944,14 @@ table.recent-actions th {
   padding: 0.5rem 0;
 }
 
+table.all-notification th {
+  font-size: 1.3rem;
+}
+
 table.recent-actions td {
-  padding: 1rem 0;
+  padding: 0.9rem 0;
   font-weight: 500;
+  vertical-align: middle;
 }
 
 table.all-members th {

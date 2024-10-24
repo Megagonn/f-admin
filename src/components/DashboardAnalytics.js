@@ -4,6 +4,7 @@ import { ErrorMessage, Loader } from "./AdminStructure1.js";
 import Topographic from "../assets/images/topographic.png";
 import Team from "../assets/images/team.png";
 import AllMembers, { ToggleSwitch } from "./AllMembers.js";
+import AllNotifications from "./AllNotifications.js";
 
 export const DashboardAnalytics = ({
   setIsActive,
@@ -13,6 +14,8 @@ export const DashboardAnalytics = ({
   menu2Active,
   confirmBox2,
   setConfirmBox2,
+  mentorReviews,
+  setMentorReviews,
 }) => {
   const [mobileAnalytics, setMoblieAnalytics] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -23,6 +26,8 @@ export const DashboardAnalytics = ({
   const [currentMember, setCurrentMember] = useState({});
   const [byPass, setByPass] = useState(false);
   const [membersCardNumber, setMembersCardNumber] = useState(1);
+  // const [seeAllNotifications, setSeeAllNotifications] = useState(false);
+
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -402,6 +407,7 @@ export const DashboardAnalytics = ({
                     <Button
                       color={"#2c2c2cd6"}
                       text={"See all notifications"}
+                      setMentorReviews={setMentorReviews}
                     />
                   </div>
                   <table className="recent-actions">
@@ -440,36 +446,94 @@ export const DashboardAnalytics = ({
                       </tr>
                     </thead>
                     <tbody>
-                      {recentActions?.map((item, index) => (
-                        <tr key={index}>
-                          <td
-                            style={{
-                              paddingLeft: "1.2rem",
-                            }}
-                          >
-                            {item.fullName}
-                          </td>
-                          <td></td>
-                          <td>{item.what}</td>
-                          <td></td>
-                          <td
-                            style={{
-                              fontSize: "1.2rem",
-                            }}
-                          >
-                            {item.amount}
-                          </td>
-                          <td></td>
-                          <td
-                            style={{
-                              color: "#C30532",
-                              fontWeight: "500",
-                            }}
-                          >
-                            {item.status}
-                          </td>
-                        </tr>
-                      ))}
+                      {recentActions?.map((item, index) => {
+                        let firstLetter = item?.fullName?.charAt(0);
+                        let userPicture;
+
+                        if (item?.picture?.includes("images")) {
+                          userPicture = (
+                            <div
+                              style={{
+                                width: "120%",
+                              }}
+                            >
+                              <img
+                                style={{
+                                  width: "100%",
+                                  height: "2rem",
+                                  borderRadius: "50%",
+                                  objectFit: "cover",
+                                }}
+                                src={item.picture}
+                                alt="User"
+                              />
+                            </div>
+                          );
+                        } else {
+                          userPicture = (
+                            <div
+                              style={{
+                                background: "#c30532",
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                borderRadius: "50%",
+                                height: "1.9rem",
+                                width: "1.9rem",
+                              }}
+                            >
+                              <p
+                                style={{
+                                  color: "#ffffff",
+                                  fontSize: "0.8rem",
+                                }}
+                              >
+                                {firstLetter}
+                              </p>
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <tr key={index}>
+                            <td
+                              style={{
+                                paddingLeft: "0.8rem",
+                              }}
+                            >
+                              <div
+                                style={{
+                                  display: "flex",
+                                  gap: "1rem",
+                                  alignItems: "center",
+                                }}
+                              >
+                                <span>{userPicture}</span>
+                                <span>{item.fullName}</span>
+                              </div>
+                            </td>
+                            <td></td>
+                            <td>{item.what}</td>
+                            <td></td>
+                            <td
+                              style={{
+                                fontSize: "1.2rem",
+                              }}
+                            >
+                              {item.amount}
+                            </td>
+                            <td></td>
+                            <td
+                              style={{
+                                color: "#C30532",
+                                fontWeight: "500",
+                              }}
+                            >
+                              {item.status}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -617,6 +681,7 @@ export const DashboardAnalytics = ({
               setConfirmBox2={setConfirmBox2}
             />
           )}
+          {mentorReviews && <AllNotifications setMentorReviews={setMentorReviews} />}
         </>
       )}
     </>
@@ -768,7 +833,7 @@ const Event = ({ image, title, date, time, currency, amount }) => {
   );
 };
 
-const Button = ({ color, text, setIsActive, isActiveNumber }) => {
+const Button = ({ color, text, setIsActive, isActiveNumber, setMentorReviews }) => {
   return (
     <button
       style={{
@@ -776,7 +841,7 @@ const Button = ({ color, text, setIsActive, isActiveNumber }) => {
         alignItems: "center",
         gap: "0.5rem",
       }}
-      onClick={() => setIsActive(isActiveNumber)}
+      onClick={() => {text==="See all notifications" ? setMentorReviews(true): setIsActive(isActiveNumber)}}
     >
       <span
         style={{
@@ -896,7 +961,7 @@ const MemberInformation = ({
           <h3
             style={{
               fontSize: "1.75rem",
-              textAlign:"center"
+              textAlign: "center",
             }}
           >
             {currentMember.fullName}
@@ -963,12 +1028,16 @@ const MemberInformation = ({
                 fill="#009B81"
               />
             </svg>
-            <span  style={{
-              color: "#009B81",
-              textTransform:"none",
-              fontSize:"1.1rem",
-              letterSpacing:"0"
-            }}>Send user a message</span>
+            <span
+              style={{
+                color: "#009B81",
+                textTransform: "none",
+                fontSize: "1.1rem",
+                letterSpacing: "0",
+              }}
+            >
+              Send user a message
+            </span>
           </button>
         </div>
       </div>
@@ -1073,7 +1142,9 @@ const MemberInformation = ({
                 marginLeft: "0.7rem",
               }}
             >
-              {currentMember?.created_at ? currentMember.created_at : "Nil"}
+              {currentMember?.mentorshipSession
+                ? currentMember.mentorshipSession.length
+                : 0}
             </span>
           </p>
           <p>
