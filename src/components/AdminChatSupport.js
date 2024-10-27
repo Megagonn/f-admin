@@ -71,6 +71,7 @@ const AdminChatSupport = ({isActive}) => {
         );
         if (response.data) {
           setAllUsers(response.data);
+          console.log(response.data)
         }
         setIsLoading(false);
       } catch (error) {

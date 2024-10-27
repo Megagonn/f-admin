@@ -679,6 +679,7 @@ export const DashboardAnalytics = ({
               currentMember={currentMember}
               setConfirmBox={setConfirmBox}
               setConfirmBox2={setConfirmBox2}
+              setIsActive={setIsActive}
             />
           )}
           {mentorReviews && <AllNotifications setMentorReviews={setMentorReviews} />}
@@ -879,6 +880,7 @@ const MemberInformation = ({
   currentMember,
   setConfirmBox,
   setConfirmBox2,
+  setIsActive
 }) => {
   let firstLetter = currentMember?.fullName?.charAt(0);
   let memberPicture;
@@ -1015,6 +1017,7 @@ const MemberInformation = ({
               alignItems: "center",
               gap: "0.7rem",
             }}
+            onClick={()=>setIsActive(7)}
           >
             <svg
               width="15"
