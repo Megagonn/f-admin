@@ -5,12 +5,12 @@ import Topographic from "../assets/images/topographic.png";
 import Team from "../assets/images/team.png";
 import AllMembers, { ToggleSwitch } from "./AllMembers.js";
 import AllNotifications from "./AllNotifications.js";
+import PieChart from "./PieChart.js";
 
 export const DashboardAnalytics = ({
   setIsActive,
   confirmBox,
   setConfirmBox,
-  setMenu2Active,
   menu2Active,
   confirmBox2,
   setConfirmBox2,
@@ -22,11 +22,10 @@ export const DashboardAnalytics = ({
   const [errorMessage, setErrorMessage] = useState("");
   const [recentActions, setRecentActions] = useState([]);
   const [events, setEvents] = useState([]);
-  const [menu2Activee, setMenu2Activee] = useState(menu2Active);
   const [currentMember, setCurrentMember] = useState({});
-  const [byPass, setByPass] = useState(false);
   const [membersCardNumber, setMembersCardNumber] = useState(1);
-  // const [seeAllNotifications, setSeeAllNotifications] = useState(false);
+  const [locations, setLocations] = useState([]);
+  const [values, setValues] = useState([]);
 
 
   useEffect(() => {
@@ -37,7 +36,10 @@ export const DashboardAnalytics = ({
           "https://9jadelivery.com/femaletechMobile/public/api/analytics"
         );
         setMoblieAnalytics(response.data);
+    
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
+        setLocations(response.data.countries.map(country => country.location));
+        setValues(response.data.countries.map(country => country.value));
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -63,24 +65,6 @@ export const DashboardAnalytics = ({
     fetchEvents();
   }, [setIsLoading, setErrorMessage]);
 
-  useEffect(() => {
-    // console.log(byPass)
-    if (byPass === true) {
-      setIsActive(10);
-    }
-  }, [byPass, setMenu2Activee, menu2Activee, setIsActive]);
-
-  useEffect(() => {
-    setTimeout(() => {
-      if (byPass === true) {
-        setMenu2Active(2);
-      }
-    }, 2000);
-  }, [byPass, setMenu2Active]);
-
-  const handleApprovedMentors = () => {
-    setByPass(() => true);
-  };
 
   return (
     <>
@@ -278,7 +262,7 @@ export const DashboardAnalytics = ({
                       padding: "0.8rem 3rem 1rem 1rem",
                       borderRadius: "4px",
                     }}
-                    onClick={() => handleApprovedMentors()}
+                    onClick={() => setIsActive(10)}
                   >
                     <span>
                       <svg
@@ -586,12 +570,12 @@ export const DashboardAnalytics = ({
                   </div>
                   <div
                     style={{
-                      backgroundColor: "#FFFFFF",
-                      color: "#FFFFFF",
                       borderRadius: "100%",
                       width: "38%",
                     }}
-                  ></div>
+                  >
+                    <PieChart locations={locations} values={values}/>
+                  </div>
                 </div>
               </div>
             </div>
