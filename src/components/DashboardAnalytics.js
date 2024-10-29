@@ -36,7 +36,6 @@ export const DashboardAnalytics = ({
           "https://9jadelivery.com/femaletechMobile/public/api/analytics"
         );
         setMoblieAnalytics(response.data);
-    
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
         setLocations(response.data.countries.map(country => country.location));
         setValues(response.data.countries.map(country => country.value));

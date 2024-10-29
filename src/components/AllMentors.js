@@ -478,9 +478,9 @@ const ToggleSwitch = ({ mentor }) => {
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
   useEffect(() => {
-    if (mentor.suspended === 0) {
+    if (mentor.suspended === 0 || mentor.suspended === "0") {
       setIsOn(false);
-    } else if (mentor.suspended === 1) {
+    } else if (mentor.suspended === 1 || mentor.suspended === "1") {
       setIsOn(true);
     }
   }, [mentor.suspended]);

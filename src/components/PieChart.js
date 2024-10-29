@@ -26,6 +26,7 @@ const PieChart = ({ locations, values }) => {
         backgroundColor: backgroundColors,
         hoverBackgroundColor: backgroundColors,
         borderColor: "#c30532",
+        borderWidth: 1,
       },
     ],
   };

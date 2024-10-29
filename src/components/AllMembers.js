@@ -64,6 +64,33 @@ const AllMembers = ({
     }
   };
 
+  const exportToCSV = () => {
+    // Define the headers
+    const headers = ["Name", "Email", "Profile", "Status"];
+
+    // Map the data to CSV format
+    const rows = allMembers.map((member) => [
+      member.fullName,
+      member.email,
+      member.whatDoYouDo || "Nill",
+      member.suspended === "0" || member.suspended === 0 || member.suspended === null ? "Active" : "Suspended",
+    ]);
+
+    // Create the CSV content
+    let csvContent = headers.join(",") + "\n";
+    csvContent += rows.map((row) => row.join(",")).join("\n");
+
+    // Create a Blob from the CSV content and download it
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `${userType}-List.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div
       style={{
@@ -117,6 +144,7 @@ const AllMembers = ({
               textTransform: "none",
               fontSize: "1rem",
             }}
+            onClick={exportToCSV}
           >
             <svg
               width="12"
@@ -239,11 +267,11 @@ const TableRow = ({
   const fetchUserProfile = async (id) => {
     try {
       const response = await axios.get(
-        `https://9jadelivery.com/femaletechMobile/public/api/getUserProfile`, 
+        `https://9jadelivery.com/femaletechMobile/public/api/getUserProfile`,
         {
           params: {
-            userId: id
-          }
+            userId: id,
+          },
         }
       );
       setCurrentMember(response.data);
@@ -339,7 +367,7 @@ const TableRow = ({
             onClick={() => {
               setConfirmBox(false);
               setConfirmBox2(true);
-              fetchUserProfile(member.id)
+              fetchUserProfile(member.id);
             }}
           >
             {member.fullName}
@@ -391,13 +419,13 @@ export const ToggleSwitch = ({ member }) => {
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
   useEffect(() => {
-    if (member.suspended === 0) {
+    if (member.suspended === 0 || member.suspended === "0") {
       setIsOn(false);
-    } else if (member.suspended === 1) {
+    } else if (member.suspended === 1 || member.suspended === "1") {
       setIsOn(true);
     }
   }, [member.suspended]);
-
+  
   const handleToggle = async (id) => {
     try {
       setToggleIsLoading(true);
