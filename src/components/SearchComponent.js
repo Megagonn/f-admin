@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import axios from "axios";
 import SearchIcon from "../assets/icons/search.svg";
 
-const SearchComponent = ({ allUsers, setAllUsers }) => {
+const SearchComponent = ({ allUsers, setAllUsers, isActive, fetchMembers }) => {
   const [searchQuery, setSearchQuery] = useState("");
+
 
   const fetchUsers = async () => {
     try {
@@ -27,12 +28,16 @@ const SearchComponent = ({ allUsers, setAllUsers }) => {
 
   const handleBackspacePress = (event) => {
     if (event.keyCode === 8 || event.key === "Backspace") {
-      fetchUsers();
+      if (isActive === 7) {
+        fetchUsers();
+      } else {
+        fetchMembers();
+      }
     }
   };
 
   const filterData = (query) => {
-    const filtered = allUsers.filter((item) => {
+    const filtered = allUsers?.filter((item) => {
       if (item.fullName && typeof item.fullName === "string") {
         return item.fullName.toLowerCase().includes(query.toLowerCase());
       }

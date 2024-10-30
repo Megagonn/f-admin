@@ -4,9 +4,15 @@
 
 .side-bar {
   border-right: 2px solid #d4d4d4;
+  /* width: 16%; */
   width: 21.5rem;
   padding: 2.8rem 3rem 0 2rem;
+  height: 67rem;
+  overflow: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none; 
 }
+
 
 .side-bar h4 {
   font-weight: 500;
@@ -61,14 +67,19 @@
 }
 
 .main-content {
-  flex: 1;
+  width: 84%;
+  height: 67rem;
+  overflow: scroll;
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .admin header,
 .admin header,
 .admin header > div:nth-of-type(2),
 .admin header > div:nth-of-type(2) > div:nth-of-type(1),
-.admin header > div:nth-of-type(2) > div:nth-of-type(3) {
+.admin header > div:nth-of-type(2) > div:nth-of-type(3),
+.all-members .search {
   display: flex;
   align-items: center;
 }
@@ -92,7 +103,8 @@
 }
 
 .admin header .notification,
-header .search {
+header .search,
+.all-members .search {
   box-shadow: 2px 0px 20px 0px #00000010;
   border-radius: 8px;
 }
@@ -107,12 +119,17 @@ header .search {
 }
 
 .admin header input,
-.chat-support input {
+.chat-support input,
+.all-members input {
   width: 47rem;
   border: none;
   outline: none;
   background: none;
   border-radius: 8px;
+}
+
+.all-members input {
+  width: 66rem;
 }
 
 header .search {
@@ -122,9 +139,19 @@ header .search {
   height: 4rem;
 }
 
+.all-members .search {
+  box-shadow: 2px 0px 20px 0px #00000010;
+  padding: 0 1rem 0 2rem;
+  height: 3.5rem;
+}
+
 .admin header .search img,
 .chat-support .search img {
   width: 4%;
+}
+
+.all-members .search img {
+  width: 3%;
 }
 
 table {
@@ -838,7 +865,17 @@ ul.resource-page {
   font-size: 1.2rem;
 }
 
-/* Spinner */
+.analytics button {
+  background: none;
+  border: none;
+  text-transform: none;
+  font-family: "Raleway", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+/* Login Spinner */
 .spinner {
   border: 4px solid rgba(0, 0, 0, 0.1);
   border-left-color: #ffffff;
@@ -853,26 +890,95 @@ ul.resource-page {
   width: 42px;
   height: 18px;
   border-radius: 15px;
-  background-color: #d1d1d1b4;
+  background-color: #d4d4d4;
   position: relative;
   cursor: pointer;
   transition: background-color 0.2s;
+}
+
+.members-switch {
+  width: 25px;
+  height: 10px;
 }
 
 .toggle-switch .slider {
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: #5a5a5a;
   position: absolute;
   top: -3px;
   left: 3px;
   transition: all 0.2s;
 }
 
+.toggle-switch .members-slider {
+  width: 14px;
+  height: 14px;
+  top: -2px;
+  left: 1px;
+}
+
 .toggle-switch .slider.suspend-mentor {
   left: 18px;
   background-color: #c30532;
+}
+
+.members-switch .slider.suspend-member {
+  left: 11px;
+  background-color: #c30532;
+}
+
+table.recent-actions {
+  font-size: 1rem;
+  text-align: left;
+  border-collapse: collapse;
+  margin-top: 1.2rem;
+  width: 100%;
+}
+
+table.all-notification {
+  font-size: 1.3rem;
+  font-family: Raleway, sans-serif;
+}
+
+table.recent-actions thead {
+  border: none;
+}
+
+table.recent-actions th {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 0.5rem 0;
+}
+
+table.all-notification th {
+  font-size: 1.3rem;
+}
+
+table.recent-actions td {
+  padding: 0.9rem 0;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+table.all-members th {
+  font-size: 1.3rem;
+  letter-spacing: 0.1rem;
+  padding-bottom: 2rem;
+}
+
+table.all-members,
+.member-info p {
+  font-size: 1.3rem;
+  font-family: Raleway, sans-serif;
+}
+
+.member-info p > span:nth-of-type(2) {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #212529;
 }
 
 @keyframes spin {

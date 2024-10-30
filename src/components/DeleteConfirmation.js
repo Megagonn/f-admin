@@ -27,7 +27,7 @@ const DeleteConfirmation = ({
         await axiosInstance.post(api, { planId: id });
         setEditMode(false);
         setConfirmBox2(false);
-        if (isActive === 1 && menu2Active === 1) {
+        if (isActive === 2 && menu2Active === 1) {
           setMenu2Active(2);
         } else {
           setMenu2Active(menuLength);

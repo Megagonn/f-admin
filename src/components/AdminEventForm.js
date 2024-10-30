@@ -366,7 +366,7 @@ const AdminEventForm = ({
               </label>
               <br />
               <label>
-                Call To Action:
+                Call to action:
                 <input
                   type="text"
                   name="cta"
