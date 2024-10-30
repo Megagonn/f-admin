@@ -11,7 +11,6 @@ export const DashboardAnalytics = ({
   setIsActive,
   confirmBox,
   setConfirmBox,
-  menu2Active,
   confirmBox2,
   setConfirmBox2,
   mentorReviews,
@@ -317,7 +316,7 @@ export const DashboardAnalytics = ({
                       />
                     }
                     counter={mobileAnalytics?.mentorRequests?.length}
-                    buttonText={"Mentor Requests"}
+                    buttonText={"Mentor Application"}
                     setIsActive={setIsActive}
                     isActiveNumber={10}
                   />
