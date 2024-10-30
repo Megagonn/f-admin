@@ -3,6 +3,7 @@ import SearchIcon from "../assets/icons/search.svg";
 import User from "../assets/images/user.png";
 
 const AdminNavbar = () => {
+
   return (
     <header>
       <div>

@@ -178,7 +178,7 @@ const AdminProgrammeForm = ({
         if (Array.isArray(value)) {
           return value.some((item) => item === "");
         }
-        if (key === "picture"|| key === "cta") {
+        if (key === "picture" || key === "cta") {
           return value === null;
         }
         return value === "";
@@ -389,7 +389,7 @@ const AdminProgrammeForm = ({
               </label>
               <br />
               <label>
-                Call To Action:
+                Call to action:
                 <input
                   type="text"
                   name="cta"
@@ -401,7 +401,7 @@ const AdminProgrammeForm = ({
               <br />
               <button
                 type="button"
-                style={{ marginTop: "1rem"}}
+                style={{ marginTop: "1rem" }}
                 className="continue btn2Style"
                 onClick={handleBackBtn}
               >
