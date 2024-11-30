@@ -117,7 +117,7 @@ const MentorshipRequest = ({
                   ? mentorRequest.picture
                   : MentorPlaceholder
               }
-              style={{ width: "100%" }}
+              style={{ width: "100%", height: "111px", objectFit: "cover" }}
               alt="Applicant Cover"
               className="mindfulness-cover"
             />

@@ -449,12 +449,12 @@ export const ToggleSwitch = ({ member }) => {
 
   return (
     <div
-      className="toggle-switch members-switch"
+      className="toggle-switch"
       onClick={() => !toggleIsLoading && handleToggle(member.id)}
       style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
     >
       <div
-        className={`slider members-slider ${isOn ? "suspend-member" : ""}`}
+        className={`slider ${isOn ? "suspend-member" : ""}`}
       />
     </div>
   );
