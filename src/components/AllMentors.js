@@ -101,7 +101,7 @@ const Mentor = ({
                   ? mentor.picture
                   : MentorPlaceholder
               }
-              style={{ width: "100%" }}
+              style={{ width: "100%", height: "111px", objectFit: "cover" }}
               alt="Mentor Cover"
               className="mindfulness-cover"
             />
@@ -248,7 +248,8 @@ const MentorInformation = ({
         style={{
           display: "flex",
           justifyContent: "space-between",
-          padding: "1.6rem 2rem 1.4rem 2rem",
+          alignItems: "center",
+          padding: "1.4rem 2rem 1.2rem",
           borderBottom: "1px solid #D7D7D7",
         }}
       >
