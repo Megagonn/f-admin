@@ -908,15 +908,10 @@ ul.resource-page {
   transition: all 0.2s;
 }
 
-.toggle-switch .slider.suspend-mentor, .toggle-switch .slider.suspend-member {
+.toggle-switch .slider.suspend-mentor, .toggle-switch .slider.suspend-member, .toggle-switch .slider.suspend-club {
   left: 11px;
   background-color: #c30532;
 }
-
-/* .members-switch .slider.suspend-member {
-  left: 11px;
-  background-color: #c30532;
-} */
 
 table.recent-actions {
   font-size: 1rem;

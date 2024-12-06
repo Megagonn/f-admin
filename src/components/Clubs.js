@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
+import MemberPlaceholder from "../assets/images/resource.png";
 
 export const Clubs = ({
   allMentorInfo,
@@ -12,27 +13,6 @@ export const Clubs = ({
   errorMessage,
 }) => {
   const [selectedClubId, setSelectedClubId] = useState(null);
-
-  const handleClubRequests = async (api, email, clubId) => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post(api, {
-        email: email,
-        canAllowClub: true,
-        clubId: clubId,
-      });
-      console.log(response.data);
-      if (response.status === 200) {
-        setIsLoading(false);
-        setAllMentorInfo(false);
-      } else {
-        console.log("Failed to reject mentor: ", response.data);
-      }
-    } catch (error) {
-      setIsLoading(false);
-      console.log(error.message);
-    }
-  };
 
   return (
     <>
@@ -48,15 +28,15 @@ export const Clubs = ({
           {apiData &&
             apiData.length > 0 &&
             apiData.map((item, index) => (
-              <ClubRequest
-                clubRequest={item}
+              <Club
+                club={item}
                 key={index}
                 allMentorInfo={allMentorInfo}
                 setAllMentorInfo={setAllMentorInfo}
                 selectedClubId={selectedClubId}
                 setSelectedClubId={setSelectedClubId}
-                onClubRequests={handleClubRequests}
                 isLoading={isLoading}
+                setIsLoading={setIsLoading}
               />
             ))}
         </ul>
@@ -65,17 +45,15 @@ export const Clubs = ({
   );
 };
 
-const ClubRequest = ({
-  clubRequest,
+const Club = ({
+  club,
   allMentorInfo,
   setAllMentorInfo,
   selectedClubId,
   setSelectedClubId,
-  onClubRequests,
-  isLoading,
 }) => {
   const handleLearnMoreClick = () => {
-    setSelectedClubId(clubRequest.id);
+    setSelectedClubId(club.id);
     setAllMentorInfo(true);
   };
 
@@ -92,8 +70,8 @@ const ClubRequest = ({
         <div style={{ width: "52%", position: "static", padding: "0" }}>
           <img
             src={
-              clubRequest.picture.includes("images")
-                ? clubRequest.picture
+              club.picture.includes("images")
+                ? club.picture
                 : ClubPlaceholder
             }
             style={{
@@ -119,7 +97,7 @@ const ClubRequest = ({
               marginBottom: "0.5rem",
             }}
           >
-            {clubRequest.clubName}
+            {club.clubName}
           </h3>
           <p
             style={{
@@ -128,7 +106,7 @@ const ClubRequest = ({
               color: "#212529",
             }}
           >
-            {clubRequest.clubDescription}
+            {club.clubDescription}
           </p>
 
           <div
@@ -152,11 +130,15 @@ const ClubRequest = ({
               <div style={{ width: "15%" }}>
                 <img
                   src={
-                    clubRequest.adminPicture.includes("images")
-                      ? clubRequest.adminPicture
+                    club.adminPicture.includes("images")
+                      ? club.adminPicture
                       : ClubPlaceholder
                   }
-                  style={{ borderRadius: "100px" }}
+                  style={{
+                    borderRadius: "100px",
+                    height: "3rem",
+                    objectFit: "cover",
+                  }}
                   alt="Applicant Cover"
                   className="mindfulness-cover"
                 />
@@ -169,7 +151,7 @@ const ClubRequest = ({
                     fontWeight: "600",
                   }}
                 >
-                  {clubRequest.adminName}
+                  {club.adminName}
                 </h4>
                 <p
                   style={{
@@ -178,7 +160,7 @@ const ClubRequest = ({
                     lineHeight: "1.25em",
                   }}
                 >
-                  {clubRequest.adminEmail}
+                  {club.adminEmail}
                 </p>
               </div>
             </div>
@@ -186,12 +168,10 @@ const ClubRequest = ({
         </div>
       </li>
 
-      {allMentorInfo && selectedClubId === clubRequest.id && (
+      {allMentorInfo && selectedClubId === club.id && (
         <ClubInformation
-          clubRequest={clubRequest}
+          club={club}
           setAllMentorInfo={setAllMentorInfo}
-          onClubRequests={onClubRequests}
-          isLoading={isLoading}
         />
       )}
     </>
@@ -199,23 +179,47 @@ const ClubRequest = ({
 };
 
 const ClubInformation = ({
-  clubRequest,
+  club,
   setAllMentorInfo,
-  onClubRequests,
-  isLoading,
 }) => {
+  const [clubMembers, setClubMembers] = useState([]);
+  const [memberIsLoading, setMemberIsLoading] = useState(null);
+
+  useEffect(() => {
+    const fetchClubMembers = async () => {
+      setMemberIsLoading(true);
+      try {
+        const response = await axios.get(
+          "https://9jadelivery.com/femaletechMobile/public/api/getClubMembers",
+          {
+            params: {
+              clubId: club.id,
+            },
+          }
+        );
+        setMemberIsLoading(false);
+        setClubMembers(response.data);
+      } catch (error) {
+        setMemberIsLoading(false);
+        console.log(error);
+      }
+    };
+
+    fetchClubMembers();
+  }, [setClubMembers, club.id, setMemberIsLoading]);
+
   return (
     <div
       style={{
         position: "absolute",
-        width: "36rem",
-        height: "41.2rem",
+        width: "38rem",
+        height: "58.2rem",
         borderRadius: "12px",
         background: "#ffffff",
-        padding: "0 2rem 1.8rem 2rem",
         overflow: "auto",
         fontSize: "1.3rem",
         left: "53rem",
+        top: "8rem",
         zIndex: "999",
       }}
     >
@@ -224,7 +228,7 @@ const ClubInformation = ({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "1.4rem 2rem 1.2rem 0",
+          padding: "1.4rem 2rem 1.2rem",
           borderBottom: "1px solid #D7D7D7",
         }}
       >
@@ -237,18 +241,22 @@ const ClubInformation = ({
         >
           Suspend Club
         </p>
-        <ToggleSwitch clubRequest={clubRequest} />
+        <ToggleSwitch club={club} />
       </div>
-      <div
+     <div style={{
+           padding: "0 2rem 1.8rem 2rem",
+        }}>
+     <div
         style={{
           marginBottom: "2.2rem",
+          marginTop: "1.2rem",
         }}
       >
         <div style={{ width: "25%", position: "static", padding: "0" }}>
           <img
             src={
-              clubRequest.picture.includes("images")
-                ? clubRequest.picture
+              club.picture.includes("images")
+                ? club.picture
                 : ClubPlaceholder
             }
             style={{
@@ -269,7 +277,7 @@ const ClubInformation = ({
             marginTop: "1.2rem",
           }}
         >
-          {clubRequest.clubName}
+          {club.clubName}
         </h3>
       </div>
       <div>
@@ -290,7 +298,7 @@ const ClubInformation = ({
             color: "#212529",
           }}
         >
-          {clubRequest.clubDescription}
+          {club.clubDescription}
         </p>
       </div>
       <div
@@ -312,11 +320,15 @@ const ClubInformation = ({
           <div style={{ width: "10%" }}>
             <img
               src={
-                clubRequest.adminPicture.includes("images")
-                  ? clubRequest.adminPicture
+                club.adminPicture.includes("images")
+                  ? club.adminPicture
                   : ClubPlaceholder
               }
-              style={{ borderRadius: "100px" }}
+              style={{
+                borderRadius: "100px",
+                height: "3rem",
+                objectFit: "cover",
+              }}
               alt="Applicant Cover"
               className="mindfulness-cover"
             />
@@ -324,25 +336,29 @@ const ClubInformation = ({
           <div>
             <h4
               style={{
-                fontSize: "1.15rem",
+                fontSize: "1.25rem",
                 lineHeight: "1.3em",
                 fontWeight: "600",
               }}
             >
-              {clubRequest.adminName}
+              {club.adminName}
             </h4>
             <p
               style={{
-                fontSize: "0.9rem",
+                fontSize: "1rem",
                 color: "#828282",
                 lineHeight: "1.25em",
               }}
             >
-              {clubRequest.adminEmail}
+              {club.adminEmail}
             </p>
           </div>
         </div>
       </div>
+      <AllClubMembers
+        membersData={clubMembers}
+        memberIsLoading={memberIsLoading}
+      />
       <div
         style={{
           marginTop: "4rem",
@@ -351,7 +367,6 @@ const ClubInformation = ({
         <button
           style={{
             padding: "0.7rem 1rem",
-            fontSize: "1.4rem",
             background: "#C30532",
             color: "#FFFFFF",
             width: "100%",
@@ -363,67 +378,147 @@ const ClubInformation = ({
           Cancel
         </button>
       </div>
+     </div>
     </div>
   );
 };
 
-const ToggleSwitch = ({ clubRequest }) => {
+const AllClubMembers = ({ membersData, memberIsLoading }) => {
+  return (
+    <div
+      style={{
+        marginTop: "2.8rem",
+      }}
+    >
+      <h5
+        style={{
+          fontSize: "1.2rem",
+          fontWeight: "600",
+          marginBottom: "0.8rem",
+        }}
+      >
+        Members
+      </h5>
+      {memberIsLoading ? (
+        <Loader />
+      ) : (
+        <ul
+          style={{
+            display: "block",
+          }}
+        >
+          {membersData &&
+            membersData.length > 0 &&
+            membersData.map((item, index) => (
+              <ClubMemberItem member={item} key={index} />
+            ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+const ClubMemberItem = ({ member }) => {
+  return (
+    <li
+      style={{
+        display: "flex",
+        alignItems: "center",
+        border: "1px solid #E2E2E2",
+        margin: "1rem 0",
+        padding: "1rem",
+      }}
+    >
+      <div
+        style={{
+          width: "8%",
+          position: "static",
+          padding: "0",
+        }}
+      >
+        <img
+          src={
+            member.picture.includes("images")
+              ? member.picture
+              : MemberPlaceholder
+          }
+          style={{
+            width: "100%",
+            borderRadius: "100px",
+            height: "2.5rem",
+            objectFit: "cover",
+          }}
+          alt="member"
+        />
+      </div>
+      <div>
+        <h6
+          style={{
+            fontSize: "1.15rem",
+            fontWeight: "400",
+            color: "#212529",
+          }}
+        >
+          {member.fullName}
+        </h6>
+        <p
+          style={{
+            fontSize: "0.9rem",
+            color: "#828282",
+          }}
+        >
+          {member.email}
+        </p>
+      </div>
+    </li>
+  );
+};
+
+const ToggleSwitch = ({ club }) => {
   const [isOn, setIsOn] = useState(false);
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
   useEffect(() => {
-    if (clubRequest.suspended === 0 || clubRequest.suspended === "0") {
+    if (club.disable === 0 || club.disable === "0") {
       setIsOn(false);
-    } else if (clubRequest.suspended === 1 || clubRequest.suspended === "1") {
+    } else if (club.disable === 1 || club.disable === "1") {
       setIsOn(true);
     }
-  }, [clubRequest.suspended]);
+  }, [club.disable]);
 
-  const handleToggle = async (userId) => {
-    if (!isOn) {
+  const handleToggle = async (clubId, adminEmail) => { 
       try {
         setToggleIsLoading(true);
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/suspendclubRequest",
-          { userId }
+        const response = await axios.patch(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminDisableClub",
+          {
+            email: adminEmail,             
+            canDisableClub: true,
+            clubId,
+            disable: !isOn
+          }
         );
 
         if (response.data && response.data.code === 200) {
-          setIsOn(true);
+          setIsOn(!isOn);
           setToggleIsLoading(false);
         } else {
-          console.log("Failed to suspend clubRequest: ", response.data);
+          console.log("Failed to toggle suspension: ", response.data);
           setToggleIsLoading(false);
         }
       } catch (error) {
         console.log(error.message);
         setToggleIsLoading(false);
       }
-    } else {
-      try {
-        const response = await axios.post(
-          "https://9jadelivery.com/femaletechMobile/public/api/liftSuspensionOnclubRequest",
-          { userId }
-        );
-
-        if (response.data && response.data.code === 200) {
-          setIsOn(false);
-        } else {
-          console.log("Failed to suspend clubRequest: ", response.data);
-        }
-      } catch (error) {
-        console.log(error.message);
-      }
-    }
   };
 
   return (
     <div
       className="toggle-switch"
-      onClick={() => !toggleIsLoading && handleToggle(clubRequest.userId)}
+      onClick={() => !toggleIsLoading && handleToggle(club.id, club.adminEmail)}
       style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
     >
-      <div className={`slider ${isOn ? "suspend-clubRequest" : ""}`}></div>
+      <div className={`slider ${isOn ? "suspend-club" : ""}`}></div>
     </div>
   );
 };

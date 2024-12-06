@@ -131,7 +131,7 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
       setIsLoading(true);
       const response = await axios.get(url, {
         params: {
-          status: status,
+          status,
         },
       });
       setApiData(response.data);
@@ -2122,6 +2122,8 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
               errorMessage={errorMessage}
               setMenu2Active={setMenu2Active}
               menu2Active={menu2Active}
+              confirmBox={confirmBox}
+              setConfirmBox={setConfirmBox}
             />
           )}
           {menu2Active === 2 && (

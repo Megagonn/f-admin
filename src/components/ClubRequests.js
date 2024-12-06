@@ -10,32 +10,12 @@ export const ClubRequests = ({
   isLoading,
   setIsLoading,
   errorMessage,
+  confirmBox,
+  setConfirmBox,
 }) => {
   const [selectedClubId, setSelectedClubId] = useState(null);
 
-  const handleClubRequests = async (api, email, clubId) => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post(
-        api,
-        {
-          "email":email,
-          "canAllowClub":true,
-          "clubId":clubId
-          }
-      );
-      console.log(response.data);
-      if (response.status === 200) {
-        setIsLoading(false);
-        setAllMentorInfo(false);
-      } else {
-        console.log("Failed to reject mentor: ", response.data);
-      }
-    } catch (error) {
-      setIsLoading(false);
-      console.log(error.message);
-    }
-  };
+
 
   return (
     <>
@@ -58,8 +38,10 @@ export const ClubRequests = ({
                 setAllMentorInfo={setAllMentorInfo}
                 selectedClubId={selectedClubId}
                 setSelectedClubId={setSelectedClubId}
-                onClubRequests={handleClubRequests}
                 isLoading={isLoading}
+                setIsLoading={setIsLoading}
+                confirmBox={confirmBox}
+                setConfirmBox={setConfirmBox}
               />
             ))}
         </ul>
@@ -76,6 +58,9 @@ const ClubRequest = ({
   setSelectedClubId,
   onClubRequests,
   isLoading,
+  confirmBox,
+  setIsLoading,
+  setConfirmBox,
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedClubId(clubRequest.id);
@@ -190,6 +175,30 @@ const ClubRequest = ({
           setAllMentorInfo={setAllMentorInfo}
           onClubRequests={onClubRequests}
           isLoading={isLoading}
+          setSelectedClubId={setSelectedClubId}
+          setConfirmBox={setConfirmBox}
+        />
+      )}
+        {confirmBox && selectedClubId === clubRequest.id && (
+        <AcceptConfirmation
+          clubRequest={clubRequest}
+          setConfirmBox={setConfirmBox}
+          setAllMentorInfo={setAllMentorInfo}
+          onClubRequests={onClubRequests}
+          isLoading = {isLoading}
+          setIsLoading={setIsLoading}
+          setSelectedClubId={setSelectedClubId}
+        />
+      )}
+              {confirmBox && selectedClubId === clubRequest.id && (
+        <RejectConfirmation
+          clubRequest={clubRequest}
+          setConfirmBox={setConfirmBox}
+          setAllMentorInfo={setAllMentorInfo}
+          onClubRequests={onClubRequests}
+          isLoading = {isLoading}
+          setIsLoading={setIsLoading}
+          setSelectedClubId={setSelectedClubId}
         />
       )}
     </>
@@ -201,7 +210,21 @@ const ClubInformation = ({
   setAllMentorInfo,
   onClubRequests,
   isLoading,
+  setConfirmBox,
+  setSelectedClubId
 }) => {
+
+  const handleClubRequestAccept = () => {
+    setAllMentorInfo(false);
+    setConfirmBox(true);
+  };
+
+  const handleClubRequestReject = () => {
+    setAllMentorInfo(false);
+    setConfirmBox(true);
+  };
+
+
   return (
     <div
       style={{
@@ -356,7 +379,7 @@ const ClubInformation = ({
             fontSize: "1.3rem",
           }}
           className="btn2Style"
-          onClick={() => onClubRequests("https://9jadelivery.com/femaletechMobile/public/api/adminAllowedClub", clubRequest.adminEmail, clubRequest.id)}
+          onClick={handleClubRequestAccept}
         >
           Accept
         </button>
@@ -370,7 +393,7 @@ const ClubInformation = ({
             fontSize: "1.3rem",
           }}
           className="btn1Style"
-          onClick={() => onClubRequests("https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedClub", clubRequest.adminEmail, clubRequest.id)}
+          onClick={handleClubRequestReject}
         >
           Reject
         </button>
@@ -378,5 +401,224 @@ const ClubInformation = ({
     </div>
   );
 };
+
+const AcceptConfirmation = ({
+  clubRequest,
+  setAllMentorInfo,
+  setConfirmBox,
+  isLoading,
+  setIsLoading
+}) => {
+
+  const handleAccept = async (api, email, clubId) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedClub",
+        {
+          "email":clubRequest.adminEmail,
+          "canAllowClub":true,
+          "clubId":clubRequest.id
+          }
+      );
+      
+      console.log(response.data);
+      if (response.status === 200) {
+        setIsLoading(false);
+        setAllMentorInfo(false);
+        setConfirmBox(false);
+      } else {
+        console.log("Failed to accept club request: ", response.data);
+      }
+    } catch (error) {
+      setIsLoading(false);
+      console.log(error.message);
+    }
+  };
+
+  const handleConfirmationCancel = () => {
+    setAllMentorInfo(true);
+    setConfirmBox(false);
+  };
+  return (
+    <div
+      style={{
+        position: "absolute",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        width: "43rem",
+        height: "20rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        fontSize: "1.3rem",
+        left: "53rem",
+        pointerEvents: "all",
+        zIndex: 999,
+        gap:"2rem",
+        paddingTop:"1.2rem"
+      }}
+    >
+      <p
+        style={{
+          fontSize: "3rem",
+          textAlign: "center",
+        }}
+      >
+        Are you sure you want to proceed?
+      </p>
+      <div
+        style={{
+          margin: "2.6rem 0",
+          display: "flex",
+          gap: "2rem",
+          justifyContent: "space-between",
+        }}
+      >
+        <button
+          style={{
+            width: "46%",
+            marginLeft: "2rem",
+            fontWeight: "700",
+            background: "none",
+            color: "#c3053c",
+            textTransform: "none",
+            fontSize: "1.2rem",
+          }}
+          onClick={handleConfirmationCancel}
+        >
+          Cancel
+        </button>
+
+        <button
+          style={{
+            marginLeft: "0",
+            marginRight: "2rem",
+            width: "46%",
+            fontWeight: "700",
+            textTransform: "none",
+            fontSize: "1.2rem",
+             cursor: isLoading ? "not-allowed" : "pointer"
+          }}
+          className="btn2Style"
+          onClick={handleAccept}
+        >
+          Proceed
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const RejectConfirmation = ({
+  clubRequest,
+  setAllMentorInfo,
+  setConfirmBox,
+  isLoading,
+  setIsLoading
+}) => {
+
+  const handleReject = async (api, email, clubId) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.post(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedClub",
+        {
+          "email":clubRequest.adminEmail,
+          "canAllowClub":true,
+          "clubId":clubRequest.id
+          }
+      );
+      
+      console.log(response.data);
+      if (response.status === 200) {
+        setIsLoading(false);
+        setAllMentorInfo(false);
+        setConfirmBox(false);
+      } else {
+        console.log("Failed to reject club request: ", response.data);
+      }
+    } catch (error) {
+      setIsLoading(false);
+      console.log(error.message);
+    }
+  };
+
+  const handleConfirmationCancel = () => {
+    setAllMentorInfo(true);
+    setConfirmBox(false);
+  };
+  return (
+    <div
+      style={{
+        position: "absolute",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        width: "43rem",
+        height: "20rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        fontSize: "1.3rem",
+        left: "53rem",
+        pointerEvents: "all",
+        zIndex: 999,
+        gap:"2rem",
+        paddingTop:"1.2rem"
+      }}
+    >
+      <p
+        style={{
+          fontSize: "3rem",
+          textAlign: "center",
+        }}
+      >
+        Are you sure you want to proceed?
+      </p>
+      <div
+        style={{
+          margin: "2.6rem 0",
+          display: "flex",
+          gap: "2rem",
+          justifyContent: "space-between",
+        }}
+      >
+        <button
+          style={{
+            width: "46%",
+            marginLeft: "2rem",
+            fontWeight: "700",
+            background: "none",
+            color: "#c3053c",
+            textTransform: "none",
+            fontSize: "1.2rem",
+          }}
+          onClick={handleConfirmationCancel}
+        >
+          Cancel
+        </button>
+
+        <button
+          style={{
+            marginLeft: "0",
+            marginRight: "2rem",
+            width: "46%",
+            fontWeight: "700",
+            textTransform: "none",
+            fontSize: "1.2rem",
+             cursor: isLoading ? "not-allowed" : "pointer"
+          }}
+          className="btn2Style"
+          onClick={handleReject}
+        >
+          Proceed
+        </button>
+      </div>
+    </div>
+  );
+};
+
 
 export default ClubRequests;
