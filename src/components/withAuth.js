@@ -4,7 +4,7 @@ import { Navigate } from "react-router-dom";
 // HOC that checks if a user is authenticated
 const withAuth = (WrappedComponent) => {
   return (props) => {
-    const isAuthenticated = !!localStorage.getItem("id");
+    const isAuthenticated = !!localStorage.getItem("adminId");
 
     if (!isAuthenticated) {
       return <Navigate to="/" />;
@@ -13,5 +13,6 @@ const withAuth = (WrappedComponent) => {
     return <WrappedComponent {...props} />;
   };
 };
+
 
 export default withAuth;

@@ -32,15 +32,42 @@ import DashboardAnalytics from "../DashboardAnalytics.js";
 import ClubRequests from "../ClubRequests.js";
 import Clubs from "../Clubs.js";
 
-
-const AdminDashboard = () => {
+const AdminDashboard = ({ adminId, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
   const [isOverlay, setIsOverlay] = useState(false);
+
+  useEffect(() => {
+    const storedAdminId = Number(localStorage.getItem("adminId"));
+    const idToUse = adminId ? adminId : storedAdminId;
+
+    if (idToUse) {
+      const handleSuperAdminCheck = async () => {
+        try {
+          const response = await axios.get(
+            "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+            {
+              params: {
+                id: idToUse,
+                year: 2024,
+              },
+            }
+          );
+          if (response.status === 200) {
+            setFinanceBudget(response.data);
+          }
+        } catch (err) {
+          console.error("Error fetching finance budget:", err);
+        }
+      };
+      handleSuperAdminCheck();
+    }
+  }, [adminId, setFinanceBudget]);
 
   return (
     <div className="admin">
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
       <MainContent
+        financeBudget={financeBudget}
         isActive={isActive}
         setIsActive={setIsActive}
         key={isActive}
@@ -65,7 +92,12 @@ const AdminDashboard = () => {
   );
 };
 
-const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
+const MainContent = ({
+  financeBudget,
+  isActive,
+  setIsActive,
+  setIsOverlay,
+}) => {
   const [menu2Active, setMenu2Active] = useState(1);
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -84,7 +116,6 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
   const [isPastEventPictures, setIsPastEventPictures] = useState(false);
   const [eventID, setEventID] = useState("");
   const [currentItem, setCurrentItem] = useState("");
-  // const [approvedMentorsClick, setApprovedMentorsClick] = useState(false);
 
   useEffect(() => {
     if (isActive === 10) {
@@ -104,13 +135,15 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
     } else if (isActive === 13) {
       if (menu2Active === 1) {
         fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs", "Pending"
+          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+          "Pending"
         );
       } else if (menu2Active === 2) {
         fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs", "Approved"
+          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+          "Approved"
         );
-      } 
+      }
     }
   }, [isActive, menu2Active]);
 
@@ -157,16 +190,18 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
             "https://9jadelivery.com/femaletechMobile/public/api/allMentor"
           );
         }
-      }else if (isActive === 13) {
+      } else if (isActive === 13) {
         if (menu2Active === 1) {
           fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs", "Pending"
+            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+            "Pending"
           );
         } else if (menu2Active === 2) {
           fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs", "Approved"
+            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+            "Approved"
           );
-        } 
+        }
       }
     }
   }, [
@@ -212,6 +247,7 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
       <AdminNavbar />
       {isActive === 1 && (
         <DashboardAnalytics
+          financeBudget={financeBudget}
           setIsActive={setIsActive}
           isActive={isActive}
           confirmBox={confirmBox}
@@ -2105,7 +2141,6 @@ const MainContent = ({ isActive, setIsActive, setIsOverlay }) => {
               ),
               title: "Clubs",
             },
-
           ]}
           setMenuLength={setMenuLength}
           setEditMode={setEditMode}

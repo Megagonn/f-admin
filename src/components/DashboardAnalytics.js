@@ -8,6 +8,7 @@ import AllNotifications from "./AllNotifications.js";
 import PieChart from "./PieChart.js";
 
 export const DashboardAnalytics = ({
+  financeBudget,
   setIsActive,
   confirmBox,
   setConfirmBox,
@@ -26,7 +27,6 @@ export const DashboardAnalytics = ({
   const [locations, setLocations] = useState([]);
   const [values, setValues] = useState([]);
 
-
   useEffect(() => {
     const fetchAnalytics = async () => {
       try {
@@ -36,8 +36,10 @@ export const DashboardAnalytics = ({
         );
         setMoblieAnalytics(response.data);
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
-        setLocations(response.data.countries.map(country => country.location));
-        setValues(response.data.countries.map(country => country.value));
+        setLocations(
+          response.data.countries.map((country) => country.location)
+        );
+        setValues(response.data.countries.map((country) => country.value));
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -63,7 +65,6 @@ export const DashboardAnalytics = ({
     fetchEvents();
   }, [setIsLoading, setErrorMessage]);
 
-
   return (
     <>
       {errorMessage && (
@@ -73,6 +74,10 @@ export const DashboardAnalytics = ({
       )}
       {isLoading ? (
         <Loader />
+      ) : financeBudget ? (
+        <div>
+          Okay
+        </div>
       ) : (
         <>
           <div
@@ -572,7 +577,7 @@ export const DashboardAnalytics = ({
                       width: "38%",
                     }}
                   >
-                    <PieChart locations={locations} values={values}/>
+                    <PieChart locations={locations} values={values} />
                   </div>
                 </div>
               </div>
@@ -664,7 +669,9 @@ export const DashboardAnalytics = ({
               setIsActive={setIsActive}
             />
           )}
-          {mentorReviews && <AllNotifications setMentorReviews={setMentorReviews} />}
+          {mentorReviews && (
+            <AllNotifications setMentorReviews={setMentorReviews} />
+          )}
         </>
       )}
     </>
@@ -816,7 +823,13 @@ const Event = ({ image, title, date, time, currency, amount }) => {
   );
 };
 
-const Button = ({ color, text, setIsActive, isActiveNumber, setMentorReviews }) => {
+const Button = ({
+  color,
+  text,
+  setIsActive,
+  isActiveNumber,
+  setMentorReviews,
+}) => {
   return (
     <button
       style={{
@@ -824,7 +837,11 @@ const Button = ({ color, text, setIsActive, isActiveNumber, setMentorReviews }) 
         alignItems: "center",
         gap: "0.5rem",
       }}
-      onClick={() => {text==="See all notifications" ? setMentorReviews(true): setIsActive(isActiveNumber)}}
+      onClick={() => {
+        text === "See all notifications"
+          ? setMentorReviews(true)
+          : setIsActive(isActiveNumber);
+      }}
     >
       <span
         style={{
@@ -862,7 +879,7 @@ const MemberInformation = ({
   currentMember,
   setConfirmBox,
   setConfirmBox2,
-  setIsActive
+  setIsActive,
 }) => {
   let firstLetter = currentMember?.fullName?.charAt(0);
   let memberPicture;
@@ -999,7 +1016,7 @@ const MemberInformation = ({
               alignItems: "center",
               gap: "0.7rem",
             }}
-            onClick={()=>setIsActive(7)}
+            onClick={() => setIsActive(7)}
           >
             <svg
               width="15"
