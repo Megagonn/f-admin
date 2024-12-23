@@ -2,18 +2,18 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-const Logout = ({setAdminId, setFinanceBudget}) => {
+const Logout = ({setAdminDetails, setFinanceBudget}) => {
   const navigate = useNavigate();
 
   useEffect(() => {
     // Clear the token from localStorage
     localStorage.removeItem("adminId");
-    setAdminId("");
+    setAdminDetails("");
     setFinanceBudget("");
 
     // Redirect to login page
     navigate("/");
-  }, [navigate, setAdminId, setFinanceBudget]);
+  }, [navigate, setAdminDetails, setFinanceBudget]);
 
   return null;
 };

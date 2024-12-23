@@ -7,7 +7,8 @@ import "./styles/app.css";
 
 const App = () => {
   const [financeBudget, setFinanceBudget] = useState("");
-  const [adminId, setAdminId] = useState("");
+  // const [adminId, setAdminId] = useState("");
+  const [adminDetails, setAdminDetails] = useState("");
 
   return (
     <BrowserRouter>
@@ -16,8 +17,8 @@ const App = () => {
           path="/"
           element={
             <AdminLogin
-              setAdminId={setAdminId}
-              adminId={adminId}
+            setAdminDetails={setAdminDetails}
+              adminDetails={adminDetails}
             />
           }
         />
@@ -27,7 +28,7 @@ const App = () => {
             <AdminDashboard
               financeBudget={financeBudget}
               setFinanceBudget={setFinanceBudget}
-              adminId={adminId}
+              adminDetails={adminDetails}
             />
           }
         />
@@ -35,7 +36,7 @@ const App = () => {
           path="/logout"
           element={
             <Logout
-              setAdminId={setAdminId}
+            setAdminDetails={setAdminDetails}
               setFinanceBudget={setFinanceBudget}
             />
           }

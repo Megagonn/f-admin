@@ -32,13 +32,13 @@ import DashboardAnalytics from "../DashboardAnalytics.js";
 import ClubRequests from "../ClubRequests.js";
 import Clubs from "../Clubs.js";
 
-const AdminDashboard = ({ adminId, financeBudget, setFinanceBudget }) => {
+const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
   const [isOverlay, setIsOverlay] = useState(false);
 
   useEffect(() => {
     const storedAdminId = Number(localStorage.getItem("adminId"));
-    const idToUse = adminId ? adminId : storedAdminId;
+    const idToUse = adminDetails ? adminDetails.id : storedAdminId;
 
     if (idToUse) {
       const handleSuperAdminCheck = async () => {
@@ -61,12 +61,13 @@ const AdminDashboard = ({ adminId, financeBudget, setFinanceBudget }) => {
       };
       handleSuperAdminCheck();
     }
-  }, [adminId, setFinanceBudget]);
+  }, [adminDetails, setFinanceBudget]);
 
   return (
     <div className="admin">
       <Sidebar isActive={isActive} setIsActive={setIsActive} />
       <MainContent
+        adminDetails={adminDetails}
         financeBudget={financeBudget}
         isActive={isActive}
         setIsActive={setIsActive}
@@ -93,6 +94,7 @@ const AdminDashboard = ({ adminId, financeBudget, setFinanceBudget }) => {
 };
 
 const MainContent = ({
+  adminDetails,
   financeBudget,
   isActive,
   setIsActive,
@@ -244,7 +246,7 @@ const MainContent = ({
 
   return (
     <div className="main-content">
-      <AdminNavbar />
+      <AdminNavbar adminDetails={adminDetails} financeBudget={financeBudget} />
       {isActive === 1 && (
         <DashboardAnalytics
           financeBudget={financeBudget}

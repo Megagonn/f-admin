@@ -6,7 +6,7 @@ import Button from "./Button";
 import Spinner from "./Spinner";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogin = ({ adminId, setAdminId, onSuperAdminCheck}) => {
+const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -28,11 +28,13 @@ const AdminLogin = ({ adminId, setAdminId, onSuperAdminCheck}) => {
   }, [error]);
 
   useEffect(() => {
-    if (adminId) {
+    if (adminDetails) {
       navigate("/dashboard");
-      localStorage.setItem("adminId", adminId);
+      localStorage.setItem("adminId", adminDetails.id);
+      localStorage.setItem("adminName", adminDetails.name);
+      localStorage.setItem("adminPic", adminDetails.picture);
     }
-  }, [adminId, onSuperAdminCheck, navigate]);
+  }, [adminDetails, onSuperAdminCheck, navigate]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -48,7 +50,7 @@ const AdminLogin = ({ adminId, setAdminId, onSuperAdminCheck}) => {
       );
 
       if (response.status === 200 && response.data.id) {
-        setAdminId(response.data.id);
+        setAdminDetails(response.data);
         setLoading(false);
       } else {
         setError(response.data.message || "Login failed. Please try again.");
