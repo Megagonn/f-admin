@@ -249,6 +249,7 @@ const MainContent = ({
       <AdminNavbar adminDetails={adminDetails} financeBudget={financeBudget} />
       {isActive === 1 && (
         <DashboardAnalytics
+        adminDetails={adminDetails}
           financeBudget={financeBudget}
           setIsActive={setIsActive}
           isActive={isActive}

@@ -94,7 +94,7 @@ const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
         "https://9jadelivery.com/femaletechMobile/public/api/adminConfirmToken",
         {
           email,
-          token: "550280",
+          token: "850275",
           newPassword,
         }
       );
