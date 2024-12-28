@@ -1184,7 +1184,7 @@ const Finance = ({ adminDetails }) => {
   const currentBalance = totalRevenue - moneyDisbursed;
 
   // Options for the dropdown
-  const years = [2022, 2023, 2024];
+  const years = [2024, 2023, 2022];
 
   const handleDropdownChange = (e) => {
     setSelectedYear(e.target.value);
