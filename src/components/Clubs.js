@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
-import MemberPlaceholder from "../assets/images/resource.png";
 
 export const Clubs = ({
   allMentorInfo,
@@ -440,7 +439,7 @@ const ClubMemberItem = ({ member }) => {
           src={
             member.picture.includes("images")
               ? member.picture
-              : MemberPlaceholder
+              : ClubPlaceholder
           }
           style={{
             width: "100%",

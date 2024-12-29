@@ -12,6 +12,8 @@ export const ClubRequests = ({
   errorMessage,
   confirmBox,
   setConfirmBox,
+  confirmBox2,
+  setConfirmBox2
 }) => {
   const [selectedClubId, setSelectedClubId] = useState(null);
 
@@ -42,6 +44,8 @@ export const ClubRequests = ({
                 setIsLoading={setIsLoading}
                 confirmBox={confirmBox}
                 setConfirmBox={setConfirmBox}
+                confirmBox2={confirmBox2}
+                setConfirmBox2={setConfirmBox2}
               />
             ))}
         </ul>
@@ -59,8 +63,10 @@ const ClubRequest = ({
   onClubRequests,
   isLoading,
   confirmBox,
+  confirmBox2,
   setIsLoading,
   setConfirmBox,
+  setConfirmBox2,
 }) => {
   const handleLearnMoreClick = () => {
     setSelectedClubId(clubRequest.id);
@@ -177,6 +183,7 @@ const ClubRequest = ({
           isLoading={isLoading}
           setSelectedClubId={setSelectedClubId}
           setConfirmBox={setConfirmBox}
+          setConfirmBox2={setConfirmBox2}
         />
       )}
         {confirmBox && selectedClubId === clubRequest.id && (
@@ -190,10 +197,10 @@ const ClubRequest = ({
           setSelectedClubId={setSelectedClubId}
         />
       )}
-              {confirmBox && selectedClubId === clubRequest.id && (
+              {confirmBox2 && selectedClubId === clubRequest.id && (
         <RejectConfirmation
           clubRequest={clubRequest}
-          setConfirmBox={setConfirmBox}
+          setConfirmBox2={setConfirmBox2}
           setAllMentorInfo={setAllMentorInfo}
           onClubRequests={onClubRequests}
           isLoading = {isLoading}
@@ -208,10 +215,9 @@ const ClubRequest = ({
 const ClubInformation = ({
   clubRequest,
   setAllMentorInfo,
-  onClubRequests,
   isLoading,
   setConfirmBox,
-  setSelectedClubId
+  setConfirmBox2,
 }) => {
 
   const handleClubRequestAccept = () => {
@@ -221,7 +227,7 @@ const ClubInformation = ({
 
   const handleClubRequestReject = () => {
     setAllMentorInfo(false);
-    setConfirmBox(true);
+    setConfirmBox2(true);
   };
 
 
@@ -410,7 +416,7 @@ const AcceptConfirmation = ({
   setIsLoading
 }) => {
 
-  const handleAccept = async (api, email, clubId) => {
+  const handleAccept = async () => {
     try {
       setIsLoading(true);
       const response = await axios.post(
@@ -514,7 +520,7 @@ const AcceptConfirmation = ({
 const RejectConfirmation = ({
   clubRequest,
   setAllMentorInfo,
-  setConfirmBox,
+  setConfirmBox2,
   isLoading,
   setIsLoading
 }) => {
@@ -535,7 +541,7 @@ const RejectConfirmation = ({
       if (response.status === 200) {
         setIsLoading(false);
         setAllMentorInfo(false);
-        setConfirmBox(false);
+        setConfirmBox2(false);
       } else {
         console.log("Failed to reject club request: ", response.data);
       }
@@ -547,7 +553,7 @@ const RejectConfirmation = ({
 
   const handleConfirmationCancel = () => {
     setAllMentorInfo(true);
-    setConfirmBox(false);
+    setConfirmBox2(false);
   };
   return (
     <div

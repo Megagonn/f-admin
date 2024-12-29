@@ -32,6 +32,7 @@ const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
       navigate("/dashboard");
       localStorage.setItem("adminId", adminDetails.id);
       localStorage.setItem("adminName", adminDetails.name);
+      localStorage.setItem("adminEmail", adminDetails.email);
       localStorage.setItem("adminPic", adminDetails.picture);
     }
   }, [adminDetails, onSuperAdminCheck, navigate]);

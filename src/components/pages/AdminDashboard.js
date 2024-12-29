@@ -187,7 +187,6 @@ const MainContent = ({
         },
       });
       setApiData(response.data);
-      console.log(response.data);
       setIsLoading(false);
     } catch (error) {
       setErrorMessage(error.message);
@@ -2191,6 +2190,8 @@ const MainContent = ({
               menu2Active={menu2Active}
               confirmBox={confirmBox}
               setConfirmBox={setConfirmBox}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
             />
           )}
           {menu2Active === 2 && (
@@ -2289,6 +2290,8 @@ const MainContent = ({
               menu2Active={menu2Active}
               confirmBox={confirmBox}
               setConfirmBox={setConfirmBox}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
             />
           )}
         </AdminMenu2>
