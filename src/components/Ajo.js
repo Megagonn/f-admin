@@ -14,6 +14,8 @@ export const Ajo = ({
   setConfirmBox,
   confirmBox2,
   setConfirmBox2,
+  mentorReviews,
+  setMentorReviews,
 }) => {
   const [selectedClubId, setSelectedClubId] = useState(null);
 
@@ -44,6 +46,8 @@ export const Ajo = ({
                 setConfirmBox={setConfirmBox}
                 confirmBox2={confirmBox2}
                 setConfirmBox2={setConfirmBox2}
+                mentorReviews={mentorReviews}
+                setMentorReviews={setMentorReviews}
               />
             ))}
         </ul>
@@ -64,7 +68,11 @@ const AjoItem = ({
   setIsLoading,
   setConfirmBox,
   setConfirmBox2,
+  mentorReviews,
+  setMentorReviews,
 }) => {
+  const [memberVerification, setMemberVerification] = useState("");
+
   const handleLearnMoreClick = () => {
     setSelectedClubId(ajoPending.id);
     setAllMentorInfo(true);
@@ -81,6 +89,8 @@ const AjoItem = ({
   const groupLeader = ajoPending.payoutRound?.find(
     (item) => item.group_leader === true
   );
+
+  const payoutRounds = ajoPending?.payoutRound;
 
   return (
     <>
@@ -401,10 +411,13 @@ const AjoItem = ({
           setAllMentorInfo={setAllMentorInfo}
           groupLeader={groupLeader}
           formattedDate={formattedDate}
+          payoutRounds={payoutRounds}
           isLoading={isLoading}
           setSelectedClubId={setSelectedClubId}
           setConfirmBox={setConfirmBox}
           setConfirmBox2={setConfirmBox2}
+          setMentorReviews={setMentorReviews}
+          setMemberVerification={setMemberVerification}
         />
       )}
       {confirmBox && selectedClubId === ajoPending.id && (
@@ -414,7 +427,6 @@ const AjoItem = ({
           setAllMentorInfo={setAllMentorInfo}
           isLoading={isLoading}
           setIsLoading={setIsLoading}
-          setSelectedClubId={setSelectedClubId}
         />
       )}
       {confirmBox2 && selectedClubId === ajoPending.id && (
@@ -424,7 +436,14 @@ const AjoItem = ({
           setAllMentorInfo={setAllMentorInfo}
           isLoading={isLoading}
           setIsLoading={setIsLoading}
-          setSelectedClubId={setSelectedClubId}
+        />
+      )}
+      {mentorReviews && selectedClubId === ajoPending.id && (
+        <Verification
+          setMentorReviews={setMentorReviews}
+          setAllMentorInfo={setAllMentorInfo}
+          memberVerification={memberVerification}
+          setMemberVerification={setMemberVerification}
         />
       )}
     </>
@@ -435,10 +454,13 @@ const AjoInformation = ({
   ajoPending,
   setAllMentorInfo,
   groupLeader,
+  payoutRounds,
   formattedDate,
   isLoading,
   setConfirmBox,
   setConfirmBox2,
+  setMentorReviews,
+  setMemberVerification,
 }) => {
   const handleAjoPendingAccept = () => {
     setAllMentorInfo(false);
@@ -450,7 +472,11 @@ const AjoInformation = ({
     setConfirmBox2(true);
   };
 
-  const payoutRounds = ajoPending.payoutRound;
+  const handleGLVerification = () => {
+    setMemberVerification(groupLeader);
+    setAllMentorInfo(false);
+    setMentorReviews(true);
+  };
 
   return (
     <div
@@ -725,7 +751,10 @@ const AjoInformation = ({
                   gap: "0.5rem",
                 }}
               >
-                <div style={{ width: "12%" }}>
+                <div
+                  style={{ width: "12%", cursor: "pointer" }}
+                  onClick={handleGLVerification}
+                >
                   <img
                     src={
                       groupLeader.member_picture.includes("images")
@@ -741,7 +770,9 @@ const AjoInformation = ({
                     className="mindfulness-cover"
                   />
                 </div>
-                <p>{groupLeader.member_name}</p>
+                <p style={{ cursor: "pointer" }} onClick={handleGLVerification}>
+                  {groupLeader.member_name}
+                </p>
               </div>
             </div>
             <div
@@ -819,7 +850,14 @@ const AjoInformation = ({
         {payoutRounds &&
           payoutRounds.length > 0 &&
           payoutRounds.map((item, index) => (
-            <PayoutRoundsItem round={item} key={index} num={index + 1} />
+            <PayoutRoundsItem
+              round={item}
+              key={index}
+              num={index + 1}
+              setMentorReviews={setMentorReviews}
+              setAllMentorInfo={setAllMentorInfo}
+              setMemberVerification={setMemberVerification}
+            />
           ))}
       </ul>
       <div
@@ -862,7 +900,13 @@ const AjoInformation = ({
   );
 };
 
-const PayoutRoundsItem = ({ round, num }) => {
+const PayoutRoundsItem = ({
+  round,
+  num,
+  setMentorReviews,
+  setAllMentorInfo,
+  setMemberVerification,
+}) => {
   const dateString = round.payout_date;
   const date = new Date(dateString);
 
@@ -870,6 +914,14 @@ const PayoutRoundsItem = ({ round, num }) => {
 
   // Convert to the desired format
   const formattedPayOutDate = date.toLocaleDateString("en-US", options);
+
+  const handleVerification = () => {
+    if (round) {
+      setMemberVerification(round);
+      setAllMentorInfo(false);
+      setMentorReviews(true);
+    }
+  };
 
   return (
     <div>
@@ -891,7 +943,10 @@ const PayoutRoundsItem = ({ round, num }) => {
               gap: "0.5rem",
             }}
           >
-            <div style={{ width: "14%" }}>
+            <div
+              style={{ width: "14%", cursor: "pointer" }}
+              onClick={handleVerification}
+            >
               <img
                 src={
                   round.member_picture.includes("images")
@@ -907,7 +962,14 @@ const PayoutRoundsItem = ({ round, num }) => {
                 className="mindfulness-cover"
               />
             </div>
-            <p style={{ color: "#343A40", fontSize: "1.3rem" }}>
+            <p
+              style={{
+                color: "#343A40",
+                fontSize: "1.3rem",
+                cursor: "pointer",
+              }}
+              onClick={handleVerification}
+            >
               {round.member_name}
             </p>
           </div>
@@ -950,18 +1012,16 @@ const AcceptConfirmation = ({
   isLoading,
   setIsLoading,
 }) => {
-
   const storedAdminEmail = localStorage.getItem("adminEmail");
   const handleAccept = async () => {
     try {
-      
       setIsLoading(true);
       const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedClub",
+        "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedAjo",
         {
           email: storedAdminEmail,
-          canAllowClub: true,
-          clubId: ajoPending.id,
+          canAllowAjo: true,
+          id: ajoPending.id,
         }
       );
 
@@ -1060,17 +1120,16 @@ const RejectConfirmation = ({
   isLoading,
   setIsLoading,
 }) => {
-
   const storedAdminEmail = localStorage.getItem("adminEmail");
   const handleReject = async () => {
     try {
       setIsLoading(true);
       const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedClub",
+        "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedAjo",
         {
           email: storedAdminEmail,
-          canAllowClub: true,
-          clubId: ajoPending.id,
+          canAllowAjo: true,
+          id: ajoPending.id,
         }
       );
 
@@ -1156,6 +1215,448 @@ const RejectConfirmation = ({
           onClick={handleReject}
         >
           Proceed
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const Verification = ({
+  memberVerification,
+  setMemberVerification,
+  setMentorReviews,
+  setAllMentorInfo,
+}) => {
+  const [faceCheck, setFaceCheck] = useState(false);
+  const [emailCheck, setEmailCheck] = useState(false);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        width: "36rem",
+        height: "46.5rem",
+        borderRadius: "12px",
+        background: "#ffffff",
+        overflow: "auto",
+        fontSize: "1.3rem",
+        left: "53rem",
+        zIndex: "999",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          gap: "1.5rem",
+          alignItems: "center",
+          padding: "1.8rem 1.2rem 1rem",
+          border: "1px solid #D7D7D7",
+        }}
+      >
+        <div style={{ width: "15%" }}>
+          <img
+            src={
+              memberVerification?.member_picture?.includes("images")
+                ? memberVerification.member_picture
+                : ClubPlaceholder
+            }
+            style={{
+              borderRadius: "4px",
+              height: "4rem",
+              objectFit: "cover",
+            }}
+            alt="Applicant Cover"
+            className="mindfulness-cover"
+          />
+        </div>
+        <p style={{ fontSize: "1.6rem", fontWeight: "600" }}>
+          {memberVerification?.member_name}
+        </p>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          margin: "1.8rem 1.2rem 2rem",
+          padding: "1rem 1.2rem",
+          background: "#F1F1F1B2",
+          borderRadius: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.8rem",
+          }}
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M2.0896 0.62207H9.66649C10.0684 0.62207 10.4538 0.781726 10.738 1.06591C11.0222 1.3501 11.1819 1.73555 11.1819 2.13745V9.71434C11.1819 10.1162 11.0222 10.5017 10.738 10.7859C10.4538 11.0701 10.0684 11.2297 9.66649 11.2297H2.0896C1.68769 11.2297 1.30225 11.0701 1.01806 10.7859C0.733874 10.5017 0.574219 10.1162 0.574219 9.71434V2.13745C0.574219 1.73555 0.733874 1.3501 1.01806 1.06591C1.30225 0.781726 1.68769 0.62207 2.0896 0.62207Z"
+              stroke="#495057"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11.1819 8.1986L8.9088 5.92554L6.63574 8.18724M9.66649 11.2294L2.84729 4.41016L0.574219 6.68322"
+              stroke="#495057"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M8.53015 4.031C8.94861 4.031 9.28784 3.69177 9.28784 3.27331C9.28784 2.85485 8.94861 2.51562 8.53015 2.51562C8.11169 2.51562 7.77246 2.85485 7.77246 3.27331C7.77246 3.69177 8.11169 4.031 8.53015 4.031Z"
+              fill="#495057"
+            />
+          </svg>
+          <p
+            style={{
+              color: "#495057",
+            }}
+          >
+            Identity Verification
+          </p>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "4px 6px",
+            background: "#E5F9EE",
+            borderRadius: "4px",
+            height: "2rem",
+          }}
+        >
+          <a
+            href={memberVerification?.profile?.means_of_identity?.front}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: "#00C159", cursor: "pointer" }}
+          >
+            View
+          </a>
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          margin: "1.8rem 1.2rem 2rem",
+          padding: "1rem 1.2rem",
+          background: "#F1F1F1B2",
+          borderRadius: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.8rem",
+          }}
+        >
+          <svg
+            width="12"
+            height="16"
+            viewBox="0 0 12 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10.0027 11.347C10.9275 12.665 11.3697 13.3671 11.1065 13.9326C11.08 13.9892 11.0491 14.0438 11.0137 14.0964C10.6325 14.6619 9.64799 14.6619 7.67895 14.6619H4.07632C2.10728 14.6619 1.12342 14.6619 0.742205 14.0964C0.707426 14.0441 0.676408 13.9893 0.649388 13.9326C0.386185 13.3678 0.828392 12.665 1.75325 11.347M7.53508 6.04319C7.53508 6.48277 7.36046 6.90435 7.04963 7.21518C6.73879 7.52601 6.31722 7.70063 5.87763 7.70063C5.43805 7.70063 5.01648 7.52601 4.70564 7.21518C4.39481 6.90435 4.22019 6.48277 4.22019 6.04319C4.22019 5.60361 4.39481 5.18203 4.70564 4.8712C5.01648 4.56037 5.43805 4.38574 5.87763 4.38574C6.31722 4.38574 6.73879 4.56037 7.04963 4.8712C7.36046 5.18203 7.53508 5.60361 7.53508 6.04319Z"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M6.71086 11.6745C6.48692 11.89 6.18825 12.0103 5.8775 12.0103C5.56674 12.0103 5.26807 11.89 5.04413 11.6745C2.99619 9.69024 0.252124 7.4739 1.59001 4.2558C2.31465 2.51548 4.05165 1.40234 5.8775 1.40234C7.70334 1.40234 9.441 2.51615 10.165 4.2558C11.5015 7.46926 8.7641 9.69687 6.71086 11.6745Z"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <p
+            style={{
+              color: "#495057",
+            }}
+          >
+            Address Verification
+          </p>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "4px 6px",
+            background: "#E5F9EE",
+            borderRadius: "4px",
+            height: "2rem",
+          }}
+        >
+          <a
+            href={memberVerification?.profile?.user_address}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: "#00C159", cursor: "pointer" }}
+          >
+            View
+          </a>
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          margin: "1.8rem 1.2rem 2rem",
+          padding: "1rem 1.2rem",
+          background: "#F1F1F1B2",
+          borderRadius: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.8rem",
+          }}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3.56305 0.71582H2.23709C1.88542 0.71582 1.54816 0.855519 1.2995 1.10418C1.05083 1.35285 0.911133 1.69011 0.911133 2.04178V3.36773M10.1928 0.71582H11.5188C11.8705 0.71582 12.2077 0.855519 12.4564 1.10418C12.705 1.35285 12.8447 1.69011 12.8447 2.04178V3.36773M9.52985 4.03071V5.35667M4.22602 4.03071V5.35667M4.889 9.33454C4.889 9.33454 5.55198 9.99752 6.87794 9.99752C8.20389 9.99752 8.86687 9.33454 8.86687 9.33454M6.87794 4.03071V7.3456H6.21496M3.56305 12.6494H2.23709C1.88542 12.6494 1.54816 12.5097 1.2995 12.2611C1.05083 12.0124 0.911133 11.6751 0.911133 11.3235V9.99752M10.1928 12.6494H11.5188C11.8705 12.6494 12.2077 12.5097 12.4564 12.2611C12.705 12.0124 12.8447 11.6751 12.8447 11.3235V9.99752"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <p
+            style={{
+              color: "#495057",
+            }}
+          >
+            Face Verification
+          </p>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "4px 6px",
+            background: "#E5F9EE",
+            borderRadius: "4px",
+            height: "2rem",
+          }}
+        >
+          {faceCheck ? (
+            memberVerification?.profile?.faceVerification === "verified" ? (
+              <p style={{ color: "#00C159" }}>
+                {memberVerification?.profile?.faceVerification}
+              </p>
+            ) : (
+              <p style={{ color: "#c3053c" }}>
+                {memberVerification?.profile?.faceVerification ||
+                  "Not Verified"}
+              </p>
+            )
+          ) : (
+            <p
+              style={{ color: "#00C159", cursor: "pointer" }}
+              onClick={() => setFaceCheck(true)}
+            >
+              View
+            </p>
+          )}
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          margin: "1.8rem 1.2rem 2rem",
+          padding: "1rem 1.2rem",
+          background: "#F1F1F1B2",
+          borderRadius: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.8rem",
+          }}
+        >
+          <svg
+            width="14"
+            height="11"
+            viewBox="0 0 14 11"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2.23698 0.693359H10.8557C11.3832 0.693359 11.8891 0.902907 12.2621 1.2759C12.6351 1.6489 12.8446 2.1548 12.8446 2.68229V8.6491C12.8446 9.1766 12.6351 9.68249 12.2621 10.0555C11.8891 10.4285 11.3832 10.638 10.8557 10.638H2.23698C1.70948 10.638 1.20359 10.4285 0.830593 10.0555C0.457595 9.68249 0.248047 9.1766 0.248047 8.6491V2.68229C0.248047 2.1548 0.457595 1.6489 0.830593 1.2759C1.20359 0.902907 1.70948 0.693359 2.23698 0.693359ZM2.23698 1.35634C1.90549 1.35634 1.61378 1.46904 1.38837 1.66794L6.54634 5.00272L11.7043 1.66794C11.4789 1.46904 11.1872 1.35634 10.8557 1.35634H2.23698ZM6.54634 5.80492L0.997212 2.20495C0.944174 2.35081 0.911025 2.51655 0.911025 2.68229V8.6491C0.911025 9.00076 1.05072 9.33803 1.29939 9.58669C1.54805 9.83536 1.88532 9.97506 2.23698 9.97506H10.8557C11.2074 9.97506 11.5446 9.83536 11.7933 9.58669C12.042 9.33803 12.1817 9.00076 12.1817 8.6491V2.68229C12.1817 2.51655 12.1485 2.35081 12.0955 2.20495L6.54634 5.80492Z"
+              fill="#343A40"
+              stroke="#343A40"
+              stroke-width="0.397787"
+            />
+          </svg>
+
+          <p
+            style={{
+              color: "#495057",
+            }}
+          >
+            Email Verification
+          </p>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "4px 6px",
+            background: "#E5F9EE",
+            borderRadius: "4px",
+            height: "2rem",
+          }}
+        >
+          {emailCheck ? (
+            memberVerification?.profile?.emailVerification === "verified" ? (
+              <p style={{ color: "#00C159" }}>
+                {memberVerification?.profile?.emailVerification}
+              </p>
+            ) : (
+              <p style={{ color: "#c3053c" }}>
+                {memberVerification?.profile?.emailVerification ||
+                  "Not Verified"}
+              </p>
+            )
+          ) : (
+            <p
+              style={{ color: "#00C159", cursor: "pointer" }}
+              onClick={() => setEmailCheck(true)}
+            >
+              View
+            </p>
+          )}
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          margin: "1.8rem 1.2rem 2rem",
+          padding: "1rem 1.2rem",
+          background: "#F1F1F1B2",
+          borderRadius: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.8rem",
+          }}
+        >
+          <svg
+            width="14"
+            height="16"
+            viewBox="0 0 14 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M4.88965 14.6155C5.12832 14.6155 6.01008 14.2131 6.91173 13.4075M6.91173 13.4075C7.67946 12.7207 8.46045 11.7408 8.86752 10.4686C9.75127 7.70394 4.44744 10.4686 6.21561 12.7724C6.43306 13.0562 6.66709 13.263 6.91173 13.4075ZM6.91173 13.4075C7.97382 14.036 9.21956 13.4712 10.0635 12.8215C10.3221 12.6232 10.4507 12.5238 10.5276 12.5549C10.6045 12.5861 10.6496 12.7631 10.7398 13.1185C11.0275 14.2555 11.8781 15.1731 12.8454 13.6939"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.1827 8.64823V5.26041C12.1827 4.12407 12.1827 3.55656 12.0051 3.10242C11.72 2.37248 11.1153 1.79635 10.3496 1.52453C9.87359 1.35547 9.27691 1.35547 8.08421 1.35547C5.99715 1.35547 4.95362 1.35547 4.1196 1.65182C2.78038 2.12784 1.72293 3.1349 1.22238 4.41246C0.912109 5.20671 0.912109 6.20118 0.912109 8.19011V9.89861C0.912109 11.9591 0.912109 12.9887 1.47431 13.7041C1.63608 13.9105 1.82503 14.0908 2.04116 14.2451C2.28447 14.4181 2.56293 14.5355 2.90104 14.615"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M0.912109 7.98525C0.912109 7.3992 1.14492 6.83715 1.55932 6.42275C1.97372 6.00835 2.53577 5.77554 3.12182 5.77554C3.56336 5.77554 4.0838 5.85245 4.51274 5.73776C4.70017 5.68731 4.87105 5.58849 5.00824 5.45118C5.14543 5.31387 5.24411 5.14291 5.2944 4.95544C5.40909 4.52649 5.33219 4.00606 5.33219 3.56451C5.33236 2.97858 5.56525 2.4167 5.97963 2.00244C6.39401 1.58819 6.95596 1.35547 7.54189 1.35547"
+              stroke="#343A40"
+              stroke-width="0.994467"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <p
+            style={{
+              color: "#495057",
+            }}
+          >
+            Sign agreement
+          </p>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "4px 6px",
+            background: "#E5F9EE",
+            borderRadius: "4px",
+            height: "2rem",
+          }}
+        >
+          <a
+            href={memberVerification?.profile?.signed_Agreement}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: "#00C159", cursor: "pointer" }}
+          >
+            View
+          </a>
+        </div>
+      </div>
+      <div
+        style={{
+          margin: "4rem 2rem 0",
+        }}
+      >
+        <button
+          style={{
+            padding: "0.7rem 1rem",
+            background: "#C30532",
+            color: "#FFFFFF",
+            width: "100%",
+            textTransform: "none",
+            fontSize: "1.3rem",
+          }}
+          onClick={() => {
+            setMemberVerification("");
+            setMentorReviews(false);
+            setAllMentorInfo(true);
+          }}
+        >
+          Cancel
         </button>
       </div>
     </div>

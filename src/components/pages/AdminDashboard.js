@@ -2292,6 +2292,8 @@ const MainContent = ({
               setConfirmBox={setConfirmBox}
               confirmBox2={confirmBox2}
               setConfirmBox2={setConfirmBox2}
+              mentorReviews={mentorReviews}
+              setMentorReviews = {setMentorReviews}
             />
           )}
         </AdminMenu2>
