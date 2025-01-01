@@ -31,7 +31,7 @@ import DeleteConfirmation from "../DeleteConfirmation.js";
 import DashboardAnalytics from "../DashboardAnalytics.js";
 import ClubRequests from "../ClubRequests.js";
 import Clubs from "../Clubs.js";
-import Ajo from "../Ajo.js";
+import PendingAjo from "../PendingAjo.js";
 
 const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
@@ -178,7 +178,7 @@ const MainContent = ({
     }
   };
 
-  const fetchAjo = async (url) => {
+  const fetchPendingAjo = async (url) => {
     try {
       setIsLoading(true);
       const response = await axios.get(url, {
@@ -223,7 +223,7 @@ const MainContent = ({
         }
       }else if (isActive === 14) {
         if (menu2Active === 1) {
-          fetchAjo(
+          fetchPendingAjo(
             "https://9jadelivery.com/femaletechMobile/public/api/getAjo"
           );
         } else if (menu2Active === 2) {
@@ -2279,7 +2279,7 @@ const MainContent = ({
           setCreateFundHer={setCreateFundHer}
         >
           {menu2Active === 1 && (
-            <Ajo
+            <PendingAjo
               allMentorInfo={allMentorInfo}
               setAllMentorInfo={setAllMentorInfo}
               apiData={apiData}

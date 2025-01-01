@@ -3,7 +3,7 @@ import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
 
-export const Ajo = ({
+export const PendingAjo = ({
   allMentorInfo,
   setAllMentorInfo,
   apiData,
@@ -1612,7 +1612,7 @@ const Verification = ({
               color: "#495057",
             }}
           >
-            Sign agreement
+            Signed agreement
           </p>
         </div>
         <div
@@ -1663,4 +1663,4 @@ const Verification = ({
   );
 };
 
-export default Ajo;
+export default PendingAjo;
