@@ -32,6 +32,7 @@ import DashboardAnalytics from "../DashboardAnalytics.js";
 import ClubRequests from "../ClubRequests.js";
 import Clubs from "../Clubs.js";
 import PendingAjo from "../PendingAjo.js";
+import OngoingAjo from "../OngoingAjo.js";
 
 const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
@@ -135,19 +136,7 @@ const MainContent = ({
           "https://9jadelivery.com/femaletechMobile/public/api/allBookedSessions"
         );
       }
-    } else if (isActive === 13) {
-      if (menu2Active === 1) {
-        fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
-          "Pending"
-        );
-      } else if (menu2Active === 2) {
-        fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
-          "Approved"
-        );
-      }
-    }
+    } 
   }, [isActive, menu2Active]);
 
   const fetchMentors = async (url) => {
@@ -183,7 +172,23 @@ const MainContent = ({
       setIsLoading(true);
       const response = await axios.get(url, {
         params: {
-          portal:"web"
+          portal: "web",
+        },
+      });
+      setApiData(response.data);
+      setIsLoading(false);
+    } catch (error) {
+      setErrorMessage(error.message);
+      setIsLoading(false);
+    }
+  };
+
+  const fetchOngoingAndCompletedAjo = async (url, status) => {
+    try {
+      setIsLoading(true);
+      const response = await axios.get(url, {
+        params: {
+          status,
         },
       });
       setApiData(response.data);
@@ -221,15 +226,20 @@ const MainContent = ({
             "Approved"
           );
         }
-      }else if (isActive === 14) {
+      } else if (isActive === 14) {
         if (menu2Active === 1) {
           fetchPendingAjo(
             "https://9jadelivery.com/femaletechMobile/public/api/getAjo"
           );
         } else if (menu2Active === 2) {
-          fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
-            "Approved"
+          fetchOngoingAndCompletedAjo(
+            "https://9jadelivery.com/femaletechMobile/public/api/filterAjo",
+            "Ongoing"
+          );
+        } else if (menu2Active === 3) {
+          fetchOngoingAndCompletedAjo(
+            "https://9jadelivery.com/femaletechMobile/public/api/filterAjo",
+            "Completed"
           );
         }
       }
@@ -2286,14 +2296,28 @@ const MainContent = ({
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               errorMessage={errorMessage}
-              setMenu2Active={setMenu2Active}
-              menu2Active={menu2Active}
               confirmBox={confirmBox}
               setConfirmBox={setConfirmBox}
               confirmBox2={confirmBox2}
               setConfirmBox2={setConfirmBox2}
               mentorReviews={mentorReviews}
-              setMentorReviews = {setMentorReviews}
+              setMentorReviews={setMentorReviews}
+            />
+          )}
+             {menu2Active === 2 && (
+            <OngoingAjo
+              allMentorInfo={allMentorInfo}
+              setAllMentorInfo={setAllMentorInfo}
+              apiData={apiData}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              errorMessage={errorMessage}
+              confirmBox={confirmBox}
+              setConfirmBox={setConfirmBox}
+              confirmBox2={confirmBox2}
+              setConfirmBox2={setConfirmBox2}
+              mentorReviews={mentorReviews}
+              setMentorReviews={setMentorReviews}
             />
           )}
         </AdminMenu2>

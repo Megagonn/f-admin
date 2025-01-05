@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
+import moment from "moment";
 
 export const PendingAjo = ({
   allMentorInfo,
@@ -79,12 +80,7 @@ const AjoItem = ({
   };
 
   const dateString = ajoPending.startDate;
-  const date = new Date(dateString);
-
-  const options = { year: "numeric", month: "long", day: "numeric" };
-
-  // Convert to the desired format
-  const formattedDate = date.toLocaleDateString("en-US", options);
+  const formattedDate = moment(dateString).format("MMMM D, YYYY");
 
   const groupLeader = ajoPending.payoutRound?.find(
     (item) => item.group_leader === true
@@ -1016,7 +1012,7 @@ const AcceptConfirmation = ({
   const handleAccept = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.post(
+      const response = await axios.patch(
         "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedAjo",
         {
           email: storedAdminEmail,
@@ -1124,7 +1120,7 @@ const RejectConfirmation = ({
   const handleReject = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.post(
+      const response = await axios.patch(
         "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedAjo",
         {
           email: storedAdminEmail,

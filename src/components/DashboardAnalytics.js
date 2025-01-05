@@ -1230,19 +1230,19 @@ const Finance = ({ adminDetails }) => {
           </select>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
-          <p style={{ color: "#C30532", fontSize: "2rem",  fontWeight: "700" }}>
+          <p style={{ color: "#C30532", fontSize: "2rem",  fontWeight: "700",marginBottom: "0" }}>
             {financeCurrency + currentBalance.toFixed(0)}
           </p>
           <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Current Balance</p>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
-          <p style={{ color: "#C30532", fontSize: "2rem" }}>
+          <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
             {financeCurrency + moneyDisbursed?.toFixed(0)}
           </p>
           <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Total Money disbursed to Users</p>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
-          <p style={{ color: "#C30532", fontSize: "2rem" }}>
+          <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
             {financeCurrency + totalRevenue?.toFixed(0)}
           </p>
           <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Total Money Revenue</p>
