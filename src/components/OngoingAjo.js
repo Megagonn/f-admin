@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
@@ -114,7 +114,7 @@ const AjoItem = ({
       <li
         style={{
           width: "30rem",
-          height: "27.4rem",
+          height: "27.6rem",
           cursor: "pointer",
           display: "block",
           padding: "1.2rem 0.7rem",
@@ -419,7 +419,7 @@ const AjoItem = ({
                 marginBottom: "0.6rem",
               }}
             >
-             {`${roundsLeft} Out of ${totalRounds} rounds left`}
+              {`${roundsLeft} Out of ${totalRounds} rounds left`}
             </p>
           </div>
 
@@ -525,19 +525,22 @@ const AjoInformation = ({
       <div
         style={{
           display: "flex",
-          justifyContent: "flex-end",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "1.4rem 2rem 1.2rem",
+          borderBottom: "1px solid #D7D7D7",
         }}
       >
-        <button
+        <p
           style={{
-            padding: "0.3rem 0.7rem",
-            fontSize: "1.4rem",
-            background: "none",
+            fontSize: "1.7rem",
+            fontWeight: "600",
+            color: "#212529",
           }}
-          onClick={() => setAllMentorInfo(false)}
         >
-          X
-        </button>
+          Suspend Club
+        </p>
+        <ToggleSwitch ajoPending={ajoPending} />
       </div>
       <div
         style={{
@@ -1688,6 +1691,109 @@ const Verification = ({
           Cancel
         </button>
       </div>
+    </div>
+  );
+};
+
+const ToggleSwitch = ({ ajoPending }) => {
+  const [isOn, setIsOn] = useState(false);
+  const [toggleIsLoading, setToggleIsLoading] = useState(false);
+
+  const storedAdminEmail = localStorage.getItem("adminEmail");
+
+  useEffect(() => {
+    if (ajoPending.status === "Disabled") {
+      setIsOn(true);
+    } else if (
+      ajoPending.status === "Enabled" ||
+      ajoPending.status === "Approved"
+    ) {
+      setIsOn(false);
+    }
+  }, [ajoPending.status]);
+
+  const handleToggle = async (id) => {
+    if (!isOn) {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.patch(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminSuspendAjo",
+          {
+            email: storedAdminEmail,
+            canSuspendAjo: true,
+            id,
+            status: "Disabled",
+          }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(true);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to toggle suspension: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    } else {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.patch(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminSuspendAjo",
+          {
+            email: storedAdminEmail,
+            canSuspendAjo: true,
+            id,
+            status: "Enabled",
+          }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(false);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to toggle suspension: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    }
+    try {
+      setToggleIsLoading(true);
+      const response = await axios.patch(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminSuspendAjo",
+        {
+          email: storedAdminEmail,
+          canSuspendAjo: true,
+          id,
+          status: !isOn,
+        }
+      );
+
+      if (response.data && response.data.code === 200) {
+        setIsOn(!isOn);
+        setToggleIsLoading(false);
+      } else {
+        console.log("Failed to toggle suspension: ", response.data);
+        setToggleIsLoading(false);
+      }
+    } catch (error) {
+      console.log(error.message);
+      setToggleIsLoading(false);
+    }
+  };
+
+  return (
+    <div
+      className="toggle-switch"
+      onClick={() => !toggleIsLoading && handleToggle(ajoPending.id)}
+      style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
+    >
+      <div className={`slider ${isOn ? "suspend-club" : ""}`}></div>
     </div>
   );
 };
