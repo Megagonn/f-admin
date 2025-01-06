@@ -12,10 +12,6 @@ export const OngoingAjo = ({
   isLoading,
   setIsLoading,
   errorMessage,
-  confirmBox,
-  setConfirmBox,
-  confirmBox2,
-  setConfirmBox2,
   mentorReviews,
   setMentorReviews,
 }) => {
@@ -44,10 +40,6 @@ export const OngoingAjo = ({
                 setSelectedClubId={setSelectedClubId}
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
-                confirmBox={confirmBox}
-                setConfirmBox={setConfirmBox}
-                confirmBox2={confirmBox2}
-                setConfirmBox2={setConfirmBox2}
                 mentorReviews={mentorReviews}
                 setMentorReviews={setMentorReviews}
               />
@@ -439,30 +431,11 @@ const AjoItem = ({
           nextPayoutFormattedDate={nextPayoutFormattedDate}
           isLoading={isLoading}
           setSelectedClubId={setSelectedClubId}
-          setConfirmBox={setConfirmBox}
-          setConfirmBox2={setConfirmBox2}
           setMentorReviews={setMentorReviews}
           setMemberVerification={setMemberVerification}
         />
       )}
-      {confirmBox && selectedClubId === ajoPending.id && (
-        <AcceptConfirmation
-          ajoPending={ajoPending}
-          setConfirmBox={setConfirmBox}
-          setAllMentorInfo={setAllMentorInfo}
-          isLoading={isLoading}
-          setIsLoading={setIsLoading}
-        />
-      )}
-      {confirmBox2 && selectedClubId === ajoPending.id && (
-        <RejectConfirmation
-          ajoPending={ajoPending}
-          setConfirmBox2={setConfirmBox2}
-          setAllMentorInfo={setAllMentorInfo}
-          isLoading={isLoading}
-          setIsLoading={setIsLoading}
-        />
-      )}
+   
       {mentorReviews && selectedClubId === ajoPending.id && (
         <Verification
           setMentorReviews={setMentorReviews}
@@ -490,16 +463,6 @@ const AjoInformation = ({
   );
 
   const payoutRounds = ajoPending?.payoutRound;
-
-  const handleAjoPendingAccept = () => {
-    setAllMentorInfo(false);
-    setConfirmBox(true);
-  };
-
-  const handleAjoPendingReject = () => {
-    setAllMentorInfo(false);
-    setConfirmBox2(true);
-  };
 
   const handleGLVerification = () => {
     setMemberVerification(groupLeader);
@@ -894,38 +857,21 @@ const AjoInformation = ({
       </ul>
       <div
         style={{
-          marginTop: "3.6rem",
+          marginTop: "4rem",
         }}
       >
         <button
           style={{
             padding: "0.7rem 1rem",
-            marginLeft: "0",
-            marginRight: "2rem",
-            width: "46%",
-            fontWeight: "400",
-            cursor: isLoading ? "not-allowed" : "pointer",
+            background: "#C30532",
+            color: "#FFFFFF",
+            width: "100%",
             textTransform: "none",
             fontSize: "1.3rem",
           }}
-          className="btn2Style"
-          onClick={handleAjoPendingAccept}
+          onClick={() => setAllMentorInfo(false)}
         >
-          Accept
-        </button>
-        <button
-          style={{
-            padding: "0.7rem 1rem",
-            width: "46%",
-            fontWeight: "400",
-            cursor: isLoading ? "not-allowed" : "pointer",
-            textTransform: "none",
-            fontSize: "1.3rem",
-          }}
-          className="btn1Style"
-          onClick={handleAjoPendingReject}
-        >
-          Reject
+          Cancel
         </button>
       </div>
     </div>
@@ -1033,222 +979,6 @@ const PayoutRoundsItem = ({
           margin: "0 2.5rem 1.2rem",
         }}
       />
-    </div>
-  );
-};
-
-const AcceptConfirmation = ({
-  ajoPending,
-  setAllMentorInfo,
-  setConfirmBox,
-  isLoading,
-  setIsLoading,
-}) => {
-  const storedAdminEmail = localStorage.getItem("adminEmail");
-  const handleAccept = async () => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedAjo",
-        {
-          email: storedAdminEmail,
-          canAllowAjo: true,
-          id: ajoPending.id,
-        }
-      );
-
-      if (response.status === 200) {
-        setIsLoading(false);
-        setAllMentorInfo(false);
-        setConfirmBox(false);
-      } else {
-        console.log("Failed to accept club request: ", response.data);
-      }
-    } catch (error) {
-      setIsLoading(false);
-      console.log(error.message);
-    }
-  };
-
-  const handleConfirmationCancel = () => {
-    setAllMentorInfo(true);
-    setConfirmBox(false);
-  };
-  return (
-    <div
-      style={{
-        position: "absolute",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        width: "43rem",
-        height: "20rem",
-        borderRadius: "12px",
-        background: "#ffffff",
-        overflow: "auto",
-        fontSize: "1.3rem",
-        left: "53rem",
-        pointerEvents: "all",
-        zIndex: 999,
-        gap: "2rem",
-        paddingTop: "1.2rem",
-      }}
-    >
-      <p
-        style={{
-          fontSize: "3rem",
-          textAlign: "center",
-        }}
-      >
-        Are you sure you want to proceed?
-      </p>
-      <div
-        style={{
-          margin: "2.6rem 0",
-          display: "flex",
-          gap: "2rem",
-          justifyContent: "space-between",
-        }}
-      >
-        <button
-          style={{
-            width: "46%",
-            marginLeft: "2rem",
-            fontWeight: "700",
-            background: "none",
-            color: "#c3053c",
-            textTransform: "none",
-            fontSize: "1.2rem",
-          }}
-          onClick={handleConfirmationCancel}
-        >
-          Cancel
-        </button>
-
-        <button
-          style={{
-            marginLeft: "0",
-            marginRight: "2rem",
-            width: "46%",
-            fontWeight: "700",
-            textTransform: "none",
-            fontSize: "1.2rem",
-            cursor: isLoading ? "not-allowed" : "pointer",
-          }}
-          className="btn2Style"
-          onClick={handleAccept}
-        >
-          Proceed
-        </button>
-      </div>
-    </div>
-  );
-};
-
-const RejectConfirmation = ({
-  ajoPending,
-  setAllMentorInfo,
-  setConfirmBox2,
-  isLoading,
-  setIsLoading,
-}) => {
-  const storedAdminEmail = localStorage.getItem("adminEmail");
-  const handleReject = async () => {
-    try {
-      setIsLoading(true);
-      const response = await axios.post(
-        "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedAjo",
-        {
-          email: storedAdminEmail,
-          canAllowAjo: true,
-          id: ajoPending.id,
-        }
-      );
-
-      if (response.status === 200) {
-        setIsLoading(false);
-        setAllMentorInfo(false);
-        setConfirmBox2(false);
-      } else {
-        console.log("Failed to reject club request: ", response.data);
-      }
-    } catch (error) {
-      setIsLoading(false);
-      console.log(error.message);
-    }
-  };
-
-  const handleConfirmationCancel = () => {
-    setAllMentorInfo(true);
-    setConfirmBox2(false);
-  };
-  return (
-    <div
-      style={{
-        position: "absolute",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        width: "43rem",
-        height: "20rem",
-        borderRadius: "12px",
-        background: "#ffffff",
-        overflow: "auto",
-        fontSize: "1.3rem",
-        left: "53rem",
-        pointerEvents: "all",
-        zIndex: 999,
-        gap: "2rem",
-        paddingTop: "1.2rem",
-      }}
-    >
-      <p
-        style={{
-          fontSize: "3rem",
-          textAlign: "center",
-        }}
-      >
-        Are you sure you want to proceed?
-      </p>
-      <div
-        style={{
-          margin: "2.6rem 0",
-          display: "flex",
-          gap: "2rem",
-          justifyContent: "space-between",
-        }}
-      >
-        <button
-          style={{
-            width: "46%",
-            marginLeft: "2rem",
-            fontWeight: "700",
-            background: "none",
-            color: "#c3053c",
-            textTransform: "none",
-            fontSize: "1.2rem",
-          }}
-          onClick={handleConfirmationCancel}
-        >
-          Cancel
-        </button>
-
-        <button
-          style={{
-            marginLeft: "0",
-            marginRight: "2rem",
-            width: "46%",
-            fontWeight: "700",
-            textTransform: "none",
-            fontSize: "1.2rem",
-            cursor: isLoading ? "not-allowed" : "pointer",
-          }}
-          className="btn2Style"
-          onClick={handleReject}
-        >
-          Proceed
-        </button>
-      </div>
     </div>
   );
 };
@@ -1761,29 +1491,6 @@ const ToggleSwitch = ({ ajoPending }) => {
         console.log(error.message);
         setToggleIsLoading(false);
       }
-    }
-    try {
-      setToggleIsLoading(true);
-      const response = await axios.patch(
-        "https://9jadelivery.com/femaletechMobile/public/api/adminSuspendAjo",
-        {
-          email: storedAdminEmail,
-          canSuspendAjo: true,
-          id,
-          status: !isOn,
-        }
-      );
-
-      if (response.data && response.data.code === 200) {
-        setIsOn(!isOn);
-        setToggleIsLoading(false);
-      } else {
-        console.log("Failed to toggle suspension: ", response.data);
-        setToggleIsLoading(false);
-      }
-    } catch (error) {
-      console.log(error.message);
-      setToggleIsLoading(false);
     }
   };
 
