@@ -1223,9 +1223,7 @@ const Verification = ({
   setMentorReviews,
   setAllMentorInfo,
 }) => {
-  const [faceCheck, setFaceCheck] = useState(false);
-  const [emailCheck, setEmailCheck] = useState(false);
-
+ 
   return (
     <div
       style={{
@@ -1333,14 +1331,20 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.means_of_identity?.front}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.means_of_identity?.front ? (
+            <a
+              href={memberVerification?.profile?.means_of_identity?.front}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.meansOfIdentity || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1402,14 +1406,20 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.user_address}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.user_address ? (
+            <a
+              href={memberVerification?.profile?.user_address}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.address || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1463,23 +1473,13 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          {faceCheck ? (
-            memberVerification?.profile?.faceVerification === "verified" ? (
-              <p style={{ color: "#00C159" }}>
-                {memberVerification?.profile?.faceVerification}
-              </p>
-            ) : (
-              <p style={{ color: "#c3053c" }}>
-                {memberVerification?.profile?.faceVerification ||
-                  "Not Verified"}
-              </p>
-            )
+          {memberVerification?.profile?.faceVerification === "verified" ? (
+            <p style={{ color: "#00C159" }}>
+              {memberVerification?.profile?.faceVerification}
+            </p>
           ) : (
-            <p
-              style={{ color: "#00C159", cursor: "pointer" }}
-              onClick={() => setFaceCheck(true)}
-            >
-              View
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.faceVerification || "not Verified"}
             </p>
           )}
         </div>
@@ -1535,7 +1535,7 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          {emailCheck ? (
+          { (
             memberVerification?.profile?.emailVerification === "verified" ? (
               <p style={{ color: "#00C159" }}>
                 {memberVerification?.profile?.emailVerification}
@@ -1543,17 +1543,10 @@ const Verification = ({
             ) : (
               <p style={{ color: "#c3053c" }}>
                 {memberVerification?.profile?.emailVerification ||
-                  "Not Verified"}
+                  "not Verified"}
               </p>
             )
-          ) : (
-            <p
-              style={{ color: "#00C159", cursor: "pointer" }}
-              onClick={() => setEmailCheck(true)}
-            >
-              View
-            </p>
-          )}
+          ) }
         </div>
       </div>
       <div
@@ -1622,14 +1615,21 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.signed_Agreement}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.signed_Agreement ? (
+               <a
+               href={memberVerification?.profile?.signed_Agreement}
+               target="_blank"
+               rel="noreferrer"
+               style={{ color: "#00C159", cursor: "pointer" }}
+             >
+               verified | view
+             </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.signedAgreement || "not Verified"}
+            </p>
+          )}
+        
         </div>
       </div>
       <div

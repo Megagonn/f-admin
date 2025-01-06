@@ -17,6 +17,13 @@ export const OngoingAjo = ({
 }) => {
   const [selectedClubId, setSelectedClubId] = useState(null);
 
+  function formatDateRangeWithMoment(start, end) {
+    const formatWithOrdinal = (date) => moment(date).format("MMMM Do");
+    const year = moment(start).format("YYYY");
+
+    return `${formatWithOrdinal(start)} - ${formatWithOrdinal(end)}, ${year}`;
+  }
+
   return (
     <>
       {errorMessage && (
@@ -42,6 +49,7 @@ export const OngoingAjo = ({
                 setIsLoading={setIsLoading}
                 mentorReviews={mentorReviews}
                 setMentorReviews={setMentorReviews}
+                formatDateRangeWithMoment={formatDateRangeWithMoment}
               />
             ))}
         </ul>
@@ -57,13 +65,10 @@ const AjoItem = ({
   selectedClubId,
   setSelectedClubId,
   isLoading,
-  confirmBox,
-  confirmBox2,
   setIsLoading,
-  setConfirmBox,
-  setConfirmBox2,
   mentorReviews,
   setMentorReviews,
+  formatDateRangeWithMoment,
 }) => {
   const [memberVerification, setMemberVerification] = useState("");
 
@@ -83,13 +88,6 @@ const AjoItem = ({
   const [start, end] = ajoPending.PaymentDeadline?.match(
     /(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/g
   );
-
-  function formatDateRangeWithMoment(start, end) {
-    const formatWithOrdinal = (date) => moment(date).format("MMMM Do");
-    const year = moment(start).format("YYYY");
-
-    return `${formatWithOrdinal(start)} - ${formatWithOrdinal(end)}, ${year}`;
-  }
 
   const nextPayInDateString = ajoPending.nextPayInDates;
   const nextPayInFormattedDate =
@@ -358,9 +356,6 @@ const AjoItem = ({
               viewBox="0 0 14 15"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              style={{
-                marginTop: "0.15rem",
-              }}
             >
               <path
                 d="M7.29134 5.57292C7.29134 5.49556 7.26061 5.42138 7.20591 5.36668C7.15122 5.31198 7.07703 5.28125 6.99967 5.28125C6.92232 5.28125 6.84813 5.31198 6.79343 5.36668C6.73874 5.42138 6.70801 5.49556 6.70801 5.57292V9.07292C6.70801 9.15027 6.73874 9.22446 6.79343 9.27916C6.84813 9.33385 6.92232 9.36458 6.99967 9.36458C7.07703 9.36458 7.15122 9.33385 7.20591 9.27916C7.26061 9.22446 7.29134 9.15027 7.29134 9.07292V5.57292Z"
@@ -433,9 +428,13 @@ const AjoItem = ({
           setSelectedClubId={setSelectedClubId}
           setMentorReviews={setMentorReviews}
           setMemberVerification={setMemberVerification}
+          formatDateRangeWithMoment={formatDateRangeWithMoment}
+          nextPayInFormattedDate={nextPayInFormattedDate}
+          start={start}
+          end={end}
         />
       )}
-   
+
       {mentorReviews && selectedClubId === ajoPending.id && (
         <Verification
           setMentorReviews={setMentorReviews}
@@ -452,11 +451,12 @@ const AjoInformation = ({
   ajoPending,
   setAllMentorInfo,
   nextPayoutFormattedDate,
-  isLoading,
-  setConfirmBox,
-  setConfirmBox2,
   setMentorReviews,
   setMemberVerification,
+  formatDateRangeWithMoment,
+  nextPayInFormattedDate,
+  start,
+  end,
 }) => {
   const groupLeader = ajoPending.payoutRound?.find(
     (item) => item.group_leader === true
@@ -475,12 +475,13 @@ const AjoInformation = ({
       style={{
         position: "absolute",
         width: "36rem",
-        height: "48.5rem",
+        height: "52rem",
         borderRadius: "12px",
         background: "#ffffff",
-        padding: "1.3rem 2rem 1.8rem 2rem",
+        padding: "1.3rem 2rem 1.8rem",
         overflow: "auto",
         fontSize: "1.3rem",
+        bottom: "2rem",
         left: "53rem",
         zIndex: "999",
       }}
@@ -490,18 +491,18 @@ const AjoInformation = ({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "1.4rem 2rem 1.2rem",
+          padding: "0 1rem 0.8rem",
           borderBottom: "1px solid #D7D7D7",
         }}
       >
         <p
           style={{
-            fontSize: "1.7rem",
+            fontSize: "1.5rem",
             fontWeight: "600",
             color: "#212529",
           }}
         >
-          Suspend Club
+          Suspend Group
         </p>
         <ToggleSwitch ajoPending={ajoPending} />
       </div>
@@ -509,13 +510,13 @@ const AjoInformation = ({
         style={{
           display: "flex",
           justifyContent: "center",
-          marginBottom: "1rem",
+          margin: "1.2rem 0 1rem",
         }}
       >
         <p
           style={{
             fontWeight: "600",
-            fontSize: "1.5rem",
+            fontSize: "1.4rem",
             color: "#212529",
           }}
         >
@@ -705,32 +706,104 @@ const AjoInformation = ({
       </div>
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          margin: "1.4rem 0 2.5rem",
+          marginTop: "1.5rem",
+          marginBottom: "1.9rem",
         }}
       >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <p
+            style={{
+              fontSize: "1rem",
+              color: "#495057",
+            }}
+          >
+            Next payout date:
+          </p>
+          <p
+            style={{
+              fontSize: "1.22rem",
+              color: "#C30532",
+              padding: "0.3rem 0.5rem",
+              background: "#C3053233",
+              borderRadius: "4px",
+            }}
+          >
+            {nextPayoutFormattedDate}
+          </p>
+        </div>
         <p
           style={{
             fontSize: "1rem",
             color: "#495057",
+            marginTop: "1rem",
           }}
         >
-          Starting date:
+          Payment date include{" "}
+          <span
+            style={{
+              color: "#212529",
+              fontWeight: "700",
+            }}
+          >
+            {formatDateRangeWithMoment(start, end)}
+          </span>
         </p>
-        <p
+        <div
           style={{
-            fontSize: "1.22rem",
-            color: "#C30532",
-            padding: "0.3rem 0.5rem",
+            padding: "0.3rem 0.5rem 0.3rem",
             background: "#C3053233",
             borderRadius: "4px",
+            display: "flex",
+            gap: "0.5rem",
+            margin: "0.8rem 0 0.5rem",
           }}
         >
-          {nextPayoutFormattedDate}
-        </p>
+          <svg
+            width="12"
+            height="13"
+            viewBox="0 0 14 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7.29134 5.57292C7.29134 5.49556 7.26061 5.42138 7.20591 5.36668C7.15122 5.31198 7.07703 5.28125 6.99967 5.28125C6.92232 5.28125 6.84813 5.31198 6.79343 5.36668C6.73874 5.42138 6.70801 5.49556 6.70801 5.57292V9.07292C6.70801 9.15027 6.73874 9.22446 6.79343 9.27916C6.84813 9.33385 6.92232 9.36458 6.99967 9.36458C7.07703 9.36458 7.15122 9.33385 7.20591 9.27916C7.26061 9.22446 7.29134 9.15027 7.29134 9.07292V5.57292Z"
+              fill="#C30532"
+            />
+            <path
+              d="M6.99967 10.5218C7.16076 10.5218 7.29134 10.3912 7.29134 10.2301C7.29134 10.0691 7.16076 9.93848 6.99967 9.93848C6.83859 9.93848 6.70801 10.0691 6.70801 10.2301C6.70801 10.3912 6.83859 10.5218 6.99967 10.5218Z"
+              fill="#C30532"
+            />
+            <path
+              d="M10.8747 12.6794H3.14141C2.89143 12.6793 2.64567 12.615 2.42772 12.4925C2.20978 12.3701 2.02696 12.1937 1.89682 11.9803C1.76667 11.7669 1.69358 11.5236 1.68455 11.2738C1.67551 11.0239 1.73085 10.776 1.84524 10.5537L5.71215 3.04682C5.83486 2.80884 6.02072 2.60924 6.24935 2.4699C6.47799 2.33055 6.74057 2.25684 7.00832 2.25684C7.27607 2.25684 7.53866 2.33055 7.76729 2.4699C7.99592 2.60924 8.18178 2.80884 8.30449 3.04682L12.1714 10.5537C12.2858 10.7761 12.3412 11.024 12.3321 11.2739C12.323 11.5238 12.2499 11.7671 12.1197 11.9806C11.9895 12.194 11.8066 12.3704 11.5885 12.4928C11.3705 12.6151 11.1247 12.6794 10.8747 12.6794ZM7.00832 2.83916C6.84723 2.83782 6.68898 2.88158 6.55146 2.96549C6.41394 3.0494 6.30264 3.17012 6.23015 3.31399L2.36382 10.8209C2.29525 10.9542 2.26209 11.103 2.26753 11.2528C2.27297 11.4027 2.31683 11.5486 2.39489 11.6766C2.47296 11.8046 2.58261 11.9105 2.71334 11.9839C2.84406 12.0574 2.99146 12.096 3.14141 12.0961H10.8747C11.0246 12.0961 11.1721 12.0575 11.3029 11.9841C11.4337 11.9107 11.5435 11.8049 11.6216 11.6769C11.6997 11.5488 11.7436 11.4029 11.7491 11.253C11.7546 11.1031 11.7214 10.9543 11.6528 10.8209L7.78649 3.31399C7.714 3.17012 7.6027 3.0494 7.46519 2.96549C7.32767 2.88158 7.16941 2.83782 7.00832 2.83916Z"
+              fill="#C30532"
+            />
+          </svg>
+
+          <p
+            style={{
+              color: "#C30532",
+              fontSize: "1rem",
+            }}
+          >
+            Deadline for the next payment
+            <span
+              style={{
+                marginLeft: "0.3rem",
+                fontWeight: "700",
+              }}
+            >
+              {nextPayInFormattedDate}
+            </span>
+          </p>
+        </div>
       </div>
+
       {groupLeader ? (
         <>
           <div style={{ display: "flex" }}>
@@ -989,9 +1062,7 @@ const Verification = ({
   setMentorReviews,
   setAllMentorInfo,
 }) => {
-  const [faceCheck, setFaceCheck] = useState(false);
-  const [emailCheck, setEmailCheck] = useState(false);
-
+ 
   return (
     <div
       style={{
@@ -1099,14 +1170,20 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.means_of_identity?.front}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.means_of_identity?.front ? (
+            <a
+              href={memberVerification?.profile?.means_of_identity?.front}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.meansOfIdentity || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1168,14 +1245,20 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.user_address}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.user_address ? (
+            <a
+              href={memberVerification?.profile?.user_address}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.address || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1229,23 +1312,13 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          {faceCheck ? (
-            memberVerification?.profile?.faceVerification === "verified" ? (
-              <p style={{ color: "#00C159" }}>
-                {memberVerification?.profile?.faceVerification}
-              </p>
-            ) : (
-              <p style={{ color: "#c3053c" }}>
-                {memberVerification?.profile?.faceVerification ||
-                  "Not Verified"}
-              </p>
-            )
+          {memberVerification?.profile?.faceVerification === "verified" ? (
+            <p style={{ color: "#00C159" }}>
+              {memberVerification?.profile?.faceVerification}
+            </p>
           ) : (
-            <p
-              style={{ color: "#00C159", cursor: "pointer" }}
-              onClick={() => setFaceCheck(true)}
-            >
-              View
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.faceVerification || "not Verified"}
             </p>
           )}
         </div>
@@ -1301,7 +1374,7 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          {emailCheck ? (
+          { (
             memberVerification?.profile?.emailVerification === "verified" ? (
               <p style={{ color: "#00C159" }}>
                 {memberVerification?.profile?.emailVerification}
@@ -1309,17 +1382,10 @@ const Verification = ({
             ) : (
               <p style={{ color: "#c3053c" }}>
                 {memberVerification?.profile?.emailVerification ||
-                  "Not Verified"}
+                  "not Verified"}
               </p>
             )
-          ) : (
-            <p
-              style={{ color: "#00C159", cursor: "pointer" }}
-              onClick={() => setEmailCheck(true)}
-            >
-              View
-            </p>
-          )}
+          ) }
         </div>
       </div>
       <div
@@ -1388,14 +1454,21 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          <a
-            href={memberVerification?.profile?.signed_Agreement}
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: "#00C159", cursor: "pointer" }}
-          >
-            View
-          </a>
+          {memberVerification?.profile?.signed_Agreement ? (
+               <a
+               href={memberVerification?.profile?.signed_Agreement}
+               target="_blank"
+               rel="noreferrer"
+               style={{ color: "#00C159", cursor: "pointer" }}
+             >
+               verified | view
+             </a>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.signedAgreement || "not Verified"}
+            </p>
+          )}
+        
         </div>
       </div>
       <div
