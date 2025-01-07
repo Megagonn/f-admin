@@ -1,5 +1,4 @@
 import ProgressBar from "react-bootstrap/ProgressBar";
-// import "bootstrap/dist/css/bootstrap.min.css";
 import './custom-bootstrap.scss';
 
 const SegmentedProgressBar = ({
@@ -16,12 +15,12 @@ const SegmentedProgressBar = ({
       <ProgressBar
         now={completedPercent}
         key="completed"
-        style={{ backgroundColor: completedColor }}
+        style={{ backgroundColor: completedColor, borderRadius:"10px 0 0 10px" }}
       />
       <ProgressBar
         now={leftPercent}
         key="left"
-        style={{ backgroundColor: leftColor }}
+        style={{ backgroundColor: leftColor, borderRadius:"0 10px 10px 0" }}
       />
     </ProgressBar>
   );

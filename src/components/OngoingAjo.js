@@ -104,7 +104,7 @@ const AjoItem = ({
       <li
         style={{
           width: "30rem",
-          height: "27.6rem",
+          height: "25.7rem",
           cursor: "pointer",
           display: "block",
           padding: "1.2rem 0.7rem",
@@ -966,6 +966,21 @@ const PayoutRoundsItem = ({
   // Convert to the desired format
   const formattedPayOutDate = date.toLocaleDateString("en-US", options);
 
+const getOrdinalSuffix = (num) => {
+  const remainder = num % 100;
+  if (remainder >= 11 && remainder <= 13) return "th"; // Special case for 11th, 12th, 13th
+  switch (num % 10) {
+    case 1:
+      return "st";
+    case 2:
+      return "nd";
+    case 3:
+      return "rd";
+    default:
+      return "th";
+  }
+};
+
   const handleVerification = () => {
     if (round) {
       setMemberVerification(round);
@@ -979,7 +994,7 @@ const PayoutRoundsItem = ({
       <div>
         <p
           style={{ color: "#343A40", fontSize: "1.1rem" }}
-        >{`${num}st position`}</p>
+        >{`${num}${getOrdinalSuffix(num)} position`}</p>
       </div>
       <div style={{ display: "flex", margin: "0.6rem 0 0.3rem" }}>
         <div
