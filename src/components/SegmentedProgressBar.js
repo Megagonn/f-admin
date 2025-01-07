@@ -1,5 +1,6 @@
 import ProgressBar from "react-bootstrap/ProgressBar";
 // import "bootstrap/dist/css/bootstrap.min.css";
+import './custom-bootstrap.scss';
 
 const SegmentedProgressBar = ({
   totalRounds,
