@@ -906,7 +906,7 @@ const AjoInformation = ({
         <hr
           style={{
             border: "1px solid #ADB5BD66",
-            margin: "0 2rem 1.5rem",
+            margin: "0 1rem 1.5rem",
           }}
         />
       </div>
@@ -1046,10 +1046,79 @@ const PayoutRoundsItem = ({
           </p>
         </div>
       </div>
+
+      <div style={{ display: "flex", justifyContent: "end" }}>
+        {round.rounds_payment.length !== 0 ? (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.3rem",
+            }}
+          >
+            <svg
+              width="12"
+              height="13"
+              viewBox="0 0 12 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect y="0.884766" width="12" height="12" rx="6" fill="#00C159" />
+              <path
+                d="M9.32628 5.17958L5.82456 8.68457L4 6.85673L4.29481 6.56192L5.82456 8.08839L9.03147 4.88477L9.32628 5.17958Z"
+                fill="#00C159"
+                stroke="white"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <span
+              style={{
+                color: "#00C159",
+                fontSize: "1.2rem",
+              }}
+            >
+              Paid
+            </span>
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.3rem",
+            }}
+          >
+            <svg
+              width="12"
+              height="13"
+              viewBox="0 0 12 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect y="0.884766" width="12" height="12" rx="6" fill="#FF3B30" />
+              <path
+                d="M4.014 4.85877C4.11 4.7761 4.21267 4.69877 4.322 4.62677C4.434 4.55477 4.554 4.4921 4.682 4.43877C4.81267 4.38543 4.95267 4.3441 5.102 4.31477C5.254 4.28277 5.41667 4.26677 5.59 4.26677C5.83 4.26677 6.04733 4.3001 6.242 4.36677C6.43667 4.43077 6.60333 4.5241 6.742 4.64677C6.88067 4.76677 6.98733 4.9121 7.062 5.08277C7.13933 5.25343 7.178 5.4441 7.178 5.65477C7.178 5.85743 7.14867 6.03343 7.09 6.18277C7.034 6.32943 6.962 6.45743 6.874 6.56677C6.78867 6.6761 6.694 6.77077 6.59 6.85077C6.486 6.93077 6.38733 7.00543 6.294 7.07477C6.20067 7.1441 6.11933 7.21343 6.05 7.28277C5.98333 7.34943 5.942 7.4241 5.926 7.50677L5.826 8.07877H5.07L4.994 7.43077C4.97533 7.30277 4.99133 7.1921 5.042 7.09877C5.09267 7.00277 5.16067 6.9161 5.246 6.83877C5.33133 6.75877 5.426 6.68277 5.53 6.61077C5.63667 6.5361 5.73533 6.45743 5.826 6.37477C5.91933 6.28943 5.99667 6.19477 6.058 6.09077C6.122 5.9841 6.154 5.85877 6.154 5.71477C6.154 5.53877 6.09267 5.39877 5.97 5.29477C5.85 5.19077 5.69 5.13877 5.49 5.13877C5.34333 5.13877 5.21933 5.15477 5.118 5.18677C5.01933 5.21877 4.934 5.25477 4.862 5.29477C4.79 5.3321 4.72867 5.36677 4.678 5.39877C4.62733 5.43077 4.57933 5.44677 4.534 5.44677C4.43267 5.44677 4.35667 5.40277 4.306 5.31477L4.014 4.85877ZM4.762 9.55477C4.762 9.46677 4.778 9.3841 4.81 9.30677C4.84467 9.22677 4.89133 9.15877 4.95 9.10277C5.00867 9.0441 5.07667 8.99877 5.154 8.96677C5.234 8.9321 5.32067 8.91477 5.414 8.91477C5.50467 8.91477 5.59 8.9321 5.67 8.96677C5.75 8.99877 5.81933 9.0441 5.878 9.10277C5.93667 9.15877 5.982 9.22677 6.014 9.30677C6.04867 9.3841 6.066 9.46677 6.066 9.55477C6.066 9.64543 6.04867 9.72943 6.014 9.80677C5.982 9.8841 5.93667 9.9521 5.878 10.0108C5.81933 10.0668 5.75 10.1108 5.67 10.1428C5.59 10.1748 5.50467 10.1908 5.414 10.1908C5.32067 10.1908 5.234 10.1748 5.154 10.1428C5.07667 10.1108 5.00867 10.0668 4.95 10.0108C4.89133 9.9521 4.84467 9.8841 4.81 9.80677C4.778 9.72943 4.762 9.64543 4.762 9.55477Z"
+                fill="white"
+              />
+            </svg>
+
+            <span
+              style={{
+                color: "#FF3B30",
+                fontSize: "1.2rem",
+              }}
+            >
+              Pending
+            </span>
+          </div>
+        )}
+      </div>
+
       <hr
         style={{
           border: "1px solid #ADB5BD33",
-          margin: "0 2.5rem 1.2rem",
+          margin: "0.7rem 1.5rem 1.2rem",
         }}
       />
     </div>
@@ -1062,7 +1131,6 @@ const Verification = ({
   setMentorReviews,
   setAllMentorInfo,
 }) => {
- 
   return (
     <div
       style={{
@@ -1374,18 +1442,15 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          { (
-            memberVerification?.profile?.emailVerification === "verified" ? (
-              <p style={{ color: "#00C159" }}>
-                {memberVerification?.profile?.emailVerification}
-              </p>
-            ) : (
-              <p style={{ color: "#c3053c" }}>
-                {memberVerification?.profile?.emailVerification ||
-                  "not Verified"}
-              </p>
-            )
-          ) }
+          {memberVerification?.profile?.emailVerification === "verified" ? (
+            <p style={{ color: "#00C159" }}>
+              {memberVerification?.profile?.emailVerification}
+            </p>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.emailVerification || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1455,20 +1520,19 @@ const Verification = ({
           }}
         >
           {memberVerification?.profile?.signed_Agreement ? (
-               <a
-               href={memberVerification?.profile?.signed_Agreement}
-               target="_blank"
-               rel="noreferrer"
-               style={{ color: "#00C159", cursor: "pointer" }}
-             >
-               verified | view
-             </a>
+            <a
+              href={memberVerification?.profile?.signed_Agreement}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
           ) : (
             <p style={{ color: "#c3053c" }}>
               {memberVerification?.profile?.signedAgreement || "not Verified"}
             </p>
           )}
-        
         </div>
       </div>
       <div
