@@ -477,6 +477,8 @@ const ToggleSwitch = ({ club }) => {
   const [isOn, setIsOn] = useState(false);
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
+  const storedAdminEmail = localStorage.getItem("adminEmail");
+
   useEffect(() => {
     if (club.disable === 0 || club.disable === "0") {
       setIsOn(false);
@@ -485,13 +487,13 @@ const ToggleSwitch = ({ club }) => {
     }
   }, [club.disable]);
 
-  const handleToggle = async (clubId, adminEmail) => { 
+  const handleToggle = async (clubId) => { 
       try {
         setToggleIsLoading(true);
         const response = await axios.patch(
           "https://9jadelivery.com/femaletechMobile/public/api/adminDisableClub",
           {
-            email: adminEmail,             
+            email: storedAdminEmail,             
             canDisableClub: true,
             clubId,
             disable: !isOn

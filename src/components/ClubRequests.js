@@ -415,14 +415,14 @@ const AcceptConfirmation = ({
   isLoading,
   setIsLoading
 }) => {
-
+  const storedAdminEmail = localStorage.getItem("adminEmail");
   const handleAccept = async () => {
     try {
       setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedClub",
         {
-          "email":clubRequest.adminEmail,
+          "email":storedAdminEmail,
           "canAllowClub":true,
           "clubId":clubRequest.id
           }
@@ -524,14 +524,14 @@ const RejectConfirmation = ({
   isLoading,
   setIsLoading
 }) => {
-
+  const storedAdminEmail = localStorage.getItem("adminEmail");
   const handleReject = async (api, email, clubId) => {
     try {
       setIsLoading(true);
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedClub",
         {
-          "email":clubRequest.adminEmail,
+          "email":storedAdminEmail,
           "canAllowClub":true,
           "clubId":clubRequest.id
           }
