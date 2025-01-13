@@ -81,7 +81,7 @@ const AjoItem = ({
     (item) => item.rounds_payment.length === 0
   );
 
-  const nextPayoutDateString = nextPayoutDate.payout_date;
+  const nextPayoutDateString = nextPayoutDate?.payout_date;
   const nextPayoutFormattedDate =
     moment(nextPayoutDateString).format("MMMM D, YYYY");
 

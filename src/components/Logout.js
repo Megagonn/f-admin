@@ -7,7 +7,7 @@ const Logout = ({setAdminDetails, setFinanceBudget}) => {
 
   useEffect(() => {
     // Clear the token from localStorage
-    localStorage.removeItem("adminId");
+    localStorage.clear();
     setAdminDetails("");
     setFinanceBudget("");
 

@@ -6,6 +6,7 @@ import Team from "../assets/images/team.png";
 import AllMembers, { ToggleSwitch } from "./AllMembers.js";
 import AllNotifications from "./AllNotifications.js";
 import PieChart from "./PieChart.js";
+import Histogram from "./Histogram.js";
 
 export const DashboardAnalytics = ({
   financeBudget,
@@ -1174,13 +1175,134 @@ const MemberInformation = ({
   );
 };
 
+//Just uncomment the code below for real data to be displayed
+
+// const Finance = ({ adminDetails }) => {
+//   const [selectedYear, setSelectedYear] = useState("All");
+//   const [adminFinanceData, setAdminFinanceData] = useState(null);
+//   const [financeCurrency, setFinanceCurrency] = useState(null);
+
+//   const totalRevenue = adminFinanceData?.revenue;
+//   const moneyDisbursed = adminFinanceData?.Expense;
+//   const currentBalance = totalRevenue - moneyDisbursed;
+
+//   // Options for the dropdown
+//   const years = [2024, 2023, 2022];
+
+//   const handleDropdownChange = (e) => {
+//     setSelectedYear(e.target.value);
+//   };
+
+//   useEffect(() => {
+//     const storedAdminId = Number(localStorage.getItem("adminId"));
+//     const idToUse = adminDetails ? adminDetails.id : storedAdminId;
+//     const fetchFinanceData = async () => {
+//       try {
+//         const response = await axios.get(
+//           "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+//           {
+//             params: {
+//               id: idToUse,
+//               year: selectedYear,
+//             },
+//           }
+//         );
+//         if (response.status === 200) {
+//           setAdminFinanceData(response.data);
+//           setFinanceCurrency(response.data.currency);
+//         }
+//       } catch (err) {
+//         console.error("Error fetching finance budget:", err);
+//       }
+//     };
+//     fetchFinanceData();
+//   }, [adminDetails, selectedYear, setAdminFinanceData]);
+
+//   return (
+//     <div
+//       style={{
+//         display: "flex",
+//         gap: "2rem",
+//         marginTop: "2rem",
+//         fontFamily: "Lato, sans-serif",
+//       }}
+//       className="finance"
+//     >
+//       <div>
+//         <div>
+//           <h5 style={{ color: "#C30532" }}>Amount summary</h5>
+//           <select value={selectedYear} onChange={handleDropdownChange}>
+//             <option value="All">All</option>
+//             {years.map((year) => (
+//               <option key={year} value={year}>
+//                 {year}
+//               </option>
+//             ))}
+//           </select>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p
+//             style={{
+//               color: "#C30532",
+//               fontSize: "2rem",
+//               fontWeight: "700",
+//               marginBottom: "0",
+//             }}
+//           >
+//             {financeCurrency + currentBalance.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Current Balance
+//           </p>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+//             {financeCurrency + moneyDisbursed?.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Total Money disbursed to Users
+//           </p>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+//             {financeCurrency + totalRevenue?.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Total Money Revenue
+//           </p>
+//         </div>
+//       </div>
+//       <div
+//         style={{
+//           display: "flex",
+//           justifyContent: "center",
+//           alignItems: "center",
+//           backgroundColor: "#C30532",
+//           width: "75%",
+//           color: "#ffffff",
+//           fontSize: "3rem",
+//           borderRadius: "6px",
+//         }}
+//       >
+//         <p>Histogram</p>
+//       </div>
+//       {/* <Histogram />  */}
+//     </div>
+//   );
+// };
+
+
+//Just remove the code below for real data to be displayed
+
+
 const Finance = ({ adminDetails }) => {
   const [selectedYear, setSelectedYear] = useState("All");
-  const [adminFinanceData, setAdminFinanceData] = useState(null);
-  const [financeCurrency, setFinanceCurrency] = useState(null);
 
-  const totalRevenue = adminFinanceData?.revenue;
-  const moneyDisbursed = adminFinanceData?.Expense;
+  const financeDataString = localStorage.getItem("financeData");
+  const storedFinanceData = JSON.parse(financeDataString);
+
+  const totalRevenue = storedFinanceData?.revenue;
+  const moneyDisbursed = storedFinanceData?.Expense;
   const currentBalance = totalRevenue - moneyDisbursed;
 
   // Options for the dropdown
@@ -1190,37 +1312,20 @@ const Finance = ({ adminDetails }) => {
     setSelectedYear(e.target.value);
   };
 
-  useEffect(() => {
-    const storedAdminId = Number(localStorage.getItem("adminId"));
-    const idToUse = adminDetails ? adminDetails.id : storedAdminId;
-    const fetchFinanceData = async () => {
-      try {
-        const response = await axios.get(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
-          {
-            params: {
-              id: idToUse,
-              year: selectedYear,
-            },
-          }
-        );
-        if (response.status === 200) {
-          setAdminFinanceData(response.data);
-          setFinanceCurrency(response.data.currency);
-        }
-      } catch (err) {
-        console.error("Error fetching finance budget:", err);
-      }
-    };
-    fetchFinanceData();
-  }, [adminDetails, selectedYear, setAdminFinanceData]);
-
   return (
-    <div style={{ display: "flex", gap: "2rem", marginTop: "2rem", fontFamily: "Lato, sans-serif" }} className="finance">
+    <div
+      style={{
+        display: "flex",
+        gap: "2rem",
+        marginTop: "2rem",
+        fontFamily: "Lato, sans-serif",
+      }}
+      className="finance"
+    >
       <div>
         <div>
           <h5 style={{ color: "#C30532" }}>Amount summary</h5>
-          <select value={selectedYear} onChange={handleDropdownChange} >
+          <select value={selectedYear} onChange={handleDropdownChange}>
             <option value="All">All</option>
             {years.map((year) => (
               <option key={year} value={year}>
@@ -1230,25 +1335,52 @@ const Finance = ({ adminDetails }) => {
           </select>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
-          <p style={{ color: "#C30532", fontSize: "2rem",  fontWeight: "700",marginBottom: "0" }}>
-            {financeCurrency + currentBalance.toFixed(0)}
+          <p
+            style={{
+              color: "#C30532",
+              fontSize: "2rem",
+              fontWeight: "700",
+              marginBottom: "0",
+            }}
+          >
+            {`£${currentBalance.toFixed(0)}`}
           </p>
-          <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Current Balance</p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Current Balance
+          </p>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
-            {financeCurrency + moneyDisbursed?.toFixed(0)}
+            {`£${moneyDisbursed.toFixed(0)}`}
           </p>
-          <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Total Money disbursed to Users</p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Total Money disbursed to Users
+          </p>
         </div>
         <div style={{ marginTop: "1.3rem" }}>
           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
-            {financeCurrency + totalRevenue?.toFixed(0)}
+            {`£${totalRevenue.toFixed(0)}`}
           </p>
-          <p style={{color: "#322004", fontWeight: "400", fontSize: "1rem" }}>Total Money Revenue</p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Total Money Revenue
+          </p>
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "center", alignItems:"center", backgroundColor: "#C30532", width: "75%", color: "#ffffff", fontSize:"3rem", borderRadius:"6px" }}><p>Histogram</p></div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#C30532",
+          width: "75%",
+          color: "#ffffff",
+          fontSize: "3rem",
+          borderRadius: "6px",
+        }}
+      >
+        <p>Histogram</p>
+      </div>
+      {/* <Histogram />  */}
     </div>
   );
 };

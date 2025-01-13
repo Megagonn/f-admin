@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Logo } from "./Navbar";
 import axios from "axios";
 import LoginImg from "../assets/images/login-img.png";
@@ -6,7 +6,7 @@ import Button from "./Button";
 import Spinner from "./Spinner";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
+const AdminLogin = ({ adminDetails, setAdminDetails, financeBudget, setFinanceBudget }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -17,6 +17,26 @@ const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
   const [newPassword, setNewPassword] = useState("");
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+
+  const handleSuperAdminCheck = useCallback(
+    async (id) => {
+      try {
+        const response = await axios.get(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+          {
+            params: {
+              id,
+              year: 2024,
+            },
+          }
+        );
+        if (response.status === 200) {
+          setFinanceBudget(response.data);
+        }
+      } catch (err) {
+        console.error("Error fetching finance budget:", err);
+      }
+    }, [setFinanceBudget]);
 
   useEffect(() => {
     if (error) {
@@ -34,8 +54,14 @@ const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
       localStorage.setItem("adminName", adminDetails.name);
       localStorage.setItem("adminEmail", adminDetails.email);
       localStorage.setItem("adminPic", adminDetails.picture);
+      handleSuperAdminCheck(adminDetails.id);
     }
-  }, [adminDetails, onSuperAdminCheck, navigate]);
+    // if (financeBudget) {
+    //   localStorage.setItem("financeBudget", financeBudget);
+    // }
+  }, [adminDetails, navigate, handleSuperAdminCheck]);
+
+
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -62,6 +88,25 @@ const AdminLogin = ({ adminDetails, setAdminDetails, onSuperAdminCheck}) => {
       setLoading(false);
     }
   };
+
+  // const handleSuperAdminCheck = async (id) => {
+  //   try {
+  //     const response = await axios.get(
+  //       "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+  //       {
+  //         params: {
+  //           id,
+  //           year: 2024,
+  //         },
+  //       }
+  //     );
+  //     if (response.status === 200) {
+  //       setFinanceBudget(response.data);
+  //     }
+  //   } catch (err) {
+  //     console.error("Error fetching finance budget:", err);
+  //   }
+  // };
 
 
 

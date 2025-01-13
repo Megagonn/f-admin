@@ -7,7 +7,6 @@ import "./styles/app.css";
 
 const App = () => {
   const [financeBudget, setFinanceBudget] = useState("");
-  // const [adminId, setAdminId] = useState("");
   const [adminDetails, setAdminDetails] = useState("");
 
   return (
@@ -18,6 +17,8 @@ const App = () => {
           element={
             <AdminLogin
             setAdminDetails={setAdminDetails}
+            financeBudget={financeBudget}
+            setFinanceBudget={setFinanceBudget}
               adminDetails={adminDetails}
             />
           }
