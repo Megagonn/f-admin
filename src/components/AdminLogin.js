@@ -83,9 +83,7 @@ const AdminLogin = ({
       handleSuperAdminCheck(adminDetails.id);
       handleFetchFinanceRep(adminDetails.id);
     }
-    // if (financeBudget) {
-    //   localStorage.setItem("financeBudget", financeBudget);
-    // }
+
   }, [adminDetails, navigate, handleSuperAdminCheck, handleFetchFinanceRep]);
 
   const handleLogin = async (e) => {
