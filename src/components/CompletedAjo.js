@@ -67,9 +67,10 @@ const AjoItem = ({
     setAllMentorInfo(true);
   };
 
-  const dateString = ajoPending.startDate;
-  const endDate = moment(dateString).format("MMMM D, YYYY");
-  const startDate = moment(dateString).format("MMMM D, YYYY");
+  const startDateString = ajoPending.startDate;
+  const startDate = moment(startDateString).format("MMMM D, YYYY");
+  const endDateString = ajoPending.endDate;
+  const endDate = moment(endDateString).format("MMMM D, YYYY");
 
   const text = ajoPending.roundPaid || "0";
   const roundsCompleted = parseInt(text?.split(" ")[0], 10);
@@ -629,7 +630,7 @@ const AjoInformation = ({
               borderRadius: "4px",
             }}
           >
-            {endDate}
+            {startDate}
           </p>
         </div>
         <div
