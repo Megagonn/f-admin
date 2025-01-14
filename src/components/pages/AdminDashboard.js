@@ -227,7 +227,7 @@ const MainContent = ({
         } else if (menu2Active === 3) {
           fetchOngoingAndCompletedAjo(
             "https://9jadelivery.com/femaletechMobile/public/api/filterAjo",
-            "Ongoing"
+            "Completed"
           );
         }
       }
