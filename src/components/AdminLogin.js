@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Logo } from "./Navbar";
 import axios from "axios";
 import LoginImg from "../assets/images/login-img.png";
@@ -6,7 +6,12 @@ import Button from "./Button";
 import Spinner from "./Spinner";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogin = () => {
+const AdminLogin = ({
+  adminDetails,
+  setAdminDetails,
+  financeBudget,
+  setFinanceBudget,
+}) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -18,6 +23,47 @@ const AdminLogin = () => {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
+  const handleSuperAdminCheck = useCallback(
+    async (id) => {
+      try {
+        const response = await axios.get(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+          {
+            params: {
+              id,
+              year: 2024,
+            },
+          }
+        );
+        if (response.status === 200) {
+          setFinanceBudget(response.data);
+        }
+      } catch (err) {
+        console.error("Error fetching finance budget:", err);
+      }
+    },
+    [setFinanceBudget]
+  );
+
+  const handleFetchFinanceRep = useCallback(async (id) => {
+    try {
+      const response = await axios.get(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminFinanceRep",
+        {
+          params: {
+            id,
+            filter: "year",
+          },
+        }
+      );
+      if (response.status === 200) {
+        localStorage.setItem("histogramData", JSON.stringify(response.data));
+      }
+    } catch (err) {
+      console.error("Error fetching finance budget:", err);
+    }
+  }, []);
+
   useEffect(() => {
     if (error) {
       const timer = setTimeout(() => {
@@ -26,6 +72,19 @@ const AdminLogin = () => {
       return () => clearTimeout(timer); // Cleanup the timer on component unmount
     }
   }, [error]);
+
+  useEffect(() => {
+    if (adminDetails) {
+      navigate("/dashboard");
+      localStorage.setItem("adminId", adminDetails.id);
+      localStorage.setItem("adminName", adminDetails.name);
+      localStorage.setItem("adminEmail", adminDetails.email);
+      localStorage.setItem("adminPic", adminDetails.picture);
+      handleSuperAdminCheck(adminDetails.id);
+      handleFetchFinanceRep(adminDetails.id);
+    }
+
+  }, [adminDetails, navigate, handleSuperAdminCheck, handleFetchFinanceRep]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -40,11 +99,8 @@ const AdminLogin = () => {
         }
       );
 
-      const { id } = response.data;
-
       if (response.status === 200 && response.data.id) {
-        localStorage.setItem("id", JSON.stringify(id));
-        navigate("/dashboard");
+        setAdminDetails(response.data);
         setLoading(false);
       } else {
         setError(response.data.message || "Login failed. Please try again.");
@@ -86,7 +142,7 @@ const AdminLogin = () => {
         "https://9jadelivery.com/femaletechMobile/public/api/adminConfirmToken",
         {
           email,
-          token: "550280",
+          token: "850275",
           newPassword,
         }
       );

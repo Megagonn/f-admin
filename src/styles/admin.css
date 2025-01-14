@@ -965,6 +965,33 @@ table.all-members,
   color: #212529;
 }
 
+/* .financ select {
+  appearance: none; 
+  -webkit-appearance: none; 
+  -moz-appearance: none; 
+  background: url('/src/assets/icons/select-dropdown.svg') no-repeat right center;
+  background-size: 12px; 
+  padding-right: 20px; 
+} */
+
+.finance select {
+  background: none;
+  border: none;
+  width: 4.5rem;
+  font-size: 1rem;
+}
+
+.finance select:focus {
+  outline: none;
+  border: none;
+}
+
+.finance select > option {
+  font-weight: 400;
+  font-size: 1rem;
+  color: #322004;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

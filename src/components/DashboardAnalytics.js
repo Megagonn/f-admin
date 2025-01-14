@@ -6,8 +6,10 @@ import Team from "../assets/images/team.png";
 import AllMembers, { ToggleSwitch } from "./AllMembers.js";
 import AllNotifications from "./AllNotifications.js";
 import PieChart from "./PieChart.js";
+import Histogram from "./Histogram.js";
 
 export const DashboardAnalytics = ({
+  financeBudget,
   setIsActive,
   confirmBox,
   setConfirmBox,
@@ -15,6 +17,7 @@ export const DashboardAnalytics = ({
   setConfirmBox2,
   mentorReviews,
   setMentorReviews,
+  adminDetails,
 }) => {
   const [mobileAnalytics, setMoblieAnalytics] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -26,7 +29,6 @@ export const DashboardAnalytics = ({
   const [locations, setLocations] = useState([]);
   const [values, setValues] = useState([]);
 
-
   useEffect(() => {
     const fetchAnalytics = async () => {
       try {
@@ -36,8 +38,10 @@ export const DashboardAnalytics = ({
         );
         setMoblieAnalytics(response.data);
         setRecentActions(response.data.recentActivities?.slice(-6).reverse());
-        setLocations(response.data.countries.map(country => country.location));
-        setValues(response.data.countries.map(country => country.value));
+        setLocations(
+          response.data.countries.map((country) => country.location)
+        );
+        setValues(response.data.countries.map((country) => country.value));
         setIsLoading(false);
       } catch (error) {
         setErrorMessage(error.message);
@@ -62,7 +66,6 @@ export const DashboardAnalytics = ({
 
     fetchEvents();
   }, [setIsLoading, setErrorMessage]);
-
 
   return (
     <>
@@ -244,7 +247,7 @@ export const DashboardAnalytics = ({
                   backgroundColor: "#F3F3F3",
                   borderRadius: "6px",
                   margin: "2rem 0",
-                  padding: "1rem",
+                  padding: "1rem 1rem 1.5rem",
                 }}
               >
                 <div
@@ -298,64 +301,68 @@ export const DashboardAnalytics = ({
                     isActiveNumber={10}
                   />
                 </div>
-                <div
-                  style={{
-                    display: "flex",
-                    marginTop: "1.2rem",
-                    gap: "1rem",
-                  }}
-                >
-                  <MentorsCard
-                    icon={
-                      <img
-                        style={{
-                          width: "80%",
-                        }}
-                        src={Team}
-                        alt="Team"
-                      />
-                    }
-                    counter={mobileAnalytics?.mentorRequests?.length}
-                    buttonText={"Mentor Application"}
-                    setIsActive={setIsActive}
-                    isActiveNumber={10}
-                  />
-                  <MentorsCard
-                    icon={
-                      <img
-                        style={{
-                          width: "80%",
-                        }}
-                        src={Team}
-                        alt="Team"
-                      />
-                    }
-                    counter={mobileAnalytics?.upcomingSession?.length}
-                    buttonText={"Upcoming Sessions"}
-                    setIsActive={setIsActive}
-                    isActiveNumber={10}
-                  />
-                  <MentorsCard
-                    icon={
-                      <svg
-                        width="21"
-                        height="21"
-                        viewBox="0 0 25 25"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M17.7109 12.5C17.7109 12.6803 17.6393 12.8531 17.5119 12.9806C17.3844 13.1081 17.2115 13.1797 17.0313 13.1797H7.96875C7.78849 13.1797 7.61561 13.1081 7.48814 12.9806C7.36068 12.8531 7.28907 12.6803 7.28907 12.5C7.28907 12.3197 7.36068 12.1469 7.48814 12.0194C7.61561 11.8919 7.78849 11.8203 7.96875 11.8203H17.0313C17.2115 11.8203 17.3844 11.8919 17.5119 12.0194C17.6393 12.1469 17.7109 12.3197 17.7109 12.5ZM24.0547 12.5C24.0547 14.7853 23.377 17.0193 22.1074 18.9194C20.8377 20.8196 19.0331 22.3006 16.9218 23.1751C14.8104 24.0497 12.4872 24.2785 10.2458 23.8327C8.00441 23.3868 5.94556 22.2863 4.32961 20.6704C2.71365 19.0544 1.61318 16.9956 1.16734 14.7542C0.721498 12.5128 0.950319 10.1896 1.82487 8.07821C2.69941 5.96687 4.18041 4.16227 6.08056 2.89263C7.98072 1.62298 10.2147 0.945313 12.5 0.945312C15.5634 0.94891 18.5003 2.16743 20.6664 4.33358C22.8326 6.49972 24.0511 9.43661 24.0547 12.5ZM22.6953 12.5C22.6953 10.4836 22.0974 8.5124 20.9771 6.83579C19.8568 5.15918 18.2645 3.85242 16.4016 3.08076C14.5386 2.3091 12.4887 2.1072 10.511 2.50059C8.5333 2.89398 6.71667 3.86499 5.29083 5.29082C3.86499 6.71667 2.89398 8.5333 2.50059 10.511C2.1072 12.4887 2.30911 14.5386 3.08076 16.4016C3.85242 18.2645 5.15918 19.8568 6.83579 20.9771C8.5124 22.0974 10.4836 22.6953 12.5 22.6953C15.203 22.6923 17.7945 21.6172 19.7059 19.7059C21.6172 17.7945 22.6923 15.203 22.6953 12.5Z"
-                          fill="#5B5B5B"
+                {financeBudget ? (
+                  <Finance adminDetails={adminDetails} />
+                ) : (
+                  <div
+                    style={{
+                      display: "flex",
+                      marginTop: "1.2rem",
+                      gap: "1rem",
+                    }}
+                  >
+                    <MentorsCard
+                      icon={
+                        <img
+                          style={{
+                            width: "80%",
+                          }}
+                          src={Team}
+                          alt="Team"
                         />
-                      </svg>
-                    }
-                    counter={mobileAnalytics?.suspendedMentors?.length}
-                    buttonText={"Suspended Mentors"}
-                    setIsActive={setIsActive}
-                    isActiveNumber={10}
-                  />
-                </div>
+                      }
+                      counter={mobileAnalytics?.mentorRequests?.length}
+                      buttonText={"Mentor Application"}
+                      setIsActive={setIsActive}
+                      isActiveNumber={10}
+                    />
+                    <MentorsCard
+                      icon={
+                        <img
+                          style={{
+                            width: "80%",
+                          }}
+                          src={Team}
+                          alt="Team"
+                        />
+                      }
+                      counter={mobileAnalytics?.upcomingSession?.length}
+                      buttonText={"Upcoming Sessions"}
+                      setIsActive={setIsActive}
+                      isActiveNumber={10}
+                    />
+                    <MentorsCard
+                      icon={
+                        <svg
+                          width="21"
+                          height="21"
+                          viewBox="0 0 25 25"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M17.7109 12.5C17.7109 12.6803 17.6393 12.8531 17.5119 12.9806C17.3844 13.1081 17.2115 13.1797 17.0313 13.1797H7.96875C7.78849 13.1797 7.61561 13.1081 7.48814 12.9806C7.36068 12.8531 7.28907 12.6803 7.28907 12.5C7.28907 12.3197 7.36068 12.1469 7.48814 12.0194C7.61561 11.8919 7.78849 11.8203 7.96875 11.8203H17.0313C17.2115 11.8203 17.3844 11.8919 17.5119 12.0194C17.6393 12.1469 17.7109 12.3197 17.7109 12.5ZM24.0547 12.5C24.0547 14.7853 23.377 17.0193 22.1074 18.9194C20.8377 20.8196 19.0331 22.3006 16.9218 23.1751C14.8104 24.0497 12.4872 24.2785 10.2458 23.8327C8.00441 23.3868 5.94556 22.2863 4.32961 20.6704C2.71365 19.0544 1.61318 16.9956 1.16734 14.7542C0.721498 12.5128 0.950319 10.1896 1.82487 8.07821C2.69941 5.96687 4.18041 4.16227 6.08056 2.89263C7.98072 1.62298 10.2147 0.945313 12.5 0.945312C15.5634 0.94891 18.5003 2.16743 20.6664 4.33358C22.8326 6.49972 24.0511 9.43661 24.0547 12.5ZM22.6953 12.5C22.6953 10.4836 22.0974 8.5124 20.9771 6.83579C19.8568 5.15918 18.2645 3.85242 16.4016 3.08076C14.5386 2.3091 12.4887 2.1072 10.511 2.50059C8.5333 2.89398 6.71667 3.86499 5.29083 5.29082C3.86499 6.71667 2.89398 8.5333 2.50059 10.511C2.1072 12.4887 2.30911 14.5386 3.08076 16.4016C3.85242 18.2645 5.15918 19.8568 6.83579 20.9771C8.5124 22.0974 10.4836 22.6953 12.5 22.6953C15.203 22.6923 17.7945 21.6172 19.7059 19.7059C21.6172 17.7945 22.6923 15.203 22.6953 12.5Z"
+                            fill="#5B5B5B"
+                          />
+                        </svg>
+                      }
+                      counter={mobileAnalytics?.suspendedMentors?.length}
+                      buttonText={"Suspended Mentors"}
+                      setIsActive={setIsActive}
+                      isActiveNumber={10}
+                    />
+                  </div>
+                )}
               </div>
               <div
                 style={{
@@ -572,7 +579,7 @@ export const DashboardAnalytics = ({
                       width: "38%",
                     }}
                   >
-                    <PieChart locations={locations} values={values}/>
+                    <PieChart locations={locations} values={values} />
                   </div>
                 </div>
               </div>
@@ -664,7 +671,9 @@ export const DashboardAnalytics = ({
               setIsActive={setIsActive}
             />
           )}
-          {mentorReviews && <AllNotifications setMentorReviews={setMentorReviews} />}
+          {mentorReviews && (
+            <AllNotifications setMentorReviews={setMentorReviews} />
+          )}
         </>
       )}
     </>
@@ -816,7 +825,13 @@ const Event = ({ image, title, date, time, currency, amount }) => {
   );
 };
 
-const Button = ({ color, text, setIsActive, isActiveNumber, setMentorReviews }) => {
+const Button = ({
+  color,
+  text,
+  setIsActive,
+  isActiveNumber,
+  setMentorReviews,
+}) => {
   return (
     <button
       style={{
@@ -824,7 +839,11 @@ const Button = ({ color, text, setIsActive, isActiveNumber, setMentorReviews }) 
         alignItems: "center",
         gap: "0.5rem",
       }}
-      onClick={() => {text==="See all notifications" ? setMentorReviews(true): setIsActive(isActiveNumber)}}
+      onClick={() => {
+        text === "See all notifications"
+          ? setMentorReviews(true)
+          : setIsActive(isActiveNumber);
+      }}
     >
       <span
         style={{
@@ -862,7 +881,7 @@ const MemberInformation = ({
   currentMember,
   setConfirmBox,
   setConfirmBox2,
-  setIsActive
+  setIsActive,
 }) => {
   let firstLetter = currentMember?.fullName?.charAt(0);
   let memberPicture;
@@ -999,7 +1018,7 @@ const MemberInformation = ({
               alignItems: "center",
               gap: "0.7rem",
             }}
-            onClick={()=>setIsActive(7)}
+            onClick={() => setIsActive(7)}
           >
             <svg
               width="15"
@@ -1152,6 +1171,216 @@ const MemberInformation = ({
           </p>
         </div>
       </div>
+    </div>
+  );
+};
+
+//Just uncomment the code below and use the Histigram library for real data to be displayed
+
+// const Finance = ({ adminDetails }) => {
+//   const [selectedYear, setSelectedYear] = useState("All");
+//   const [adminFinanceData, setAdminFinanceData] = useState(null);
+//   const [financeCurrency, setFinanceCurrency] = useState(null);
+
+//   const totalRevenue = adminFinanceData?.revenue;
+//   const moneyDisbursed = adminFinanceData?.Expense;
+//   const currentBalance = totalRevenue - moneyDisbursed;
+
+//   // Options for the dropdown
+//   const years = [2024, 2023, 2022];
+
+//   const handleDropdownChange = (e) => {
+//     setSelectedYear(e.target.value);
+//   };
+
+//   useEffect(() => {
+//     const storedAdminId = Number(localStorage.getItem("adminId"));
+//     const idToUse = adminDetails ? adminDetails.id : storedAdminId;
+//     const fetchFinanceData = async () => {
+//       try {
+//         const response = await axios.get(
+//           "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+//           {
+//             params: {
+//               id: idToUse,
+//               year: selectedYear,
+//             },
+//           }
+//         );
+//         if (response.status === 200) {
+//           setAdminFinanceData(response.data);
+//           setFinanceCurrency(response.data.currency);
+//         }
+//       } catch (err) {
+//         console.error("Error fetching finance budget:", err);
+//       }
+//     };
+//     fetchFinanceData();
+//   }, [adminDetails, selectedYear, setAdminFinanceData]);
+
+//   return (
+//     <div
+//       style={{
+//         display: "flex",
+//         gap: "2rem",
+//         marginTop: "2rem",
+//         fontFamily: "Lato, sans-serif",
+//       }}
+//       className="finance"
+//     >
+//       <div>
+//         <div>
+//           <h5 style={{ color: "#C30532" }}>Amount summary</h5>
+//           <select value={selectedYear} onChange={handleDropdownChange}>
+//             <option value="All">All</option>
+//             {years.map((year) => (
+//               <option key={year} value={year}>
+//                 {year}
+//               </option>
+//             ))}
+//           </select>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p
+//             style={{
+//               color: "#C30532",
+//               fontSize: "2rem",
+//               fontWeight: "700",
+//               marginBottom: "0",
+//             }}
+//           >
+//             {financeCurrency + currentBalance.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Current Balance
+//           </p>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+//             {financeCurrency + moneyDisbursed?.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Total Money disbursed to Users
+//           </p>
+//         </div>
+//         <div style={{ marginTop: "1.3rem" }}>
+//           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+//             {financeCurrency + totalRevenue?.toFixed(0)}
+//           </p>
+//           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+//             Total Money Revenue
+//           </p>
+//         </div>
+//       </div>
+//       <div
+//         style={{
+//           display: "flex",
+//           justifyContent: "center",
+//           alignItems: "center",
+//           backgroundColor: "#C30532",
+//           width: "75%",
+//           color: "#ffffff",
+//           fontSize: "3rem",
+//           borderRadius: "6px",
+//         }}
+//       >
+//         <p>Histogram</p>
+//       </div>
+//       {/* <Histogram />  */}
+//     </div>
+//   );
+// };
+
+
+//Just remove the code below for real data to be displayed
+
+
+const Finance = ({ adminDetails }) => {
+  const [selectedYear, setSelectedYear] = useState("All");
+
+  const financeDataString = localStorage.getItem("financeData");
+  const storedFinanceData = JSON.parse(financeDataString);
+
+  const totalRevenue = storedFinanceData?.revenue;
+  const moneyDisbursed = storedFinanceData?.Expense;
+  const currentBalance = totalRevenue - moneyDisbursed;
+
+  // Options for the dropdown
+  const years = [2024, 2023, 2022];
+
+  const handleDropdownChange = (e) => {
+    setSelectedYear(e.target.value);
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        gap: "2rem",
+        marginTop: "2rem",
+        fontFamily: "Lato, sans-serif",
+      }}
+      className="finance"
+    >
+      <div>
+        <div>
+          <h5 style={{ color: "#C30532" }}>Amount summary</h5>
+          <select value={selectedYear} onChange={handleDropdownChange}>
+            <option value="All">All</option>
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div style={{ marginTop: "1.3rem" }}>
+          <p
+            style={{
+              color: "#C30532",
+              fontSize: "2rem",
+              fontWeight: "700",
+              marginBottom: "0",
+            }}
+          >
+            {`£${currentBalance?.toFixed(0)}`}
+          </p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Current Balance
+          </p>
+        </div>
+        <div style={{ marginTop: "1.3rem" }}>
+          <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+            {`£${moneyDisbursed?.toFixed(0)}`}
+          </p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Total Money disbursed to Users
+          </p>
+        </div>
+        <div style={{ marginTop: "1.3rem" }}>
+          <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
+            {`£${totalRevenue?.toFixed(0)}`}
+          </p>
+          <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
+            Total Money Revenue
+          </p>
+        </div>
+      </div>
+      {/* <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#C30532",
+          width: "75%",
+          color: "#ffffff",
+          fontSize: "3rem",
+          borderRadius: "6px",
+        }}
+      >
+        <p>Histogram</p>
+      </div> */}
+      <Histogram /> 
     </div>
   );
 };
