@@ -1175,7 +1175,7 @@ const MemberInformation = ({
   );
 };
 
-//Just uncomment the code below for real data to be displayed
+//Just uncomment the code below and use the Histigram library for real data to be displayed
 
 // const Finance = ({ adminDetails }) => {
 //   const [selectedYear, setSelectedYear] = useState("All");
@@ -1343,7 +1343,7 @@ const Finance = ({ adminDetails }) => {
               marginBottom: "0",
             }}
           >
-            {`£${currentBalance.toFixed(0)}`}
+            {`£${currentBalance?.toFixed(0)}`}
           </p>
           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
             Current Balance
@@ -1351,7 +1351,7 @@ const Finance = ({ adminDetails }) => {
         </div>
         <div style={{ marginTop: "1.3rem" }}>
           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
-            {`£${moneyDisbursed.toFixed(0)}`}
+            {`£${moneyDisbursed?.toFixed(0)}`}
           </p>
           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
             Total Money disbursed to Users
@@ -1359,14 +1359,14 @@ const Finance = ({ adminDetails }) => {
         </div>
         <div style={{ marginTop: "1.3rem" }}>
           <p style={{ color: "#C30532", fontSize: "2rem", marginBottom: "0" }}>
-            {`£${totalRevenue.toFixed(0)}`}
+            {`£${totalRevenue?.toFixed(0)}`}
           </p>
           <p style={{ color: "#322004", fontWeight: "400", fontSize: "1rem" }}>
             Total Money Revenue
           </p>
         </div>
       </div>
-      <div
+      {/* <div
         style={{
           display: "flex",
           justifyContent: "center",
@@ -1379,8 +1379,8 @@ const Finance = ({ adminDetails }) => {
         }}
       >
         <p>Histogram</p>
-      </div>
-      {/* <Histogram />  */}
+      </div> */}
+      <Histogram /> 
     </div>
   );
 };

@@ -6,7 +6,12 @@ import Button from "./Button";
 import Spinner from "./Spinner";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogin = ({ adminDetails, setAdminDetails, financeBudget, setFinanceBudget }) => {
+const AdminLogin = ({
+  adminDetails,
+  setAdminDetails,
+  financeBudget,
+  setFinanceBudget,
+}) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -36,7 +41,28 @@ const AdminLogin = ({ adminDetails, setAdminDetails, financeBudget, setFinanceBu
       } catch (err) {
         console.error("Error fetching finance budget:", err);
       }
-    }, [setFinanceBudget]);
+    },
+    [setFinanceBudget]
+  );
+
+  const handleFetchFinanceRep = useCallback(async (id) => {
+    try {
+      const response = await axios.get(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminFinanceRep",
+        {
+          params: {
+            id,
+            filter: "year",
+          },
+        }
+      );
+      if (response.status === 200) {
+        localStorage.setItem("histogramData", JSON.stringify(response.data));
+      }
+    } catch (err) {
+      console.error("Error fetching finance budget:", err);
+    }
+  }, []);
 
   useEffect(() => {
     if (error) {
@@ -55,13 +81,12 @@ const AdminLogin = ({ adminDetails, setAdminDetails, financeBudget, setFinanceBu
       localStorage.setItem("adminEmail", adminDetails.email);
       localStorage.setItem("adminPic", adminDetails.picture);
       handleSuperAdminCheck(adminDetails.id);
+      handleFetchFinanceRep(adminDetails.id);
     }
     // if (financeBudget) {
     //   localStorage.setItem("financeBudget", financeBudget);
     // }
-  }, [adminDetails, navigate, handleSuperAdminCheck]);
-
-
+  }, [adminDetails, navigate, handleSuperAdminCheck, handleFetchFinanceRep]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -88,27 +113,6 @@ const AdminLogin = ({ adminDetails, setAdminDetails, financeBudget, setFinanceBu
       setLoading(false);
     }
   };
-
-  // const handleSuperAdminCheck = async (id) => {
-  //   try {
-  //     const response = await axios.get(
-  //       "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
-  //       {
-  //         params: {
-  //           id,
-  //           year: 2024,
-  //         },
-  //       }
-  //     );
-  //     if (response.status === 200) {
-  //       setFinanceBudget(response.data);
-  //     }
-  //   } catch (err) {
-  //     console.error("Error fetching finance budget:", err);
-  //   }
-  // };
-
-
 
   const handleAdminEmailConfirmation = async (e) => {
     e.preventDefault();

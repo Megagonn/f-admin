@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useEffect, useMemo } from "react";
+// import axios from "axios";
 import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -23,96 +23,110 @@ ChartJS.register(
 
 const TabbedHistogramWithAPI = () => {
   // State for the active tab and chart data
-  const [activeTab, setActiveTab] = useState("daily");
+  const [activeTab, setActiveTab] = useState("Daily");
   const [chartData, setChartData] = useState({ labels: [], datasets: [] });
+  
+  // eslint-disable-next-line
   const [loading, setLoading] = useState(false);
 
-  // Fetch data when the active tab changes
+  // Use useMemo to memoize the tabToFilter mapping
+  const tabToFilter = useMemo(
+    () => ({
+      Daily: "day",
+      Weekly: "week",
+      Monthly: "month",
+      Yearly: "year",
+    }),
+    []
+  );
+
+  // When you uncomment the useEffect below, go to AdminLogin component and remove the useCallBack fetching FinanceRep data
+
+  // useEffect(() => {
+  //   const storedAdminId = localStorage.getItem("adminId");
+  //   const fetchFinanceRep = async () => {
+  //     try {
+  //       setLoading(true);
+  //       const response = await axios.get(
+  //         "https://9jadelivery.com/femaletechMobile/public/api/adminFinanceRep",
+  //         {
+  //           params: {
+  //             id: storedAdminId,
+  //             filter: tabToFilter[activeTab], // Use the mapped filter value
+  //           },
+  //         }
+  //       );
+  //       const data = response.data;
+  //       const labels = Object.keys(data);
+  //       const values = labels.map((key) => data[key].revenue); // Assuming "revenue" is the key for the dataset
+
+  //       // Update chart data
+  //       setChartData({
+  //         labels,
+  //         datasets: [
+  //           {
+  //             label: "",
+  //             data: values,
+  //             backgroundColor: "#FFFFFF",
+  //             borderColor: "#32200433",
+  //             color: "#FFFFFF",
+  //             borderWidth: 1,
+  //           },
+  //         ],
+  //       });
+  //       setLoading(false);
+  //     } catch (error) {
+  //       console.error("Error fetching data:", error);
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchFinanceRep();
+  // }, [activeTab, tabToFilter]);
+
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
+    const histogramDataString = localStorage.getItem("histogramData");
+    const data = JSON.parse(histogramDataString);
+    if (data) {
+      const labels = Object.keys(data);
+      const values = labels.map((key) => data[key].revenue); // Assuming "revenue" is the key for the dataset
 
-      try {
-        // Replace this URL with your actual API endpoint
-        const response = await fetch(
-          `https://api.example.com/data?type=${activeTab}`
-        );
-        const data = await response.json();
-
-        // Process the server response
-        const labels = Object.keys(data);
-        const values = labels.map((key) => data[key].revenue); // Assuming "revenue" is the key for the dataset
-
-        // Update chart data
-        setChartData({
-          labels,
-          datasets: [
-            {
-              label: `${
-                activeTab.charAt(0).toUpperCase() + activeTab.slice(1)
-              } Revenue`,
-              data: values,
-              backgroundColor: "rgba(75, 192, 192, 0.4)",
-              borderColor: "rgba(75, 192, 192, 1)",
-              borderWidth: 1,
-            },
-          ],
-        });
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [activeTab]);
-
-  useEffect(() => {
-    const storedAdminEmail = localStorage.getItem("adminEmail");
-    const fetchFinanceRep = async () => {
-      try {
-        setLoading(true);
-        const response = await axios.get(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminFinanceRep",
+      // Update chart data
+      setChartData({
+        labels,
+        datasets: [
           {
-            params: {
-              id: storedAdminEmail,
-              filter: activeTab,
-            },
-          }
-        );
-        const data = response.data;
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        setLoading(false);
-      }
-    };
-    fetchFinanceRep();
-  }, [activeTab]);
+            label: "",
+            data: values,
+            backgroundColor: "#FFFFFF",
+            borderColor: "#32200433",
+            color: "#FFFFFF",
+            borderWidth: 1,
+          },
+        ],
+      });
+    }
+  }, []);
+
 
   return (
-    <div>
-      <h2>Dynamic Tabbed Histogram</h2>
-
-      {/* Tabs */}
+    <div style={{ width: "80%" }}>
       <div style={{ marginBottom: "20px" }}>
-        {["day", "week", "month", "year"].map((tab) => (
+        {Object.keys(tabToFilter).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             style={{
               margin: "0 10px",
-              padding: "10px 20px",
-              backgroundColor: activeTab === tab ? "#007bff" : "#f0f0f0",
-              color: activeTab === tab ? "#fff" : "#000",
-              border: "none",
+              padding: "5px",
+              // backgroundColor: activeTab === tab ? "#C30532" : "#f0f0f0",
+              color: "#322004",
+              // border: "none",
+              borderBottom: activeTab === tab ? "2px solid #C30532" : "#FFF",
               borderRadius: "5px",
               cursor: "pointer",
             }}
           >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+            {tab}
           </button>
         ))}
       </div>
@@ -121,21 +135,48 @@ const TabbedHistogramWithAPI = () => {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <Bar
+        <div style={{ height: "170px", width: "100%", maxWidth: "1200px", }}>
+              <Bar
           data={chartData}
           options={{
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
-              legend: { position: "top" },
-              title: {
-                display: true,
-                text: `${
-                  activeTab.charAt(0).toUpperCase() + activeTab.slice(1)
-                } Revenue Chart`,
+              legend: { display: false }, // Completely remove the legend
+            },
+            scales: {
+              x: {
+                ticks: {
+                  color: "white", // Set X-axis tick color to white
+                },
+              },
+              y: {
+                ticks: {
+                  color: "white", // Set Y-axis tick color to white
+                },
+                grid: {
+                  color: "#C30532",
+                },
+                beginAtZero: true, // Ensure Y-axis starts at zero
               },
             },
           }}
+          style={{
+            backgroundColor: "#C30532", // Chart background color
+            borderRadius: "6px", // Rounded corners for the chart container
+            padding: "16px",
+            height: "400px",
+          }}
+          datasetIdKey="id"
+          datasets={[
+            {
+              borderRadius: 15, 
+              borderSkipped: false,
+            },
+          ]}
         />
+        </div>
+    
       )}
     </div>
   );
