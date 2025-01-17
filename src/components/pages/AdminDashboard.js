@@ -34,6 +34,7 @@ import Clubs from "../Clubs.js";
 import PendingAjo from "../PendingAjo.js";
 import OngoingAjo from "../OngoingAjo.js";
 import CompletedAjo from "../CompletedAjo.js";
+import CouponGenerator from "../CouponGenerator.js";
 
 const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
@@ -2299,6 +2300,13 @@ const MainContent = ({
             />
           )}
         </AdminMenu2>
+      )}
+      {isActive === 15 && (
+        <CouponGenerator
+          setIsActive={setIsActive}
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+        />
       )}
     </div>
   );
