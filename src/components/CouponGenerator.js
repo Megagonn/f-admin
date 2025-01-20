@@ -42,7 +42,6 @@ const CouponGenerator = ({ setIsActive, isLoading, setIsLoading }) => {
       if (response.data && response.data.code === 200) {
         setIsLoading(false);
         setFormSubmitted(true);
-        // setCouponCode("");
       }
     } catch (error) {
       setIsLoading(false);
@@ -55,7 +54,8 @@ const CouponGenerator = ({ setIsActive, isLoading, setIsLoading }) => {
   };
 
   const handleFormHomeBtn = () => {
-    setIsActive(1);
+    setFormSubmitted(false);
+    setCouponCode("");
   };
 
   return (
