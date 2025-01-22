@@ -40,7 +40,7 @@ const TabbedHistogramWithAPI = () => {
     []
   );
 
-  // When you uncomment the useEffect below, go to AdminLogin component and remove the useCallBack fetching FinanceRep data
+  // When you uncomment the useEffect below to see real time data, go to AdminLogin component and remove the useCallBack fetching FinanceRep data
 
   // useEffect(() => {
   //   const storedAdminId = localStorage.getItem("adminId");

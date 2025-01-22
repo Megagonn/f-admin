@@ -35,12 +35,34 @@ const DeleteConfirmation = ({
       } catch (error) {
         console.error("Error deleting program:", error);
       }
-    } else {
+    }else if (
+      api ===
+      "https://9jadelivery.com/femaletechMobile/public/api/removeCouponedUsersLimit"
+    ) {
+      try {
+        await axiosInstance.post(api, {
+          email:"Bukky@femaletechpreneur.com",
+          removeCouponedUsersLimit: true,
+        userId: id
+        });
+        setEditMode(false);
+        setConfirmBox2(false);
+        if (isActive === 15 && menu2Active === 1) {
+          setMenu2Active(2);
+        } else {
+          setMenu2Active(menuLength);
+        }
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
+    }
+    
+    else {
       try {
         await axiosInstance.post(api, { id: id });
         setEditMode(false);
         setConfirmBox2(false);
-        if (isActive === 1 && menu2Active === 1) {
+        if (isActive === 2 && menu2Active === 1) {
           setMenu2Active(2);
         } else {
           setMenu2Active(menuLength);
