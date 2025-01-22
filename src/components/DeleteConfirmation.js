@@ -27,7 +27,7 @@ const DeleteConfirmation = ({
         await axiosInstance.post(api, { planId: id });
         setEditMode(false);
         setConfirmBox2(false);
-        if (isActive === 2 && menu2Active === 1) {
+        if (isActive === 9 && menu2Active === 1) {
           setMenu2Active(2);
         } else {
           setMenu2Active(menuLength);
@@ -35,15 +35,15 @@ const DeleteConfirmation = ({
       } catch (error) {
         console.error("Error deleting program:", error);
       }
-    }else if (
+    } else if (
       api ===
       "https://9jadelivery.com/femaletechMobile/public/api/removeCouponedUsersLimit"
     ) {
       try {
         await axiosInstance.post(api, {
-          email:"Bukky@femaletechpreneur.com",
+          email: "Bukky@femaletechpreneur.com",
           removeCouponedUsersLimit: true,
-        userId: id
+          userId: id,
         });
         setEditMode(false);
         setConfirmBox2(false);
@@ -55,9 +55,7 @@ const DeleteConfirmation = ({
       } catch (error) {
         console.error("Error deleting program:", error);
       }
-    }
-    
-    else {
+    } else {
       try {
         await axiosInstance.post(api, { id: id });
         setEditMode(false);
