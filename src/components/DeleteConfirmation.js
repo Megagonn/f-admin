@@ -149,7 +149,7 @@ const DeleteConfirmation = ({
           className="btn2Style"
           onClick={() => handleDelete(eventID, api)}
         >
-          Delete
+          Continue
         </button>
       </div>
     </div>
