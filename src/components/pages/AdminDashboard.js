@@ -2617,7 +2617,7 @@ const MainContent = ({
           )}
           {menu2Active === 3 && (
             <CouponGenerator
-              setIsActive={setIsActive}
+              setMenu2Active={setMenu2Active}
               isLoading={isLoading}
               setIsLoading={setIsLoading}
             />

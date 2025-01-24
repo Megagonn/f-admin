@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import FormSuccessfulMessage from "./FormSuccessfulMessage";
 
-const CouponGenerator = ({ setIsActive, isLoading, setIsLoading }) => {
+const CouponGenerator = ({  setMenu2Active, isLoading, setIsLoading }) => {
   const [couponCode, setCouponCode] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState(false);
@@ -55,6 +55,7 @@ const CouponGenerator = ({ setIsActive, isLoading, setIsLoading }) => {
 
   const handleFormHomeBtn = () => {
     setFormSubmitted(false);
+    setMenu2Active(1);
     setCouponCode("");
   };
 
