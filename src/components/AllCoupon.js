@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import axios from "axios";
 
-export const AdminStructure1 = ({
+export const AllCoupon = ({
   api,
+  payload,
   setIsLoading,
   setApiData,
   setErrorMessage,
@@ -10,14 +11,22 @@ export const AdminStructure1 = ({
 }) => {
   useEffect(() => {
     const fetchProgram = async () => {
+      let response;
       try {
         setIsLoading(true);
-        const response = await axios.get(api, {
-          params: {
-            email:"Bukky@femaletechpreneur.com",
-            getCouponedUsers: true 
-          }
-        });
+        api === "https://9jadelivery.com/femaletechMobile/public/api/getCoupon"
+          ? (response = await axios.get(api, {
+              params: {
+                email: "Bukky@femaletechpreneur.com",
+                canGetCoupon: true,
+              },
+            }))
+          : (response = await axios.get(api, {
+              params: {
+                email: "Bukky@femaletechpreneur.com",
+                getCouponedUsers: true,
+              },
+            }));
         setApiData(response.data);
         setIsLoading(false);
       } catch (error) {
@@ -44,4 +53,4 @@ export function ErrorMessage({ message }) {
   );
 }
 
-export default AdminStructure1;
+export default AllCoupon;

@@ -79,6 +79,7 @@ const CouponGenerator = ({ setIsActive, isLoading, setIsLoading }) => {
                 width: "100%",
                 padding: "1.4rem",
               }}
+              required
             />
 
             <div style={{ display: "flex", justifyContent: "space-between" }}>

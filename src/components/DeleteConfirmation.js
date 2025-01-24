@@ -27,11 +27,7 @@ const DeleteConfirmation = ({
         await axiosInstance.post(api, { planId: id });
         setEditMode(false);
         setConfirmBox2(false);
-        if (isActive === 9 && menu2Active === 1) {
-          setMenu2Active(2);
-        } else {
-          setMenu2Active(menuLength);
-        }
+        setMenu2Active(2);
       } catch (error) {
         console.error("Error deleting program:", error);
       }
@@ -47,11 +43,22 @@ const DeleteConfirmation = ({
         });
         setEditMode(false);
         setConfirmBox2(false);
-        if (isActive === 15 && menu2Active === 1) {
-          setMenu2Active(2);
-        } else {
-          setMenu2Active(menuLength);
-        }
+        setMenu2Active(3);
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
+    } else if (
+      api === "https://9jadelivery.com/femaletechMobile/public/api/removeCoupon"
+    ) {
+      try {
+        await axiosInstance.patch(api, {
+          email: "Bukky@femaletechpreneur.com",
+          canRemoveCoupon: true,
+          id: id,
+        });
+        setEditMode(false);
+        setConfirmBox2(false);
+        setMenu2Active(3);
       } catch (error) {
         console.error("Error deleting program:", error);
       }
