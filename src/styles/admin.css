@@ -965,15 +965,6 @@ table.all-members,
   color: #212529;
 }
 
-/* .financ select {
-  appearance: none; 
-  -webkit-appearance: none; 
-  -moz-appearance: none; 
-  background: url('/src/assets/icons/select-dropdown.svg') no-repeat right center;
-  background-size: 12px; 
-  padding-right: 20px; 
-} */
-
 .finance select {
   background: none;
   border: none;

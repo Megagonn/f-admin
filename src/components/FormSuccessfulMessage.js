@@ -1,13 +1,13 @@
 import Button from "./Button";
 import Success from "../../src/assets/images/success.png";
 
-export default function FormSuccessfulMessage({ text, onclick }) {
+export default function FormSuccessfulMessage({ text, onclick, imgstyle, pstyle }) {
   return (
     <div>
       <div className="success-img">
-        <img src={Success} alt="Successful" />
+        <img src={Success} alt="Successful" style = {imgstyle} />
       </div>
-      <p>{text}</p>
+      <p style = {pstyle}>{text}</p>
       <Button text="Home" className="btn2Style continue" onclick={onclick} />
     </div>
   );
