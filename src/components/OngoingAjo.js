@@ -90,9 +90,9 @@ const AjoItem = ({
       /(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/g
     ) || [];
 
-  const nextPayInDateString = ajoPending.nextPayInDates;
-  const nextPayInFormattedDate =
-    moment(nextPayInDateString).format("MMMM D, YYYY");
+  const nextPayInDateString = ajoPending?.nextPayInDates;
+  const nextPayInFormattedDate = ajoPending?.nextPayInDates?
+    moment(nextPayInDateString).format("MMMM D, YYYY"):"Nil";
 
   const text = ajoPending.roundPaid || "0";
   const roundsCompleted = parseInt(text?.split(" ")[0], 10);
