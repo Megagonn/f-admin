@@ -85,13 +85,14 @@ const AjoItem = ({
   const nextPayoutFormattedDate =
     moment(nextPayoutDateString).format("MMMM D, YYYY");
 
-  const [start, end] = ajoPending.PaymentDeadline?.match(
-    /(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/g
-  );
+  const [start, end] =
+    ajoPending.PaymentDeadline?.match(
+      /(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})/g
+    ) || [];
 
-  const nextPayInDateString = ajoPending.nextPayInDates;
-  const nextPayInFormattedDate =
-    moment(nextPayInDateString).format("MMMM D, YYYY");
+  const nextPayInDateString = ajoPending?.nextPayInDates;
+  const nextPayInFormattedDate = ajoPending?.nextPayInDates?
+    moment(nextPayInDateString).format("MMMM D, YYYY"):"Nil";
 
   const text = ajoPending.roundPaid || "0";
   const roundsCompleted = parseInt(text?.split(" ")[0], 10);
@@ -966,20 +967,20 @@ const PayoutRoundsItem = ({
   // Convert to the desired format
   const formattedPayOutDate = date.toLocaleDateString("en-US", options);
 
-const getOrdinalSuffix = (num) => {
-  const remainder = num % 100;
-  if (remainder >= 11 && remainder <= 13) return "th"; // Special case for 11th, 12th, 13th
-  switch (num % 10) {
-    case 1:
-      return "st";
-    case 2:
-      return "nd";
-    case 3:
-      return "rd";
-    default:
-      return "th";
-  }
-};
+  const getOrdinalSuffix = (num) => {
+    const remainder = num % 100;
+    if (remainder >= 11 && remainder <= 13) return "th"; // Special case for 11th, 12th, 13th
+    switch (num % 10) {
+      case 1:
+        return "st";
+      case 2:
+        return "nd";
+      case 3:
+        return "rd";
+      default:
+        return "th";
+    }
+  };
 
   const handleVerification = () => {
     if (round) {
