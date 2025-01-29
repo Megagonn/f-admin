@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import ClubPlaceholder from "../assets/images/resource.png";
@@ -30,28 +30,48 @@ export const PendingAjo = ({
       {isLoading ? (
         <Loader />
       ) : (
-        <ul className="mentorship-page resource-page">
-          {apiData &&
-            apiData.length > 0 &&
-            apiData.map((item, index) => (
-              <AjoItem
-                ajoPending={item}
-                key={index}
-                allMentorInfo={allMentorInfo}
-                setAllMentorInfo={setAllMentorInfo}
-                selectedClubId={selectedClubId}
-                setSelectedClubId={setSelectedClubId}
-                isLoading={isLoading}
-                setIsLoading={setIsLoading}
-                confirmBox={confirmBox}
-                setConfirmBox={setConfirmBox}
-                confirmBox2={confirmBox2}
-                setConfirmBox2={setConfirmBox2}
-                mentorReviews={mentorReviews}
-                setMentorReviews={setMentorReviews}
-              />
-            ))}
-        </ul>
+        <>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              margin: "1rem 10rem",
+            }}
+          >
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "1rem",
+            }}>
+              <span>Auto Approval</span>
+              <ToggleSwitch />
+              <></>
+            </div>
+          </div>
+
+          <ul className="mentorship-page resource-page">
+            {apiData &&
+              apiData.length > 0 &&
+              apiData.map((item, index) => (
+                <AjoItem
+                  ajoPending={item}
+                  key={index}
+                  allMentorInfo={allMentorInfo}
+                  setAllMentorInfo={setAllMentorInfo}
+                  selectedClubId={selectedClubId}
+                  setSelectedClubId={setSelectedClubId}
+                  isLoading={isLoading}
+                  setIsLoading={setIsLoading}
+                  confirmBox={confirmBox}
+                  setConfirmBox={setConfirmBox}
+                  confirmBox2={confirmBox2}
+                  setConfirmBox2={setConfirmBox2}
+                  mentorReviews={mentorReviews}
+                  setMentorReviews={setMentorReviews}
+                />
+              ))}
+          </ul>
+        </>
       )}
     </>
   );
@@ -1238,7 +1258,6 @@ const Verification = ({
   setMentorReviews,
   setAllMentorInfo,
 }) => {
- 
   return (
     <div
       style={{
@@ -1550,18 +1569,15 @@ const Verification = ({
             height: "2rem",
           }}
         >
-          { (
-            memberVerification?.profile?.emailVerification === "verified" ? (
-              <p style={{ color: "#00C159" }}>
-                {memberVerification?.profile?.emailVerification}
-              </p>
-            ) : (
-              <p style={{ color: "#c3053c" }}>
-                {memberVerification?.profile?.emailVerification ||
-                  "not Verified"}
-              </p>
-            )
-          ) }
+          {memberVerification?.profile?.emailVerification === "verified" ? (
+            <p style={{ color: "#00C159" }}>
+              {memberVerification?.profile?.emailVerification}
+            </p>
+          ) : (
+            <p style={{ color: "#c3053c" }}>
+              {memberVerification?.profile?.emailVerification || "not Verified"}
+            </p>
+          )}
         </div>
       </div>
       <div
@@ -1631,20 +1647,19 @@ const Verification = ({
           }}
         >
           {memberVerification?.profile?.signed_Agreement ? (
-               <a
-               href={memberVerification?.profile?.signed_Agreement}
-               target="_blank"
-               rel="noreferrer"
-               style={{ color: "#00C159", cursor: "pointer" }}
-             >
-               verified | view
-             </a>
+            <a
+              href={memberVerification?.profile?.signed_Agreement}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "#00C159", cursor: "pointer" }}
+            >
+              verified | view
+            </a>
           ) : (
             <p style={{ color: "#c3053c" }}>
               {memberVerification?.profile?.signedAgreement || "not Verified"}
             </p>
           )}
-        
         </div>
       </div>
       <div
@@ -1670,6 +1685,138 @@ const Verification = ({
           Cancel
         </button>
       </div>
+    </div>
+  );
+};
+
+const ToggleSwitch = ({ ajoPending }) => {
+  const [isOn, setIsOn] = useState(false);
+  const [toggleIsLoading, setToggleIsLoading] = useState(false);
+
+  // const storedAdminEmail = localStorage.getItem("adminEmail");
+
+  // useEffect(() => {
+  //   if (ajoPending.status === "Disabled") {
+  //     setIsOn(true);
+  //   } else if (
+  //     ajoPending.status === "Enabled" ||
+  //     ajoPending.status === "Approved"
+  //   ) {
+  //     setIsOn(false);
+  //   }
+  // }, [ajoPending.status]);
+
+  // const handleToggle = async () => {
+  //   if (!isOn) {
+  //     try {
+  //       setToggleIsLoading(true);
+  //       const response = await axios.patch(
+  //         "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
+  //         {
+  //           portal: "web",
+  //           autoApproved: true,
+  //           email: "Bukky@femaletechpreneur.com",
+  //           canAutoApproved: true,
+  //         }
+  //       );
+
+  //       if (response.data && response.data.code === 200) {
+  //         setIsOn(true);
+  //         setToggleIsLoading(false);
+  //       } else {
+  //         console.log("Failed to toggle suspension: ", response.data);
+  //         setToggleIsLoading(false);
+  //       }
+  //     } catch (error) {
+  //       console.log(error.message);
+  //       setToggleIsLoading(false);
+  //     }
+  //   } else {
+  //     try {
+  //       setToggleIsLoading(true);
+  //       const response = await axios.patch(
+  //         "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
+  //         {
+  //           portal: "web",
+  //           autoApproved: false,
+  //           email: "Bukky@femaletechpreneur.com",
+  //           canAutoApproved: true,
+  //         }
+  //       );
+
+  //       if (response.data && response.data.code === 200) {
+  //         setIsOn(false);
+  //         setToggleIsLoading(false);
+  //       } else {
+  //         console.log("Failed to toggle suspension: ", response.data);
+  //         setToggleIsLoading(false);
+  //       }
+  //     } catch (error) {
+  //       console.log(error.message);
+  //       setToggleIsLoading(false);
+  //     }
+  //   }
+  // };
+
+  const handleToggle = async () => {
+    if (!isOn) {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
+          {
+            portal: "web",
+            autoApproved: true,
+            email: "Bukky@femaletechpreneur.com",
+            canAutoApproved: true,
+          }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(true);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to toggle suspension: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    } else {
+      try {
+        setToggleIsLoading(true);
+        const response = await axios.post(
+          "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
+          {
+            portal: "web",
+            autoApproved: false,
+            email: "Bukky@femaletechpreneur.com",
+            canAutoApproved: true,
+          }
+        );
+
+        if (response.data && response.data.code === 200) {
+          setIsOn(false);
+          setToggleIsLoading(false);
+        } else {
+          console.log("Failed to toggle suspension: ", response.data);
+          setToggleIsLoading(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+        setToggleIsLoading(false);
+      }
+    }
+  };
+
+  return (
+    <div
+      className="toggle-switch"
+      onClick={() => !toggleIsLoading && handleToggle()}
+      style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
+    >
+      <div className={`slider ${isOn ? "suspend-club" : ""}`}></div>
     </div>
   );
 };
