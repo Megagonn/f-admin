@@ -38,11 +38,13 @@ export const PendingAjo = ({
               margin: "1rem 10rem",
             }}
           >
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "1rem",
-            }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+              }}
+            >
               <span>Auto Approval</span>
               <ToggleSwitch />
               <></>
@@ -1689,74 +1691,28 @@ const Verification = ({
   );
 };
 
-const ToggleSwitch = ({ ajoPending }) => {
+const ToggleSwitch = () => {
   const [isOn, setIsOn] = useState(false);
   const [toggleIsLoading, setToggleIsLoading] = useState(false);
 
-  // const storedAdminEmail = localStorage.getItem("adminEmail");
+  useEffect(() => {
+    const fetchAutomationStatus = async () => {
+      try {
+        const response = await axios.get(
+          "https://9jadelivery.com/femaletechMobile/public/api/isAjoAutoApproved"
+        );
+        if (response.data.autoApprove === "true") {
+          setIsOn(true);
+        } else {
+          setIsOn(false);
+        }
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
 
-  // useEffect(() => {
-  //   if (ajoPending.status === "Disabled") {
-  //     setIsOn(true);
-  //   } else if (
-  //     ajoPending.status === "Enabled" ||
-  //     ajoPending.status === "Approved"
-  //   ) {
-  //     setIsOn(false);
-  //   }
-  // }, [ajoPending.status]);
-
-  // const handleToggle = async () => {
-  //   if (!isOn) {
-  //     try {
-  //       setToggleIsLoading(true);
-  //       const response = await axios.patch(
-  //         "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
-  //         {
-  //           portal: "web",
-  //           autoApproved: true,
-  //           email: "Bukky@femaletechpreneur.com",
-  //           canAutoApproved: true,
-  //         }
-  //       );
-
-  //       if (response.data && response.data.code === 200) {
-  //         setIsOn(true);
-  //         setToggleIsLoading(false);
-  //       } else {
-  //         console.log("Failed to toggle suspension: ", response.data);
-  //         setToggleIsLoading(false);
-  //       }
-  //     } catch (error) {
-  //       console.log(error.message);
-  //       setToggleIsLoading(false);
-  //     }
-  //   } else {
-  //     try {
-  //       setToggleIsLoading(true);
-  //       const response = await axios.patch(
-  //         "https://9jadelivery.com/femaletechMobile/public/api/ajoPreferenceForAutomation",
-  //         {
-  //           portal: "web",
-  //           autoApproved: false,
-  //           email: "Bukky@femaletechpreneur.com",
-  //           canAutoApproved: true,
-  //         }
-  //       );
-
-  //       if (response.data && response.data.code === 200) {
-  //         setIsOn(false);
-  //         setToggleIsLoading(false);
-  //       } else {
-  //         console.log("Failed to toggle suspension: ", response.data);
-  //         setToggleIsLoading(false);
-  //       }
-  //     } catch (error) {
-  //       console.log(error.message);
-  //       setToggleIsLoading(false);
-  //     }
-  //   }
-  // };
+    fetchAutomationStatus();
+  }, []);
 
   const handleToggle = async () => {
     if (!isOn) {
