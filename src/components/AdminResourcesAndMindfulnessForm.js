@@ -431,7 +431,7 @@ const AdminResourcesAndMindfulnessForm = ({
                         <input
                           type="file"
                           id="file"
-                          accept=".doc, .docx, .pdf, .txt, .ppt, .pptx"
+                          accept=".doc, .docx, .pdf, .txt, .ppt, .pptx, .xls, .xlsx, .csv"
                           onChange={(e) => handleFileUpload(e)}
                         />
                       </label>
