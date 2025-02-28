@@ -9,6 +9,7 @@ const DeleteConfirmation = ({
   menu2Active,
   setMenu2Active,
   menuLength,
+  setcoverImagePreview,
 }) => {
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
@@ -67,6 +68,7 @@ const DeleteConfirmation = ({
         await axiosInstance.post(api, { id: id });
         setEditMode(false);
         setConfirmBox2(false);
+        setcoverImagePreview(false);
         if (isActive === 2 && menu2Active === 1) {
           setMenu2Active(2);
         } else {

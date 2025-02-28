@@ -21,6 +21,7 @@ const AdminPodcastForm = ({
     genre: "",
     minutes: "",
     cover_image: null,
+    link: "",
   });
 
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -39,6 +40,7 @@ const AdminPodcastForm = ({
         genre: itemToEdit.genre,
         minutes: itemToEdit.minutes,
         cover_image: itemToEdit.cover_image,
+        link: itemToEdit.link,
       }));
     }
   }, [editMode, itemToEdit, itemToEdit.typeOfContent]);
@@ -152,6 +154,14 @@ const AdminPodcastForm = ({
     setMenu2Active(1);
   };
 
+  const handleRemoveFile = () => {
+    setFilePreview(false);
+    setPodcastFormData({
+      ...podcastFormData,
+      audio: null,
+    });
+  }
+
   return (
     <div className="resource-form event-form programme-form">
    {errorMessage ? (
@@ -186,28 +196,54 @@ const AdminPodcastForm = ({
             </label>
             <br />
             {filePreview ? (
-              <div>
-                <audio controls>
-                  <source src={itemToEdit.audio} type="audio/mp3" />
-                  Your browser does not support the audio element. Upload mp3
-                </audio>
-                <p
-                  className="remove-form-flyer"
-                  onClick={() => setFilePreview(false)}
-                >
-                  Remove File
-                </p>
-              </div>
+              <> 
+                <div>
+                  <audio controls>
+                    <source src={itemToEdit.audio} type="audio/mp3" />
+                    Your browser does not support the audio element. Upload mp3
+                  </audio>
+                  <p
+                    className="remove-form-flyer"
+                    onClick={handleRemoveFile}
+                  >
+                    Remove File
+                  </p>
+                </div>
+                <br />
+                <label>
+                  Link:
+                  <input
+                    type="text"
+                    name="link"
+                    value={podcastFormData.link}
+                    onChange={handleInputChange}
+                    placeholder="Paste link"
+                  />
+                </label>
+              </>
             ) : (
-              <label>
-                Upload podcast:
-                <input
-                  type="file"
-                  id="audio"
-                  accept="audio/*"
-                  onChange={(e) => handleFileUpload(e)}
-                />
-              </label>
+              <>
+                <label>
+                  Upload podcast:
+                  <input
+                    type="file"
+                    id="audio"
+                    accept="audio/*"
+                    onChange={(e) => handleFileUpload(e)}
+                  />
+                </label>
+                <br />
+                <label>
+                  Link:
+                  <input
+                    type="text"
+                    name="link"
+                    value={podcastFormData.link}
+                    onChange={handleInputChange}
+                    placeholder="Paste link"
+                  />
+                </label>
+              </>
             )}
 
             <br />

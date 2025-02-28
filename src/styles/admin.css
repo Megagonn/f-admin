@@ -7,7 +7,6 @@
   /* width: 16%; */
   width: 21.5rem;
   padding: 2.8rem 3rem 0 2rem;
-  height: 67rem;
   overflow: scroll;
   scrollbar-width: none;
   -ms-overflow-style: none; 
@@ -68,7 +67,6 @@
 
 .main-content {
   width: 84%;
-  height: 67rem;
   overflow: scroll;
   scrollbar-width: none; 
   -ms-overflow-style: none; 

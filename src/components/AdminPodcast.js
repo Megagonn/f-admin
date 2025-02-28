@@ -99,6 +99,7 @@ export const AdminPodcast = ({
                 isActive={isActive}
                 menu2Active={menu2Active}
                 setMenu2Active={setMenu2Active}
+                setcoverImagePreview={setcoverImagePreview}
                 menuLength={menuLength}
               />
             ))}
@@ -122,17 +123,23 @@ const Podcast = ({
   menu2Active,
   menuLength,
   setMenu2Active,
+  setcoverImagePreview,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
   const togglePlay = () => {
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+    if((podcast.audio).includes("podcast")){
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }else {
+      alert("This podcast is not an audio file")
     }
-    setIsPlaying(!isPlaying);
+    
   };
 
   const handleAudioEnded = () => {
@@ -285,6 +292,7 @@ const Podcast = ({
       {confirmBox2 && (
       <DeleteConfirmation
         setConfirmBox2={setConfirmBox2}
+        setcoverImagePreview={setcoverImagePreview}
         eventID={eventID}
         api={
           "https://9jadelivery.com/femaletechMobile/public/api/deletePodcast"
