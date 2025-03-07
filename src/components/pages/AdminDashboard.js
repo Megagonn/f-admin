@@ -37,6 +37,7 @@ import CompletedAjo from "../CompletedAjo.js";
 import CouponGenerator from "../CouponGenerator.js";
 import AllCoupon from "../AllCoupon.js";
 import moment from "moment";
+import PushNotification from "../PushNotification.js";
 
 const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
@@ -2447,7 +2448,7 @@ const MainContent = ({
                               fontFamily: "Lato, sans-serif",
                               fontSize: "1.2rem",
                               padding: "1rem 2rem",
-                              marginLeft:"5rem"
+                              marginLeft: "5rem",
                             }}
                           >
                             Delete Coupon
@@ -2624,6 +2625,8 @@ const MainContent = ({
           )}
         </AdminMenu2>
       )}
+
+      {isActive === 16 && <PushNotification setIsActive={setIsActive} />}
     </div>
   );
 };
