@@ -97,7 +97,7 @@ const Mentor = ({
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
-                mentor.picture.includes("images")
+                mentor?.picture?.includes("images")
                   ? mentor.picture
                   : MentorPlaceholder
               }
@@ -235,7 +235,7 @@ const MentorInformation = ({
       style={{
         position: "absolute",
         width: "43rem",
-        height: "45rem",
+        height: "54rem",
         borderRadius: "12px",
         background: "#ffffff",
         overflow: "auto",
@@ -280,7 +280,7 @@ const MentorInformation = ({
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
-                mentor.picture.includes("images")
+                mentor?.picture?.includes("images")
                   ? mentor.picture
                   : MentorPlaceholder
               }
@@ -612,7 +612,7 @@ const Reviews = ({ mentor, setMentorReviews, setAllMentorInfo }) => {
           <div style={{ width: "18%", position: "static", padding: "0" }}>
             <img
               src={
-                mentor.picture.includes("images")
+                mentor?.picture?.includes("images")
                   ? mentor.picture
                   : MentorPlaceholder
               }
@@ -776,7 +776,7 @@ const MenteeItem = ({ mentee }) => {
       >
         <img
           src={
-            mentee.picture.includes("images")
+            mentee?.picture?.includes("images")
               ? mentee.picture
               : MentorPlaceholder
           }

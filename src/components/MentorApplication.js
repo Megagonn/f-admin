@@ -113,7 +113,7 @@ const MentorshipRequest = ({
           <div style={{ width: "30%", position: "static", padding: "0" }}>
             <img
               src={
-                mentorRequest.picture.includes("images")
+                mentorRequest?.picture?.includes("images")
                   ? mentorRequest.picture
                   : MentorPlaceholder
               }
@@ -226,7 +226,7 @@ const MentorInformation = ({
       style={{
         position: "absolute",
         width: "36rem",
-        height: "45rem",
+        height: "54rem",
         borderRadius: "12px",
         background: "#ffffff",
         padding: "1.3rem 2rem 1.8rem 2rem",
@@ -265,7 +265,7 @@ const MentorInformation = ({
         <div style={{ width: "30%", position: "static", padding: "0" }}>
           <img
             src={
-              mentorRequest.picture.includes("images")
+              mentorRequest?.picture?.includes("images")
                 ? mentorRequest.picture
                 : MentorPlaceholder
             }
