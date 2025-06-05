@@ -6,13 +6,14 @@ export const AdminStructure1 = ({
   setIsLoading,
   setApiData,
   setErrorMessage,
+  requestBody = {},
   children,
 }) => {
   useEffect(() => {
     const fetchProgram = async () => {
       try {
         setIsLoading(true);
-        const response = await axios.post(api);
+        const response = await axios.post(api, requestBody);
         setApiData(response.data);
         setIsLoading(false);
       } catch (error) {

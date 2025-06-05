@@ -1488,6 +1488,7 @@ const MainContent = ({
           {menu2Active === 1 && (
             <AdminStructure1
               api="https://9jadelivery.com/femaletechMobile/public/api/getFetechPackages"
+              requestBody={{ module: "admin" }}
               setApiData={setApiData}
               setIsLoading={setIsLoading}
               setErrorMessage={setErrorMessage}
