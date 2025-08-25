@@ -71,7 +71,6 @@ const AdminChatSupport = ({isActive}) => {
         );
         if (response.data) {
           setAllUsers(response.data);
-          console.log(response.data)
         }
         setIsLoading(false);
       } catch (error) {
@@ -450,10 +449,10 @@ const Person = ({
   availability,
 }) => {
   let userPicture;
-  let firstLetter = user.fullName.charAt(0);
-  let url = user.picture;
+  let firstLetter = user?.fullName?.charAt(0);
+  let url = user?.picture;
 
-  if (url.includes("images")) {
+  if (url?.includes("images")) {
     userPicture = (
       <div>
         <img src={user.picture} alt="User" />

@@ -23,7 +23,7 @@ export const AdminStructure1 = ({
     };
 
     fetchProgram();
-  }, [api, setIsLoading, setApiData, setErrorMessage]);
+  }, [api, setIsLoading, setApiData, setErrorMessage, requestBody]);
 
   return <>{children}</>;
 };
