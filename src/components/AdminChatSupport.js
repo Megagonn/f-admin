@@ -15,7 +15,7 @@ const defaultAdminMessage = {
   file: "",
 };
 
-const AdminChatSupport = ({isActive}) => {
+const AdminChatSupport = ({ isActive }) => {
   const [adminMessage, setAdminMessage] = useState(defaultAdminMessage);
   const [allUsers, setAllUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -274,7 +274,11 @@ const AdminChatSupport = ({isActive}) => {
       ) : (
         <section className="chat-support">
           <div>
-            <SearchComponent allUsers={allUsers} setAllUsers={setAllUsers} isActive = {isActive} />
+            <SearchComponent
+              allUsers={allUsers}
+              setAllUsers={setAllUsers}
+              isActive={isActive}
+            />
             <ChatList
               allUsers={allUsers}
               handleChatMessages={handleChatMessages}
@@ -455,7 +459,15 @@ const Person = ({
   if (url?.includes("images")) {
     userPicture = (
       <div>
-        <img src={user.picture} alt="User" />
+        <img
+          src={user.picture}
+          alt="User"
+          style={{
+            width: "4rem",
+            height: "4rem",
+            objectFit: "cover",
+          }}
+        />
       </div>
     );
   } else {

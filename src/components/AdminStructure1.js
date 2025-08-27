@@ -23,7 +23,8 @@ export const AdminStructure1 = ({
     };
 
     fetchProgram();
-  }, [api, setIsLoading, setApiData, setErrorMessage, requestBody]);
+    // eslint-disable-next-line
+  }, [api, setIsLoading, setApiData, setErrorMessage]);
 
   return <>{children}</>;
 };

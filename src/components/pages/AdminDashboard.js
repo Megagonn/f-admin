@@ -2529,7 +2529,15 @@ const MainContent = ({
                         <td>{index + 1}</td>
                         <td className="content">
                           <div>
-                            <img src={item.picture} alt="" />
+                            <img
+                              src={item.picture}
+                              alt="User Pic"
+                              style={{
+                                height: "4rem",
+                                width: "4rem",
+                                objectFit: "cover",
+                              }}
+                            />
                           </div>
                           <div
                             style={{

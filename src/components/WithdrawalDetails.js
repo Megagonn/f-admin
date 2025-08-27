@@ -113,7 +113,7 @@ const WithdrawalDetails = ({
                 marginLeft: "0.4rem",
               }}
             >
-              {currentItem.bankDetails.bankAccountName}
+              {currentItem?.bankDetails?.bankAccountName}
             </span>
           </p>
           <p
@@ -130,7 +130,7 @@ const WithdrawalDetails = ({
                 marginLeft: "0.4rem",
               }}
             >
-              {currentItem.bankDetails.bankAccountNumber}
+              {currentItem?.bankDetails?.bankAccountNumber}
             </span>
           </p>
           <p
@@ -147,7 +147,7 @@ const WithdrawalDetails = ({
                 marginLeft: "0.4rem",
               }}
             >
-              {currentItem.bankDetails.bankName}
+              {currentItem?.bankDetails?.bankName}
             </span>
           </p>
           <p
@@ -164,8 +164,8 @@ const WithdrawalDetails = ({
                 marginLeft: "0.4rem",
               }}
             >
-              {currentItem.bankDetails.routingNumber
-                ? currentItem.bankDetails.routingNumber
+              {currentItem?.bankDetails?.routingNumber
+                ? currentItem?.bankDetails?.routingNumber
                 : "N/A"}
             </span>
           </p>

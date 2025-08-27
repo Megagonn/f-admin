@@ -443,7 +443,8 @@ export const DashboardAnalytics = ({
                           userPicture = (
                             <div
                               style={{
-                                width: "120%",
+                                height: "1.9rem",
+                                width: "1.9rem",
                               }}
                             >
                               <img

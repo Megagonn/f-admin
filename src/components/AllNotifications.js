@@ -126,7 +126,8 @@ const AllNotifications = ({ setMentorReviews }) => {
               userPicture = (
                 <div
                   style={{
-                    width: "130%",
+                    height: "1.9rem",
+                    width: "1.9rem",
                   }}
                 >
                   <img
