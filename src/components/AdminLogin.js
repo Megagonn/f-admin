@@ -180,7 +180,7 @@ const AdminLogin = ({
       className="admin-login-page"
     >
       <Logo />
-      <div>
+      <div style={{ display: "flex" }}>
         <img src={LoginImg} alt="LoginImg" />
       </div>
       {!forgotPassword ? (
