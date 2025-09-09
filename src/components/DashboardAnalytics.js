@@ -670,6 +670,7 @@ export const DashboardAnalytics = ({
               setConfirmBox={setConfirmBox}
               setConfirmBox2={setConfirmBox2}
               setIsActive={setIsActive}
+              financeBudget={financeBudget}
             />
           )}
           {mentorReviews && (
@@ -883,6 +884,7 @@ const MemberInformation = ({
   setConfirmBox,
   setConfirmBox2,
   setIsActive,
+  financeBudget,
 }) => {
   let firstLetter = currentMember?.fullName?.charAt(0);
   let memberPicture;
@@ -939,7 +941,7 @@ const MemberInformation = ({
         position: "absolute",
         display: "flex",
         width: "70rem",
-        height: "29rem",
+        height: "32rem",
         borderRadius: "12px",
         background: "#ffffff",
         overflow: "auto",
@@ -1010,6 +1012,21 @@ const MemberInformation = ({
           >
             <h5>Suspend</h5> <ToggleSwitch member={currentMember} />
           </div>
+          {/* <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.7rem",
+              margin: "1rem 0 2rem",
+            }}
+          >
+            <h5>Make Admin</h5>{" "}
+            <MakeAdminToggleSwitch
+              member={currentMember}
+              financeBudget={financeBudget}
+            />
+          </div> */}
           <button
             style={{
               background: "none",
@@ -1292,9 +1309,7 @@ const MemberInformation = ({
 //   );
 // };
 
-
-//Just remove the code below for real data to be displayed
-
+//Just remove/comment-out the code below for real data to be displayed
 
 const Finance = ({ adminDetails }) => {
   const [selectedYear, setSelectedYear] = useState("All");
@@ -1381,9 +1396,103 @@ const Finance = ({ adminDetails }) => {
       >
         <p>Histogram</p>
       </div> */}
-      <Histogram /> 
+      <Histogram />
     </div>
   );
 };
+
+// const MakeAdminToggleSwitch = ({ member, financeBudget }) => {
+//   const adminEmail = localStorage.getItem("adminEmail");
+//   const [isOn, setIsOn] = useState(false);
+//   const [toggleIsLoading, setToggleIsLoading] = useState(false);
+
+//   useEffect(() => {
+//     const fetchFinanceBudget = async () => {
+//       try {
+//         const response = await axios.get(
+//           "https://9jadelivery.com/femaletechMobile/public/api/adminFinance",
+//           {
+//             params: {
+//               id: member.id,
+//               year: 2024,
+//             },
+//           }
+//         );
+//         if (response.status === 200) {
+//           setIsOn(true);
+//         } else {
+//           setIsOn(false);
+//         }
+//       } catch (err) {
+//         console.error("Error fetching finance budget:", err);
+//       }
+//     };
+
+//     fetchFinanceBudget();
+//   }, []);
+
+//   const handleMakeAdmin = async () => {
+//     try {
+//       setToggleIsLoading(true);
+//       const response = await axios.post(
+//         "https://9jadelivery.com/femaletechMobile/public/api/adminOnboardAdmin",
+//         {
+//           adminEmail: adminEmail,
+//           email: member.email,
+//           canOnboardAdmin: true,
+//           fullName: member.fullName,
+//         }
+//       );
+
+//       if (response.data && response.data.code === 200) {
+//         setIsOn(!isOn);
+//         setToggleIsLoading(false);
+//       } else {
+//         console.log("Failed to make user an admin: ", response.data);
+//         setToggleIsLoading(false);
+//       }
+//     } catch (error) {
+//       console.log(error.message);
+//       setToggleIsLoading(false);
+//     }
+//   };
+
+//   const handleRemoveAdmin = async () => {
+//     try {
+//       setToggleIsLoading(true);
+//       const response = await axios.post(
+//         "https://9jadelivery.com/femaletechMobile/public/api/adminOnboardAdmin",
+//         {
+//           adminEmail: adminEmail,
+//           email: member.email,
+//           canRemoveAdmin: true,
+//         }
+//       );
+
+//       if (response.data && response.data.code === 200) {
+//         setIsOn(!isOn);
+//         setToggleIsLoading(false);
+//       } else {
+//         console.log("Failed to make user an admin: ", response.data);
+//         setToggleIsLoading(false);
+//       }
+//     } catch (error) {
+//       console.log(error.message);
+//       setToggleIsLoading(false);
+//     }
+//   };
+
+//   return (
+//     <div
+//       className="toggle-switch"
+//       onClick={() =>
+//         !toggleIsLoading && isOn ? handleRemoveAdmin() : handleMakeAdmin()
+//       }
+//       style={{ cursor: toggleIsLoading ? "not-allowed" : "pointer" }}
+//     >
+//       <div className={`slider ${isOn ? "suspend-member" : ""}`} />
+//     </div>
+//   );
+// };
 
 export default DashboardAnalytics;

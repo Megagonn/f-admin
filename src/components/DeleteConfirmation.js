@@ -10,7 +10,10 @@ const DeleteConfirmation = ({
   setMenu2Active,
   menuLength,
   setcoverImagePreview,
+  adminEmailToDelete,
 }) => {
+  const adminEmail = localStorage.getItem("adminEmail");
+
   const axiosInstance = axios.create({
     baseURL: "https://9jadelivery.com/femaletechMobile/public/api",
     headers: {
@@ -60,6 +63,28 @@ const DeleteConfirmation = ({
         setEditMode(false);
         setConfirmBox2(false);
         setMenu2Active(3);
+      } catch (error) {
+        console.error("Error deleting program:", error);
+      }
+    } else if (
+      api === "https://9jadelivery.com/femaletechMobile/public/api/removeAdmin"
+    ) {
+      try {
+        await axiosInstance.delete(api, {
+          data: {
+            adminEmail: adminEmail || "",
+            email: adminEmailToDelete,
+            canRemoveAdmin: true,
+          },
+        });
+        // console.log("Admin delete payload", {
+        //   adminEmail: adminEmail || "",
+        //   email: adminEmailToDelete,
+        //   canRemoveAdmin: true,
+        // });
+        setEditMode(false);
+        setConfirmBox2(false);
+        setMenu2Active(2);
       } catch (error) {
         console.error("Error deleting program:", error);
       }
