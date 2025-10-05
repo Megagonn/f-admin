@@ -202,10 +202,7 @@ const OngoingFundraise = ({
   );
 };
 
-const FundraiseInformation = ({
-  fundraise,
-  setAllMentorInfo,
-}) => {
+const FundraiseInformation = ({ fundraise, setAllMentorInfo }) => {
   const [donors, setDonors] = useState([]);
   const [memberIsLoading, setMemberIsLoading] = useState(null);
 
@@ -363,8 +360,12 @@ const FundraiseInformation = ({
                   fontWeight: "700",
                 }}
               >
-                {fundraise.daysLeft} {fundraise.daysLeft > 0 ? (fundraise.daysLeft === 1 ? "day" : "days") : ""}
-
+                {fundraise.daysLeft}{" "}
+                {fundraise.daysLeft > 0
+                  ? fundraise.daysLeft === 1
+                    ? "day"
+                    : "days"
+                  : ""}
               </span>
             </p>
           </div>
@@ -476,6 +477,7 @@ const AllDonors = ({ donorsData, memberIsLoading }) => {
       >
         Donors
       </h5>
+
       {memberIsLoading ? (
         <Loader />
       ) : (
@@ -484,16 +486,19 @@ const AllDonors = ({ donorsData, memberIsLoading }) => {
             display: "block",
           }}
         >
-          {donorsData &&
-            donorsData.length > 0 &&
+          {donorsData && donorsData.length > 0 ? (
             donorsData.map((item, index) => (
               <DonorItem donor={item} key={index} />
-            ))}
+            ))
+          ) : (
+            <p>No donor found</p>
+          )}
         </ul>
       )}
     </div>
   );
 };
+
 
 const DonorItem = ({ donor }) => {
   return (
@@ -504,45 +509,71 @@ const DonorItem = ({ donor }) => {
         border: "1px solid #E2E2E2",
         margin: "1rem 0",
         padding: "1rem",
+        justifyContent: "space-between",
+        width: "100%",
       }}
     >
       <div
         style={{
-          width: "8%",
           position: "static",
-          padding: "0",
+          gap: "5px",
+          width: "80%",
         }}
       >
-        <img
-          src={
-            donor.picture.includes("images") ? donor.picture : MentorPlaceholder
-          }
+        <div
           style={{
-            width: "100%",
-            borderRadius: "100px",
-            height: "2.5rem",
-            objectFit: "cover",
+            width: "8%",
+            position: "static",
+            padding: "0",
           }}
-          alt="member"
-        />
+        >
+          <img
+            src={
+              donor.picture.includes("images")
+                ? donor.picture
+                : MentorPlaceholder
+            }
+            style={{
+              width: "100%",
+              borderRadius: "100px",
+              height: "2.5rem",
+              objectFit: "cover",
+            }}
+            alt="member"
+          />
+        </div>
+        <div>
+          <h6
+            style={{
+              fontSize: "1.15rem",
+              fontWeight: "500",
+              color: "#212529",
+            }}
+          >
+            {donor.fullName}
+          </h6>
+          <p
+            style={{
+              fontSize: "0.9rem",
+              color: "#828282",
+            }}
+          >
+            {donor.email}
+          </p>
+        </div>
       </div>
       <div>
-        <h6
-          style={{
-            fontSize: "1.15rem",
-            fontWeight: "400",
-            color: "#212529",
-          }}
-        >
-          {donor.fullName}
-        </h6>
         <p
           style={{
-            fontSize: "0.9rem",
-            color: "#828282",
+            fontSize: "1.15rem",
+            fontWeight: "500",
           }}
         >
-          {donor.email}
+          {donor.currency}
+          {donor.amount}
+        </p>
+        <p style={{ fontSize: "0.9rem", color: "#828282" }}>
+          {formatRelativeTime(donor.date)}
         </p>
       </div>
     </li>
@@ -567,7 +598,7 @@ const ToggleSwitch = ({ fundraise }) => {
         setToggleIsLoading(true);
         const response = await axios.patch(
           "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
-          {  id: fundraiseId, status: "Suspended" }
+          { id: fundraiseId, status: "Suspended" }
         );
 
         if (response.data && response.data.code === 200) {
@@ -688,6 +719,24 @@ const DeleteConfirmation = ({
       </div>
     </div>
   );
+};
+
+const formatRelativeTime = (dateString) => {
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - date; // difference in ms
+
+  const diffMinutes = Math.floor(diffMs / (1000 * 60));
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffMinutes < 60) {
+    return `About ${diffMinutes}min ago`;
+  } else if (diffHours < 24) {
+    return `About ${diffHours}hr ago`;
+  } else {
+    return `About ${diffDays}d ago`;
+  }
 };
 
 export default OngoingFundraising;

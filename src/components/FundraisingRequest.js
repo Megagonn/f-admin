@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-// import axios from "axios";
+import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
@@ -17,18 +17,16 @@ export const FundraisingRequest = ({
     const acceptMentor = async () => {
       try {
         setIsLoading(true);
-        // const response = await axios.patch(
-        //   "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
-        //   {  id: fundraiseId, status: "Accepted" }
-        // );
-        // console.log(response.data);
-        // if (response.status === 200) {
-        //   setIsLoading(false);
-        //   setAllMentorInfo(false);
-        // } else {
-        //   console.log("Failed to accept fundraising: ", response.data);
-        // }
-        alert("Accept functionality implemented");
+        const response = await axios.patch(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
+          { id: fundraiseId, status: "Accepted" }
+        );
+        if (response.status === 200) {
+          setIsLoading(false);
+          setAllMentorInfo(false);
+        } else {
+          console.log("Failed to accept fundraising: ", response.data);
+        }
         setAllMentorInfo(false);
       } catch (error) {
         setIsLoading(false);
@@ -42,18 +40,18 @@ export const FundraisingRequest = ({
   const handleRejectFundraising = async (fundraiseId) => {
     try {
       setIsLoading(true);
-      // const response = await axios.patch(
-      //   "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
-      //   {  id: fundraiseId, status: "Declined" }
-      // );
-      // console.log(response.data);
-      // if (response.status === 200) {
-      //   setIsLoading(false);
-      //   setAllMentorInfo(false);
-      // } else {
-      //   console.log("Failed to reject fundraising: ", response.data);
-      // }
-      alert("Reject functionality implemented");
+      const response = await axios.patch(
+        "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
+        { id: fundraiseId, status: "Declined" }
+      );
+      console.log(response.data);
+      if (response.status === 200) {
+        setIsLoading(false);
+        setAllMentorInfo(false);
+      } else {
+        console.log("Failed to reject fundraising: ", response.data);
+      }
+      // alert("Reject functionality implemented");
       setAllMentorInfo(false);
     } catch (error) {
       setIsLoading(false);
@@ -225,7 +223,7 @@ const FundraisingInformation = ({
       style={{
         position: "absolute",
         width: "38rem",
-        height: "61rem",
+        height: "63rem",
         borderRadius: "12px",
         background: "#ffffff",
         padding: "1.3rem 2rem 1.8rem 2rem",
@@ -253,11 +251,7 @@ const FundraisingInformation = ({
           X
         </button>
       </div>
-      <div
-      // style={{
-      //   padding: "1.3rem 2rem 2.8rem 2rem",
-      // }}
-      >
+      <div>
         <div
           style={{
             display: "flex",
@@ -447,7 +441,7 @@ const FundraisingInformation = ({
               fontWeight: "700",
             }}
           >
-            {fundraise.launchDate}
+            {fundraise.raiserCountry}
           </span>
         </p>
         <p
@@ -461,7 +455,7 @@ const FundraisingInformation = ({
               fontWeight: "700",
             }}
           >
-            {fundraise.launchDate}
+            {fundraise.raiserAddress}
           </span>
         </p>
         <p
@@ -559,9 +553,20 @@ const FundraisingInformation = ({
               fontWeight: "700",
             }}
           >
-            Uploaded <a href={fundraise.bankStatement} style={{
-            fontSize: "12px", fontWeight: "400", color: "#C30532", textDecoration: "underline"
-          }} target="_blank" rel="noreferrer">Click to view document</a>
+            Uploaded{" "}
+            <a
+              href={fundraise.bankStatement}
+              style={{
+                fontSize: "12px",
+                fontWeight: "400",
+                color: "#C30532",
+                textDecoration: "underline",
+              }}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Click to view document
+            </a>
           </span>
         </p>
       </div>
@@ -569,11 +574,22 @@ const FundraisingInformation = ({
         style={{
           marginTop: "2.3rem",
         }}
-      >
+      >       
         <button
           style={{
-            marginLeft: "0",
-            marginRight: "2rem",
+            width: "44%",
+            fontWeight: "700",
+            cursor: isLoading ? "not-allowed" : "pointer",
+          }}
+          className="btn1Style"
+          onClick={() => onRejectFundraising(fundraise.id)}
+        >
+          Reject
+        </button>
+        <button
+          style={{
+            marginLeft: "2rem",
+            marginRight: "0",
             width: "46%",
             fontWeight: "700",
             cursor: isLoading ? "not-allowed" : "pointer",
@@ -582,17 +598,6 @@ const FundraisingInformation = ({
           onClick={() => onAcceptFundraising(fundraise.id)}
         >
           Accept
-        </button>
-        <button
-          style={{
-            width: "46%",
-            fontWeight: "700",
-            cursor: isLoading ? "not-allowed" : "pointer",
-          }}
-          className="btn1Style"
-          onClick={() => onRejectFundraising(fundraise.id)}
-        >
-          Reject
         </button>
       </div>
     </div>

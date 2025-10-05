@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-// import axios from "axios";
+import axios from "axios";
 import { ErrorMessage, Loader } from "./AdminStructure1";
 import MentorPlaceholder from "../assets/images/resource.png";
 
@@ -13,22 +13,20 @@ export const UnpaidCompletedFundraising = ({
 }) => {
   const [selectedFundraiseId, setSelectedFundraiseId] = useState(null);
 
-  const handleAcceptFundraising = (fundraiseId) => {
-    const acceptMentor = async () => {
+  const handleUnpaidToPaidFundraising = (fundraiseId) => {
+    const changeUnpaidToPaidFundraising = async () => {
       try {
         setIsLoading(true);
-        // const response = await axios.patch(
-        //   "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
-        //   {  id: fundraiseId, status: "Paid" }
-        // );
-        // console.log(response.data);
-        // if (response.status === 200) {
-        //   setIsLoading(false);
-        //   setAllMentorInfo(false);
-        // } else {
-        //   console.log("Failed to mark as paid: ", response.data);
-        // }
-        alert("Paid functionality implemented");
+        const response = await axios.patch(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
+          { id: fundraiseId, status: "Paid" }
+        );
+        if (response.status === 200) {
+          setIsLoading(false);
+          setAllMentorInfo(false);
+        } else {
+          console.log("Failed to mark as paid: ", response.data);
+        }
         setAllMentorInfo(false);
       } catch (error) {
         setIsLoading(false);
@@ -36,29 +34,7 @@ export const UnpaidCompletedFundraising = ({
       }
     };
 
-    acceptMentor();
-  };
-
-  const handleRejectFundraising = async (fundraiseId) => {
-    try {
-      setIsLoading(true);
-      // const response = await axios.patch(
-      //   "https://9jadelivery.com/femaletechMobile/public/api/adminReactToCrowdFunding",
-      //   {  id: fundraiseId, status: "Declined" }
-      // );
-      // console.log(response.data);
-      // if (response.status === 200) {
-      //   setIsLoading(false);
-      //   setAllMentorInfo(false);
-      // } else {
-      //   console.log("Failed to reject mentor: ", response.data);
-      // }
-      alert("Reject functionality implemented");
-      setAllMentorInfo(false);
-    } catch (error) {
-      setIsLoading(false);
-      console.log(error.message);
-    }
+    changeUnpaidToPaidFundraising();
   };
 
   return (
@@ -72,7 +48,6 @@ export const UnpaidCompletedFundraising = ({
         <Loader />
       ) : (
         <ul className="mentorship-page resource-page">
-          <div style={{ marginTop: "5rem" }}>Unpaid Completed Fundraising</div>
           {apiData &&
             apiData.length > 0 &&
             apiData.map((item, index) => (
@@ -83,8 +58,7 @@ export const UnpaidCompletedFundraising = ({
                 setAllMentorInfo={setAllMentorInfo}
                 selectedFundraiseId={selectedFundraiseId}
                 setSelectedFundraiseId={setSelectedFundraiseId}
-                onAcceptFundraising={handleAcceptFundraising}
-                onRejectFundraising={handleRejectFundraising}
+                onUnpaidToPaidFundraising={handleUnpaidToPaidFundraising}
                 isLoading={isLoading}
               />
             ))}
@@ -100,8 +74,7 @@ const Fundraising = ({
   setAllMentorInfo,
   selectedFundraiseId,
   setSelectedFundraiseId,
-  onAcceptFundraising,
-  onRejectFundraising,
+  onUnpaidToPaidFundraising,
   isLoading,
 }) => {
   const handleLearnMoreClick = () => {
@@ -205,8 +178,7 @@ const Fundraising = ({
         <UnpaidCompletedFundraisingInformation
           fundraise={fundraise}
           setAllMentorInfo={setAllMentorInfo}
-          onAcceptFundraising={onAcceptFundraising}
-          onRejectFundraising={onRejectFundraising}
+          onUnpaidToPaidFundraising={onUnpaidToPaidFundraising}
           isLoading={isLoading}
         />
       )}
@@ -217,7 +189,7 @@ const Fundraising = ({
 const UnpaidCompletedFundraisingInformation = ({
   fundraise,
   setAllMentorInfo,
-  onAcceptFundraising,
+  onUnpaidToPaidFundraising,
   isLoading,
 }) => {
   return (
@@ -519,16 +491,34 @@ const UnpaidCompletedFundraisingInformation = ({
       >
         <button
           style={{
-            marginLeft: "0",
-            marginTop: "0.5rem",
-            marginRight: "2rem",
-            width: "100%",
             fontWeight: "700",
+            width: "44%",
+            cursor: isLoading ? "not-allowed" : "pointer",
+            textTransform: "none",
+            fontSize: "1.2rem",
+          }}
+          className="btn1Style"
+          onClick={() => setAllMentorInfo(false)}
+        >
+          Cancel
+        </button>
+        <button
+          style={{
+            marginTop: "0.5rem",
             background: "#BAE6D4",
+            borderColor: "#BAE6D4",
+            color: "#C30532",
+            textTransform: "none",
+            letterSpacing: "0",
+            marginLeft: "2rem",
+            marginRight: "0",
+            width: "46%",
+            fontWeight: "700",
+            fontSize: "1.2rem",
             cursor: isLoading ? "not-allowed" : "pointer",
           }}
           className="btn2Style"
-          onClick={() => onAcceptFundraising(fundraise.id)}
+          onClick={() => onUnpaidToPaidFundraising(fundraise.id)}
         >
           Mark as paid
         </button>
