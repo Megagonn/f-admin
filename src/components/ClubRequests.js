@@ -72,13 +72,28 @@ const ClubRequest = ({
     setSelectedClubId(clubRequest.id);
     setAllMentorInfo(true);
   };
+  console.log("clubRequest:============");
+  console.log(clubRequest);
+  console.log("clubRequest:============");
+
+  const [expandedResourceId, setExpandedResourceId] = useState(null);
+  const fullDescription = clubRequest.clubDescription;
+  const truncatedDescription = clubRequest.clubDescription
+    .split(" ")
+    .slice(0, 13)
+    .join(" ");
+
+  const toggleDescription = (id) => {
+    setExpandedResourceId(expandedResourceId === id ? null : id);
+  };
+
 
   return (
     <>
       <li
         style={{
           width: "35rem",
-          height: "15rem",
+          height: "17rem",
           cursor: "pointer",
         }}
         onClick={handleLearnMoreClick}
@@ -90,7 +105,7 @@ const ClubRequest = ({
                 ? clubRequest.picture
                 : ClubPlaceholder
             }
-            style={{ width: "100%", height: "137px", objectFit: "cover", borderRadius: "5px" }}
+            style={{ width: "100%", height: "152px", objectFit: "cover", borderRadius: "5px" }}
             alt="Applicant Cover"
             className="mindfulness-cover"
           />
@@ -117,7 +132,10 @@ const ClubRequest = ({
               color: "#212529",
             }}
           >
-            {clubRequest.clubDescription}
+            {expandedResourceId === clubRequest.id
+              ? fullDescription
+              : truncatedDescription + '...'}
+
           </p>
 
           <div
@@ -138,7 +156,7 @@ const ClubRequest = ({
             <div
               style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}
             >
-              <div style={{ width: "15%" }}>
+              <div style={{ width: "15%", }}>
                 <img
                   src={
                     clubRequest.adminPicture.includes("images")
@@ -186,24 +204,24 @@ const ClubRequest = ({
           setConfirmBox2={setConfirmBox2}
         />
       )}
-        {confirmBox && selectedClubId === clubRequest.id && (
+      {confirmBox && selectedClubId === clubRequest.id && (
         <AcceptConfirmation
           clubRequest={clubRequest}
           setConfirmBox={setConfirmBox}
           setAllMentorInfo={setAllMentorInfo}
           onClubRequests={onClubRequests}
-          isLoading = {isLoading}
+          isLoading={isLoading}
           setIsLoading={setIsLoading}
           setSelectedClubId={setSelectedClubId}
         />
       )}
-              {confirmBox2 && selectedClubId === clubRequest.id && (
+      {confirmBox2 && selectedClubId === clubRequest.id && (
         <RejectConfirmation
           clubRequest={clubRequest}
           setConfirmBox2={setConfirmBox2}
           setAllMentorInfo={setAllMentorInfo}
           onClubRequests={onClubRequests}
-          isLoading = {isLoading}
+          isLoading={isLoading}
           setIsLoading={setIsLoading}
           setSelectedClubId={setSelectedClubId}
         />
@@ -422,12 +440,12 @@ const AcceptConfirmation = ({
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/adminAllowedClub",
         {
-          "email":storedAdminEmail,
-          "canAllowClub":true,
-          "clubId":clubRequest.id
-          }
+          "email": storedAdminEmail,
+          "canAllowClub": true,
+          "clubId": clubRequest.id
+        }
       );
-      
+
       console.log(response.data);
       if (response.status === 200) {
         setIsLoading(false);
@@ -462,8 +480,8 @@ const AcceptConfirmation = ({
         left: "53rem",
         pointerEvents: "all",
         zIndex: 999,
-        gap:"2rem",
-        paddingTop:"1.2rem"
+        gap: "2rem",
+        paddingTop: "1.2rem"
       }}
     >
       <p
@@ -505,7 +523,7 @@ const AcceptConfirmation = ({
             fontWeight: "700",
             textTransform: "none",
             fontSize: "1.2rem",
-             cursor: isLoading ? "not-allowed" : "pointer"
+            cursor: isLoading ? "not-allowed" : "pointer"
           }}
           className="btn2Style"
           onClick={handleAccept}
@@ -531,12 +549,12 @@ const RejectConfirmation = ({
       const response = await axios.post(
         "https://9jadelivery.com/femaletechMobile/public/api/adminDeclinedClub",
         {
-          "email":storedAdminEmail,
-          "canAllowClub":true,
-          "clubId":clubRequest.id
-          }
+          "email": storedAdminEmail,
+          "canAllowClub": true,
+          "clubId": clubRequest.id
+        }
       );
-      
+
       console.log(response.data);
       if (response.status === 200) {
         setIsLoading(false);
@@ -571,8 +589,8 @@ const RejectConfirmation = ({
         left: "53rem",
         pointerEvents: "all",
         zIndex: 999,
-        gap:"2rem",
-        paddingTop:"1.2rem"
+        gap: "2rem",
+        paddingTop: "1.2rem"
       }}
     >
       <p
@@ -614,7 +632,7 @@ const RejectConfirmation = ({
             fontWeight: "700",
             textTransform: "none",
             fontSize: "1.2rem",
-             cursor: isLoading ? "not-allowed" : "pointer"
+            cursor: isLoading ? "not-allowed" : "pointer"
           }}
           className="btn2Style"
           onClick={handleReject}

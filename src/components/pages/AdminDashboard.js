@@ -140,27 +140,32 @@ const MainContent = ({
     } else if (isActive === 11) {
       if (menu2Active === 1) {
         fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-          "Ongoing"
-        );
-      } else if (menu2Active === 2) {
-        if (menu3Active === 1) {
-          fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-            "Paid"
-          );
-        } else if (menu3Active === 2) {
-          fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-            "Unpaid"
-          );
-        }
-      } else if (menu2Active === 3) {
-        fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
+          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
           "Pending"
         );
+      } else if (menu2Active === 2) {
+        fetchClubs(
+          "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+          "Approved"
+        );
+        // if (menu3Active === 1) {
+        //   fetchClubs(
+        //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+        //     "Pending"
+        //   );
+        // } else if (menu3Active === 2) {
+        //   fetchClubs(
+        //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+        //     "Approved"
+        //   );
+        // }
       }
+      // else if (menu2Active === 3) {
+      //   fetchClubs(
+      //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+      //     "Approved"
+      //   );
+      // }
     }
   }, [isActive, menu2Active, menu3Active]);
 
@@ -242,38 +247,44 @@ const MainContent = ({
       } else if (isActive === 11) {
         if (menu2Active === 1) {
           fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-            "Ongoing"
-          );
-        } else if (menu2Active === 2) {
-          if (menu3Active === 1) {
-            fetchClubs(
-              "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-              "Paid"
-            );
-          } else if (menu3Active === 2) {
-            fetchClubs(
-              "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-              "Unpaid"
-            );
-          }
-        } else if (menu2Active === 3) {
-          fetchClubs(
-            "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
+            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
             "Pending"
           );
+        } else if (menu2Active === 2) {
+          // if (menu3Active === 1) {
+          //   fetchClubs(
+          //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+          //     "Pending"
+          //   );
+          // } else if (menu3Active === 2) {
+          //   fetchClubs(
+          //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+          //     "Approved"
+          //   );
+          // }
+          fetchClubs(
+            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+            "Approved"
+          );
+        } else if (menu2Active === 3) {
+          fetchClubs(
+            "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+            "Approved"
+          );
         }
-      } else if (menu3Active === 1) {
-        fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-          "Paid"
-        );
-      } else if (menu3Active === 2) {
-        fetchClubs(
-          "https://9jadelivery.com/femaletechMobile/public/api/adminGetCrowdFunding",
-          "Unpaid"
-        );
-      } else if (isActive === 13) {
+      }
+      // else if (menu3Active === 1) {
+      //   fetchClubs(
+      //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+      //     "Pending"
+      //   );
+      // } else if (menu3Active === 2) {
+      //   fetchClubs(
+      //     "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",
+      //     "Approved"
+      //   );
+      // } 
+      else if (isActive === 13 || isActive === 14) {
         if (menu2Active === 1) {
           fetchClubs(
             "https://9jadelivery.com/femaletechMobile/public/api/adminGetClubs",

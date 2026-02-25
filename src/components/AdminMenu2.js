@@ -43,6 +43,9 @@ export const AdminMenu2 = ({
 };
 
 const AdminMenu2Item = ({ icon, title, id, menu2Active, onHandleClick }) => {
+  console.log(`this is the id: ${id}`);
+  console.log(`this is the menu2Active: ${menu2Active}`);
+
   return (
     <li
       style={
