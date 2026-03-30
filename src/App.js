@@ -4,6 +4,7 @@ import AdminDashboard from "./components/pages/AdminDashboard";
 import AdminLogin from "./components/AdminLogin";
 import Logout from "./components/Logout";
 import "./styles/app.css";
+import './index.css'
 
 const App = () => {
   const [financeBudget, setFinanceBudget] = useState("");

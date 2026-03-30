@@ -1,3 +1,4 @@
+import { iconName } from "@fortawesome/free-solid-svg-icons/fa0";
 import { Logo } from "./Navbar";
 import { Link } from "react-router-dom";
 
@@ -599,6 +600,12 @@ const SidebarList = ({ isActive, setIsActive }) => {
       ),
       title: "Push Notification",
     },
+    {
+      id: 19,
+      icon: <span className={iconName}>
+      </span>,
+      title: "Featured Partners"
+    }
   ];
 
   function handleClick(id) {
