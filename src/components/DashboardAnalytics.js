@@ -7,6 +7,7 @@ import AllMembers, { ToggleSwitch } from "./AllMembers.js";
 import AllNotifications from "./AllNotifications.js";
 import PieChart from "./PieChart.js";
 import Histogram from "./Histogram.js";
+import SwitchRoleModal from "./SwitchRoleModal.js";
 
 export const DashboardAnalytics = ({
   financeBudget,
@@ -78,6 +79,8 @@ export const DashboardAnalytics = ({
         <Loader />
       ) : (
         <>
+
+
           <div
             style={{
               display: "flex",
@@ -941,7 +944,7 @@ const MemberInformation = ({
         position: "absolute",
         display: "flex",
         width: "70rem",
-        height: "32rem",
+        height: "35rem",
         borderRadius: "12px",
         background: "#ffffff",
         overflow: "auto",
@@ -1187,6 +1190,32 @@ const MemberInformation = ({
               {currentMember?.aboutMe ? currentMember.aboutMe : "Nil"}
             </span>
           </p>
+          <div >
+            <div>
+              <p>
+                <span
+                  style={{
+                    fontWeight: "700",
+                  }}
+                >
+                  Role
+                </span>
+                <span
+                  style={{
+                    marginTop: "1rem",
+                    display: "block",
+                    fontWeight: "400",
+                  }}
+                >
+                  {currentMember?.role ? currentMember.role.charAt(0).toUpperCase() + currentMember.role.slice(1) : "Nil"}
+                </span>
+              </p>
+            </div>
+            <div>
+              {/* place the button here */}
+              <SwitchRoleModal adminDetails={currentMember} onError={'setErrorMessage'} />
+            </div>
+          </div>
         </div>
       </div>
     </div>
