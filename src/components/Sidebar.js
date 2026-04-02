@@ -605,6 +605,12 @@ const SidebarList = ({ isActive, setIsActive }) => {
       icon: <span className={iconName}>
       </span>,
       title: "Featured Partners"
+    },
+    {
+      id: 20,
+      icon: <span className={iconName}>
+      </span>,
+      title: "Featured Spotlights"
     }
   ];
 

@@ -46,6 +46,7 @@ import FundraisingRequest from "../FundraisingRequest.js";
 import PaidCompletedFundraising from "../PaidCompletedFundraising.js";
 import UnpaidCompletedFundraising from "../UnpaidCompletedFundraising.js";
 import FeaturedPartners from "./featured_partners.js";
+import Spotlights from "./spotlights.js";
 
 const AdminDashboard = ({ adminDetails, financeBudget, setFinanceBudget }) => {
   const [isActive, setIsActive] = useState(1);
@@ -3050,6 +3051,7 @@ const MainContent = ({
       {isActive === 18 && <PushNotification setIsActive={setIsActive} />}
 
       {isActive === 19 && <FeaturedPartners />}
+      {isActive === 20 && <Spotlights />}
     </div>
   );
 };
